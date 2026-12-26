@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101116">
+<title>賞味期限レスキュー | サトケンの早番工作室</title>
+<style>
+:root{color-scheme:dark;--bg:#101116;--panel:#1c1e26;--panel2:#232633;--line:#343949;--text:#f5f6fa;--sub:#aeb4c5;--orange:#ff893e;--orange2:#ffb13e;--red:#ff5d6c;--yellow:#ffd166;--green:#56d6a4;--blue:#62b6ff;--shadow:0 18px 42px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(820px 500px at 85% -10%,rgba(255,137,62,.2),transparent 60%),radial-gradient(650px 430px at -10% 25%,rgba(98,182,255,.09),transparent 60%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.55}
+a{color:#ffc096}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba(255,137,62,.75);outline-offset:2px}
+.wrap{width:min(1120px,100%);margin:auto;padding:18px clamp(12px,3vw,28px) 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.back{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(28,30,38,.82);color:var(--text);text-decoration:none;font-weight:750;box-shadow:0 8px 22px rgba(0,0,0,.24)}
+.brand{color:var(--sub);font-size:.9rem;font-weight:800;letter-spacing:.08em;text-align:right}
+.hero{position:relative;overflow:hidden;padding:clamp(22px,5vw,44px);border:1px solid rgba(255,137,62,.35);border-radius:30px;background:linear-gradient(145deg,rgba(255,137,62,.17),transparent 46%),linear-gradient(160deg,#252936,#171922 72%);box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;right:-70px;bottom:-110px;width:280px;height:280px;border:38px solid rgba(255,137,62,.12);border-radius:50%}
+.kicker{margin:0 0 8px;color:var(--orange);font-weight:900;letter-spacing:.14em;font-size:.82rem}
+h1{position:relative;z-index:1;margin:0;font-size:clamp(2.15rem,7vw,4.5rem);line-height:1.08;letter-spacing:-.045em}
+h1 span{color:var(--orange)}
+.lead{position:relative;z-index:1;max-width:760px;margin:16px 0 0;color:#d8dce8;font-size:clamp(1rem,2.4vw,1.14rem)}
+.today{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.today span{padding:6px 10px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(16,17,22,.45);color:#e8ebf4;font-size:.88rem;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);gap:18px;margin-top:18px;align-items:start}
+.card{border:1px solid var(--line);border-radius:24px;background:linear-gradient(165deg,var(--panel2),var(--panel) 58%);box-shadow:var(--shadow);padding:clamp(16px,3vw,24px)}
+.card h2{margin:0;font-size:1.28rem;letter-spacing:-.02em}
+.card h3{margin:0;font-size:1.05rem}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.muted{color:var(--sub)}
+.small{font-size:.88rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{min-height:96px;padding:14px;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:rgba(16,17,22,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.stat b{display:block;font-size:1.65rem;line-height:1.1}
+.stat span{color:var(--sub);font-size:.82rem;font-weight:750}
+.stat.hot b{color:var(--red)}.stat.warn b{color:var(--yellow)}.stat.good b{color:var(--green)}.stat.info b{color:var(--blue)}
+.rescue{padding:16px;border:1px solid rgba(255,209,102,.38);border-radius:20px;background:linear-gradient(145deg,rgba(255,209,102,.14),rgba(255,137,62,.07));margin-bottom:16px}
+.rescue p{margin:7px 0 0;color:#f4e8c8}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.chip{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#14161e;color:var(--sub);font-weight:800}
+.chip[aria-pressed="true"]{border-color:var(--orange);background:rgba(255,137,62,.16);color:#ffd2b2}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:13px;align-items:center;padding:14px;border:1px solid var(--line);border-left:6px solid var(--green);border-radius:19px;background:rgba(16,17,22,.43);transition:transform .18s ease,border-color .18s ease}
+.item:hover{transform:translateY(-1px)}
+.item.over,.item.todayItem{border-left-color:var(--red)}
+.item.soon{border-left-color:var(--yellow)}
+.item.nodate{border-left-color:#77809a}
+.icon{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#30364a,#202431);font-size:1.55rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 18px rgba(0,0,0,.25)}
+.itemMain{min-width:0}
+.itemName{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-weight:900;font-size:1.05rem}
+.badge{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:900}
+.badge.demo{background:rgba(98,182,255,.16);color:#b9dcff}
+.badge.over,.badge.todayItem{background:rgba(255,93,108,.18);color:#ffb3ba}
+.badge.soon{background:rgba(255,209,102,.17);color:#ffe29a}
+.badge.ok{background:rgba(86,214,164,.15);color:#a9f0d2}
+.badge.nodate{background:rgba(174,180,197,.16);color:#cbd1df}
+.meta{margin-top:3px;color:var(--sub);font-size:.88rem}
+.progress{height:7px;margin-top:9px;overflow:hidden;border-radius:999px;background:#303545}
+.progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--orange),var(--orange2))}
+.actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
+.btn{border:1px solid var(--line);border-radius:13px;padding:9px 12px;background:#262a38;color:var(--text);font-weight:850;box-shadow:0 6px 15px rgba(0,0,0,.2)}
+.btn.primary{border-color:transparent;background:linear-gradient(145deg,var(--orange2),var(--orange));color:#241006}
+.btn.ghost{background:rgba(16,17,22,.35);color:var(--sub)}
+.btn.danger{color:#ffb3ba}
+.empty{padding:28px 18px;border:1px dashed #454d63;border-radius:20px;text-align:center;color:var(--sub);background:rgba(16,17,22,.3)}
+.side{display:grid;gap:18px}
+.favorites{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:17px}
+.fav{border:1px solid rgba(255,137,62,.38);border-radius:999px;padding:8px 11px;background:rgba(255,137,62,.1);color:#ffd9c0;font-weight:850}
+form{display:grid;gap:12px}
+label{display:grid;gap:6px;color:#dfe3ee;font-weight:800;font-size:.92rem}
+input,select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#11131a;color:var(--text)}
+input[type="date"]{color-scheme:dark}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick{display:flex;flex-wrap:wrap;gap:7px}
+.quick button{border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:#171a23;color:var(--sub);font-weight:800}
+.quick button[aria-pressed="true"]{border-color:var(--orange);color:#ffd2b2;background:rgba(255,137,62,.15)}
+.switch{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:15px;background:rgba(16,17,22,.36);font-weight:750}
+.switch input{width:22px;height:22px;min-height:auto;accent-color:var(--orange)}
+.buyList{display:grid;gap:9px;margin-top:13px}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:15px;background:rgba(16,17,22,.4)}
+.buy b{min-width:0;overflow-wrap:anywhere}
+.buy .actions{flex:0 0 auto}
+.buy .btn{padding:7px 9px;border-radius:10px;font-size:.86rem}
+.note{margin:13px 0 0;color:var(--sub);font-size:.88rem}
+.about{margin-top:18px}
+.about p{margin:9px 0 0;color:#d5d9e5}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;width:min(560px,calc(100% - 24px));transform:translate(-50%,24px);opacity:0;pointer-events:none;padding:13px 16px;border:1px solid rgba(255,137,62,.45);border-radius:16px;background:rgba(28,30,38,.96);box-shadow:0 18px 42px rgba(0,0,0,.45);font-weight:800;text-align:center;transition:.25s ease}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.pop{animation:pop .48s cubic-bezier(.2,1.5,.35,1)}
+@keyframes pop{0%{transform:scale(.96)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
+.confetti{position:fixed;inset:0;z-index:19;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-18px;width:9px;height:15px;border-radius:3px;animation:fall 1.25s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.side{order:-1}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{padding-top:12px}.brand{display:none}.item{grid-template-columns:auto minmax(0,1fr)}.item .actions{grid-column:1/-1;justify-content:stretch}.item .actions .btn{flex:1}.two{grid-template-columns:1fr}.hero{border-radius:24px}.card{border-radius:21px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="back" href="index.html">← トップへ戻る</a>
+<div class="brand">サトケンの早番工作室</div>
+</header>
+
+<section class="hero" aria-labelledby="title">
+<p class="kicker">PANTRY RESCUE</p>
+<h1 id="title">賞味期限<span>レスキュー</span></h1>
+<p class="lead">冷蔵庫を開けるたびに「これ、いつまでだっけ？」となる問題を、期限の近い順に見える化して解決します。使い切ったら買い物メモへ。年末の買い出しでも、家にあるものを重ねて買わずに済みます。</p>
+<div class="today" aria-label="今日のメモ">
+<span>12/26（土）・早番</span><span>仕事帰りはつけ麺</span><span>年末の買い出し前に在庫確認</span>
+</div>
+</section>
+
+<main class="grid">
+<section class="card" aria-labelledby="stockTitle">
+<div class="head">
+<div>
+<h2 id="stockTitle">いま家にあるもの</h2>
+<p class="muted small" id="stockSummary"></p>
+</div>
+<button class="btn ghost" id="clearDemo" type="button">見本を消す</button>
+</div>
+
+<div class="stats" aria-label="在庫のまとめ">
+<div class="stat hot"><b id="statOver">0</b><span>期限切れ・今日まで</span></div>
+<div class="stat warn"><b id="statSoon">0</b><span>3日以内</span></div>
+<div class="stat good"><b id="statTotal">0</b><span>在庫の種類</span></div>
+<div class="stat info"><b id="statSaved">¥0</b><span>使い切り目安</span></div>
+</div>
+
+<div class="rescue" aria-live="polite">
+<h3>🍳 今日のレスキュー献立</h3>
+<p id="recipeText"></p>
+</div>
+
+<div class="filters" id="filters" aria-label="表示フィルター">
+<button class="chip" type="button" data-filter="all" aria-pressed="true">すべて</button>
+<button class="chip" type="button" data-filter="urgent" aria-pressed="false">急ぎ</button>
+<button class="chip" type="button" data-filter="冷蔵庫" aria-pressed="false">冷蔵庫</button>
+<button class="chip" type="button" data-filter="冷凍庫" aria-pressed="false">冷凍庫</button>
+<button class="chip" type="button" data-filter="食品庫" aria-pressed="false">食品庫</button>
+<button class="chip" type="button" data-filter="nodate" aria-pressed="false">期限なし</button>
+</div>
+
+<div class="list" id="stockList"></div>
+</section>
+
+<aside class="side">
+<section class="card" aria-labelledby="addTitle">
+<div class="head">
+<div>
+<h2 id="addTitle">食材を追加</h2>
+<p class="muted small">よく使うものはワンタップ。期限はクイック選択でもOKです。</p>
+</div>
+</div>
+<div class="favorites" id="favorites" aria-label="よく使う品目"></div>
+<form id="addForm">
+<label>品名
+<input id="name" name="name" maxlength="40" autocomplete="off" placeholder="例：鶏むね肉" required>
+</label>
+<div class="two">
+<label>場所
+<select id="place" name="place">
+<option>冷蔵庫</option><option>冷凍庫</option><option>食品庫</option>
+</select>
+</label>
+<label>数量
+<input id="qty" name="qty" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" required>
+</label>
+</div>
+<label>期限
+<input id="due" name="due" type="date">
+</label>
+<div class="quick" id="quick" aria-label="期限のクイック選択">
+<button type="button" data-days="0">今日</button>
+<button type="button" data-days="1">明日</button>
+<button type="button" data-days="3">3日後</button>
+<button type="button" data-days="7">1週間後</button>
+<button type="button" data-days="30">1か月後</button>
+<button type="button" data-days="">期限なし</button>
+</div>
+<label class="switch">
+<input id="instant" type="checkbox">
+<span>よく使う品目は、期限なしで即追加</span>
+</label>
+<button class="btn primary" id="submitBtn" type="submit">在庫に追加</button>
+<button class="btn ghost" id="cancelEdit" type="button" hidden>編集をやめる</button>
+</form>
+</section>
+
+<section class="card" aria-labelledby="buyTitle">
+<div class="head">
+<div>
+<h2 id="buyTitle">買い物メモ</h2>
+<p class="muted small">使い切ったものが自動で入ります。買ったら在庫へ戻せます。</p>
+</div>
+<span class="badge soon" id="buyCount">0件</span>
+</div>
+<div class="buyList" id="buyList"></div>
+<p class="note" id="streakText"></p>
+</section>
+</aside>
+</main>
+
+<section class="card about" aria-labelledby="aboutTitle">
+<h2 id="aboutTitle">このページについて</h2>
+<p>12月26日（土）の早番が終わって、仕事帰りにつけ麺を食べたあと、年末の買い出しリストをメモしながら自由時間に作りました。まずは見本データで触ってみて、自分の冷蔵庫に合わせて置き換えてください。入力した内容はこの端末のブラウザ内に保存されます。</p>
+</section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+'use strict';
+const KEY='satoken-pantry-rescue-v1';
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const local=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return local(d)};
+const parseDay=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const diffDays=s=>Math.round((parseDay(s)-parseDay(local()))/86400000);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const same=(a,b)=>String(a).trim().toLocaleLowerCase('ja')===String(b).trim().toLocaleLowerCase('ja');
+
+const samples=[
+['牛乳','冷蔵庫',0,1],['卵','冷蔵庫',1,6],['鶏むね肉','冷蔵庫',2,1],
+['キャベツ','冷蔵庫',4,1],['豆腐','冷蔵庫',3,1],['冷凍うどん','冷凍庫',21,2],
+['ツナ缶','食品庫',90,2],['味噌','冷蔵庫',45,1]
+];
+const seed=()=>({
+stock:samples.map(([name,place,days,qty])=>({id:uid()+name,name,place,due:addDays(days),qty,demo:true})),
+buy:['ねぎ','ごま油'],used:{},instant:false
+});
+
+let s=seed(),filter='all',flow=null,viewedDay=local(),toastTimer=0,audio=null;
+try{
+const raw=localStorage.getItem(KEY);
+if(raw!==null){
+const saved=JSON.parse(raw);
+if(!saved||!Array.isArray(saved.stock)||!Array.isArray(saved.buy))throw new Error('invalid');
+s={
+stock:saved.stock.filter(x=>x&&typeof x.name==='string'&&x.name.trim()).map(x=>({
+id:String(x.id||uid()),name:x.name.slice(0,40),
+place:['冷蔵庫','冷凍庫','食品庫'].includes(x.place)?x.place:'冷蔵庫',
+due:/^\d{4}-\d{2}-\d{2}$/.test(x.due||'')?x.due:'',
+qty:Math.min(99,Math.max(1,parseInt(x.qty,10)||1)),demo:!!x.demo
+})),
+buy:saved.buy.filter(x=>typeof x==='string'&&x.trim()).slice(0,100),
+used:saved.used&&typeof saved.used==='object'?saved.used:{},
+instant:!!saved.instant
+};
+}
+}catch(e){s=seed()}
+
+function save(){
+try{localStorage.setItem(KEY,JSON.stringify(s));return true}
+catch(e){toast('保存できませんでした。ブラウザの保存容量を確認してください。');return false}
+}
+function toast(msg){
+const el=$('toast');el.textContent=msg;el.classList.add('show');
+clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+}
+function beep(){
+try{
+audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+if(audio.state==='suspended')audio.resume();
+[659,880,1175].forEach((f,i)=>{
+const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.09;
+o.type='sine';o.frequency.value=f;
+g.gain.setValueAtTime(.0001,t);
+g.gain.exponentialRampToValueAtTime(.14,t+.02);
+g.gain.exponentialRampToValueAtTime(.0001,t+.28);
+o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.3);
+});
+}catch(e){}
+}
+function celebrate(){
+beep();
+const box=$('confetti'),colors=['#ff893e','#ffd166','#56d6a4','#62b6ff','#ff5d6c'];
+box.innerHTML='';
+for(let i=0;i<34;i++){
+const p=document.createElement('i');
+p.style.left=Math.random()*100+'%';
+p.style.background=colors[i%colors.length];
+p.style.animationDelay=(Math.random()*.25)+'s';
+p.style.transform='rotate('+(Math.random()*180)+'deg)';
+box.appendChild(p);
+}
+setTimeout(()=>box.innerHTML='',1700);
+}
+function icon(name){
+const rules=[[/牛乳|ヨーグルト|チーズ/,'🥛'],[/卵/,'🥚'],[/肉|鶏|豚|牛/,'🍗'],[/魚|鮭|ツナ/,'🐟'],[/豆腐|納豆/,'⬜'],[/うどん|麺|パスタ/,'🍜'],[/キャベツ|野菜|ねぎ|白菜|もやし/,'🥬'],[/米|ごはん/,'🍚'],[/味噌|調味料|油/,'🧂'],[/パン/,'🍞']];
+const hit=rules.find(([r])=>r.test(name));return hit?hit[1]:'🧺';
+}
+function status(item){
+if(!item.due)return{key:'nodate',label:'期限なし',left:9999,width:18};
+const d=diffDays(item.due);
+if(d<0)return{key:'over',label:Math.abs(d)+'日過ぎ',left:d,width:100};
+if(d===0)return{key:'todayItem',label:'今日まで',left:d,width:96};
+if(d===1)return{key:'soon',label:'明日まで',left:d,width:86};
+if(d<=3)return{key:'soon',label:'あと'+d+'日',left:d,width:72};
+if(d<=7)return{key:'ok',label:'あと'+d+'日',left:d,width:52};
+return{key:'ok',label:'あと'+d+'日',left:d,width:30};
+}
+function sortedStock(){
+return[...s.stock].sort((a,b)=>{
+const da=a.due?diffDays(a.due):9999,db=b.due?diffDays(b.due):9999;
+return da-db||a.name.localeCompare(b.name,'ja');
+});
+}
+function recipe(){
+const urgent=sortedStock().filter(x=>x.due&&diffDays(x.due)<=3);
+const names=urgent.map(x=>x.name);
+const has=re=>names.some(n=>re.test(n));
+if(has(/卵/)&&has(/キャベツ|野菜|もやし|ねぎ/))return'卵と野菜で、ふんわり野菜炒め。期限の近いものから一気に減らせます。';
+if(has(/鶏|肉/)&&has(/キャベツ|白菜|ねぎ/))return'肉と野菜の味噌炒めがおすすめ。ごはんが進む救済メニューです。';
+if(has(/牛乳/)&&has(/卵/))return'牛乳と卵でフレンチトースト風。朝ごはんにもおやつにも使えます。';
+if(has(/豆腐/)&&has(/卵/))return'豆腐と卵で、やさしい卵とじ。あと一品にちょうどいい組み合わせです。';
+if(has(/うどん|麺/))return'麺類を主役にして、冷蔵庫の残り野菜を全部のせ。年末の在庫整理に最適です。';
+if(names.length)return'まずは「'+names[0]+'」から。汁物・炒め物・丼のどれかに入れると使い切りやすくなります。';
+return'急ぎの食材はありません。買い足す前に、食品庫と冷凍庫も一度見直してみましょう。';
+}
+function streak(){
+let n=0;
+for(let i=0;i<365;i++){
+const d=addDays(-i);
+if(s.used[d]>0)n++;
+else if(i>0)break;
+}
+return n;
+}
+function render(){
+viewedDay=local();
+$('instant').checked=!!s.instant;
+const all=sortedStock();
+const over=all.filter(x=>x.due&&diffDays(x.due)<=0).length;
+const soon=all.filter(x=>x.due&&diffDays(x.due)>=1&&diffDays(x.due)<=3).length;
+const usedTotal=Object.values(s.used).reduce((a,b)=>a+(Number(b)||0),0);
+$('statOver').textContent=over;
+$('statSoon').textContent=soon;
+$('statTotal').textContent=all.length;
+$('statSaved').textContent='¥'+(usedTotal*180).toLocaleString('ja-JP');
+$('recipeText').textContent=recipe();
+$('stockSummary').textContent=all.length?'期限の近い順に並んでいます。使い切ったら「使い切った」を押してください。':'在庫は空です。右のフォームから追加できます。';
+$('clearDemo').hidden=!all.some(x=>x.demo);
+
+let shown=all;
+if(filter==='urgent')shown=all.filter(x=>x.due&&diffDays(x.due)<=3);
+else if(filter==='nodate')shown=all.filter(x=>!x.due);
+else if(filter!=='all')shown=all.filter(x=>x.place===filter);
+
+$('stockList').innerHTML=shown.length?shown.map(item=>{
+const st=status(item);
+const dueText=item.due?item.due.replaceAll('-','/')+'まで':'期限は未設定';
+return '<article class="item '+st.key+'">'
++'<div class="icon" aria-hidden="true">'+icon(item.name)+'</div>'
++'<div class="itemMain"><div class="itemName">'+esc(item.name)
++(item.demo?'<span class="badge demo">見本</span>':'')
++'<span class="badge '+st.key+'">'+st.label+'</span></div>'
++'<div class="meta">'+esc(item.place)+'・残り '+item.qty+'・'+dueText+'</div>'
++'<div class="progress" aria-hidden="true"><i style="width:'+st.width+'%"></i></div></div>'
++'<div class="actions">'
++'<button class="btn primary" type="button" data-act="use" data-id="'+esc(item.id)+'">使い切った</button>'
++'<button class="btn" type="button" data-act="edit" data-id="'+esc(item.id)+'">編集</button>'
++'<button class="btn ghost danger" type="button" data-act="delete" data-id="'+esc(item.id)+'">削除</button>'
++'</div></article>';
+}).join(''):'<div class="empty">この条件の食材はありません。<br>フィルターを変えるか、新しく追加してください。</div>';
+
+$('buyCount').textContent=s.buy.length+'件';
+$('buyList').innerHTML=s.buy.length?s.buy.map(name=>
+'<div class="buy"><b>'+esc(name)+'</b><div class="actions">'
++'<button class="btn primary" type="button" data-act="restock" data-id="'+esc(name)+'">買った</button>'
++'<button class="btn ghost" type="button" data-act="drop" data-id="'+esc(name)+'">外す</button>'
++'</div></div>'
+).join(''):'<div class="empty">買い物メモは空です。</div>';
+
+const days=streak();
+$('streakText').textContent=usedTotal
+?'これまでに '+usedTotal+' 個を使い切りました。'+(days?'連続記録は '+days+' 日です。':'今日もひとつ使い切ると記録が始まります。')
+:'使い切るたびに記録が増えます。まずは期限の近いものからどうぞ。';
+}
+function change(fn,msg,party){
+const before=JSON.stringify(s);
+fn();
+if(!save()){s=JSON.parse(before);render();return false}
+render();
+if(msg)toast(msg);
+if(party)celebrate();
+return true;
+}
+function resetForm(){
+flow=null;$('addForm').reset();$('qty').value=1;$('instant').checked=!!s.instant;
+$('submitBtn').textContent='在庫に追加';$('cancelEdit').hidden=true;
+document.querySelectorAll('#quick button').forEach(b=>b.setAttribute('aria-pressed','false'));
+}
+function focusForm(field){
+document.querySelector('.side .card').scrollIntoView({behavior:'smooth',block:'start'});
+setTimeout(()=>$(field).focus({preventScroll:true}),350);
+}
+function startEdit(id){
+const item=s.stock.find(x=>x.id===id);if(!item)return;
+flow={mode:'edit',value:item.id};
+$('name').value=item.name;
+$('place').value=item.place;
+$('qty').value=item.qty;
+$('due').value=item.due||'';
+$('submitBtn').textContent='変更を保存';
+$('cancelEdit').hidden=false;
+document.querySelectorAll('#quick button').forEach(b=>b.setAttribute('aria-pressed','false'));
+focusForm('name');
+}
+function startRestock(name){
+resetForm();
+flow={mode:'restock',value:name};
+$('name').value=name;
+$('submitBtn').textContent='買ったものを在庫へ';
+$('cancelEdit').hidden=false;
+focusForm('due');
+}
+
+const favorites=['牛乳','卵','鶏むね肉','豆腐','キャベツ','冷凍うどん','ツナ缶','味噌'];
+$('favorites').innerHTML=favorites.map(n=>'<button class="fav" type="button" data-act="favorite" data-id="'+n+'">＋ '+n+'</button>').join('');
+
+$('filters').addEventListener('click',e=>{
+const b=e.target.closest('[data-filter]');if(!b)return;
+filter=b.dataset.filter;
+document.querySelectorAll('#filters .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+render();
+});
+$('quick').addEventListener('click',e=>{
+const b=e.target.closest('[data-days]');if(!b)return;
+$('due').value=b.dataset.days===''?'' :addDays(Number(b.dataset.days));
+document.querySelectorAll('#quick button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+});
+$('instant').addEventListener('change',e=>{
+change(()=>{s.instant=e.target.checked},e.target.checked?'即追加をオンにしました。':'即追加をオフにしました。');
+});
+$('addForm').addEventListener('submit',e=>{
+e.preventDefault();
+const name=$('name').value.trim().slice(0,40);
+const place=$('place').value;
+const qty=Math.min(99,Math.max(1,parseInt($('qty').value,10)||1));
+const due=$('due').value;
+if(!name){toast('品名を入れてください。');$('name').focus();return}
+if(due&&!/^\d{4}-\d{2}-\d{2}$/.test(due)){toast('期限の日付を確認してください。');return}
+const editing=flow&&flow.mode==='edit'?flow.value:'';
+if(editing&&!s.stock.some(x=>x.id===editing)){
+resetForm();toast('編集対象が見つかりませんでした。');return;
+}
+const ok=change(()=>{
+if(editing){
+const item=s.stock.find(x=>x.id===editing);
+if(item)Object.assign(item,{name,place,due,qty,demo:false});
+}else{
+s.stock.push({id:uid(),name,place,due,qty,demo:false});
+}
+s.buy=s.buy.filter(n=>!same(n,name));
+},editing?name+' を更新しました。':name+' を追加しました。');
+if(ok)resetForm();
+});
+$('cancelEdit').addEventListener('click',()=>{resetForm();toast('編集をやめました。')});
+$('clearDemo').addEventListener('click',()=>{
+if(flow&&flow.mode==='edit'&&s.stock.some(x=>x.id===flow.value&&x.demo))resetForm();
+change(()=>{s.stock=s.stock.filter(x=>!x.demo)},'見本だけ消しました。');
+});
+
+document.addEventListener('click',e=>{
+const b=e.target.closest('[data-act]');if(!b)return;
+const act=b.dataset.act,id=b.dataset.id;
+if(act==='favorite'){
+const place=id==='冷凍うどん'?'冷凍庫':id==='ツナ缶'?'食品庫':'冷蔵庫';
+if($('instant').checked&&!flow&&!$('name').value.trim()&&!$('due').value&&$('qty').value==='1'){
+change(()=>{
+s.stock.push({id:uid(),name:id,place,due:'',qty:1,demo:false});
+s.buy=s.buy.filter(n=>!same(n,id));
+},id+' を期限なしで1個追加。');
+return;
+}
+$('name').value=id;
+if(!flow)$('place').value=place;
+$('due').focus();return;
+}
+if(act==='edit'){startEdit(id);return}
+if(act==='restock'){startRestock(id);return}
+if(act==='drop'){change(()=>{s.buy=s.buy.filter(x=>!same(x,id))},id+' をメモから外しました。');return}
+const item=s.stock.find(x=>x.id===id);if(!item)return;
+if(act==='delete'){
+if(flow&&flow.mode==='edit'&&flow.value===item.id)resetForm();
+change(()=>{s.stock=s.stock.filter(x=>x.id!==id)},item.name+' を在庫から削除。');return;
+}
+if(act==='use'){
+const finished=item.qty===1;
+const addBuy=finished&&!item.demo&&!s.stock.some(x=>x.id!==item.id&&!x.demo&&same(x.name,item.name))&&!s.buy.some(n=>same(n,item.name));
+if(flow&&flow.mode==='edit'&&flow.value===item.id)resetForm();
+change(()=>{
+if(!item.demo){const d=local();s.used[d]=(s.used[d]||0)+1}
+if(finished)s.stock=s.stock.filter(x=>x.id!==id);else item.qty--;
+if(addBuy)s.buy.push(item.name);
+},item.name+(finished?' を使い切りました。':'：残り '+(item.qty-1)+'。')+(addBuy?' 買い物メモに追加。':''),true);
+}
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&viewedDay!==local())render()});
+setInterval(()=>{if(viewedDay!==local())render()},30000);
+render();
+</script>
+</body>
+</html>
