@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>どっちが割安？単価比較ツール｜サトケンの早番工作室</title>
+<meta name="description" content="2商品の価格と量から100g/100mLあたりの単価と差額を計算。単位違いは比較しない旨を表示。登録不要・18歳以上向け。">
+<meta property="og:title" content="どっちが割安？単価比較ツール｜サトケンの早番工作室">
+<meta property="og:description" content="価格と量を入れるだけで100g/100mL単価と差額をすぐ計算。g↔kg・mL↔L換算対応、単位違いは比較しません。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="unitprice.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="どっちが割安？単価比較ツール｜サトケンの早番工作室">
+<meta name="twitter:description" content="2商品の価格と量から100g/100mL単価と差額を表示。登録不要・消音・18歳以上向け。">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e293b'/%3E%3Cpath d='M16 42h32M22 36l6-16 6 16M38 36l6-16' stroke='%23fbbf24' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='24' r='4' fill='%23ffffff'/%3E%3C/svg%3E">
+
+
+
+<style>
+  :root {
+    --bg: #f3f5f7;
+    --card: #ffffff;
+    --ink: #18202c;
+    --muted: #526071;
+    --subtle: #64748b;
+    --border: #cfd8e3;
+    --slate: #1e293b;
+    --teal: #0f766e;
+    --teal-dark: #0b5d57;
+    --teal-soft: #e6f4f2;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --amber-ink: #92400e;
+    --err: #dc2626;
+    --err-soft: #fef2f2;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Yu Gothic UI', 'Meiryo', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .app {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 12px 14px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--slate);
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .back-link:hover { background: #e2e8f0; }
+  .pill-info {
+    font-size: 0.71rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: #e9eef4;
+    padding: 4px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .hero {
+    background: var(--slate);
+    color: #fff;
+    border-radius: 16px;
+    padding: 16px 16px 14px;
+  }
+  .hero-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #fde68a;
+    letter-spacing: 0.03em;
+  }
+  .hero h1 {
+    margin: 3px 0 4px;
+    font-size: clamp(1.22rem, 5vw, 1.48rem);
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: #cbd5e1;
+  }
+
+  /* Preset quick-fill chips */
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .presets-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--subtle);
+    margin-right: 2px;
+  }
+  .chip-btn {
+    appearance: none;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--slate);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .chip-btn:hover { background: #e2e8f0; }
+
+  /* Product input cards */
+  .prod-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 15px;
+    padding: 14px;
+    box-shadow: 0 2px 8px rgba(24, 32, 44, 0.04);
+    display: grid;
+    gap: 10px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .prod-card.winner {
+    border-color: var(--teal);
+    background: #f8fdfc;
+  }
+  .prod-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .prod-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.86rem;
+    font-weight: 900;
+    color: var(--slate);
+  }
+  .prod-badge .tag {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    color: #fff;
+  }
+  .tag-a { background: #2563eb; }
+  .tag-b { background: #d97706; }
+  .win-pill {
+    display: none;
+    font-size: 0.73rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--teal);
+    color: #fff;
+  }
+  .prod-card.winner .win-pill { display: inline-block; }
+
+  .input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 9px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .input-row {
+    display: flex;
+    align-items: stretch;
+  }
+  input[type="number"], input[type="text"], select {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 10px;
+    border: 1.5px solid #c6d1de;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-family: inherit;
+  }
+  input[type="number"]:focus, input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+  }
+  .input-row input {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: 0;
+  }
+  .unit-addon {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 10px;
+    background: #f1f5f9;
+    border: 1.5px solid #c6d1de;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .qty-row {
+    display: grid;
+    grid-template-columns: 1fr 78px;
+    gap: 6px;
+  }
+  .prod-unit-preview {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 2px;
+    border-top: 1px dashed #e2e8f0;
+  }
+  .prod-unit-preview strong { color: var(--slate); }
+
+  /* Action row */
+  .actions-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .btn-calc {
+    min-height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--teal);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--teal-dark);
+    touch-action: manipulation;
+  }
+  .btn-calc:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--teal-dark); }
+  .btn-clear {
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-clear:hover { background: #f1f5f9; }
+
+  /* Result Panel */
+  .result-panel {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 14px rgba(24, 32, 44, 0.06);
+    display: grid;
+    gap: 12px;
+  }
+  .result-panel.is-ok { border-color: var(--teal); }
+  .result-panel.is-warn { border-color: var(--amber); background: #fffbeb; }
+  .result-panel.is-err { border-color: #f87171; background: var(--err-soft); }
+
+  .res-verdict {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--slate);
+    line-height: 1.3;
+    text-align: center;
+  }
+  .result-panel.is-ok .res-verdict { color: var(--teal-dark); }
+  .result-panel.is-warn .res-verdict { color: var(--amber-ink); font-size: 1.02rem; }
+  .result-panel.is-err .res-verdict { color: var(--err); font-size: 0.96rem; }
+
+  .res-diff-banner {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-diff-main {
+    font-size: 1.18rem;
+    font-weight: 900;
+  }
+  .res-diff-sub {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .res-msg {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  .res-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .rc {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    background: #f8fafc;
+    font-variant-numeric: tabular-nums;
+  }
+  .rc.is-win {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+  .rc-name {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .rc-price {
+    font-size: 1.28rem;
+    font-weight: 900;
+    color: var(--slate);
+    margin: 2px 0;
+  }
+  .rc.is-win .rc-price { color: var(--teal-dark); }
+  .rc-unit {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--subtle);
+  }
+  .rc-raw {
+    font-size: 0.7rem;
+    color: var(--subtle);
+    margin-top: 4px;
+  }
+
+  .notes {
+    font-size: 0.76rem;
+    color: var(--subtle);
+    background: #eef2f6;
+    border-radius: 12px;
+    padding: 10px 12px;
+    line-height: 1.55;
+  }
+  .footer-back {
+    display: flex;
+    justify-content: center;
+    margin-top: 4px;
+  }
+  .btn-back-foot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    color: var(--slate);
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .btn-back-foot:hover { background: #e2e8f0; }
+  .mini-footer {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--subtle);
+  }
+  @media (max-width: 360px) {
+    .input-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="back-link" href="index.html">← 工作室に戻る</a>
+      <span class="pill-info">18歳以上向け · 登録不要</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-kicker">サトケンの早番工作室 No.01</div>
+      <h1>どっちが割安？単価比較ツール</h1>
+      <p>価格と量を入れるだけで 100g / 100mL あたりの単価と差額を計算するー。</p>
+    </section>
+
+    <div class="presets" aria-label="入力例">
+      <span class="presets-label">例を入れる：</span>
+      <button type="button" class="chip-btn" data-preset="weight">お菓子(g/kg)</button>
+      <button type="button" class="chip-btn" data-preset="volume">洗剤(mL/L)</button>
+      <button type="button" class="chip-btn" data-preset="mismatch">単位違い</button>
+    </div>
+
+    <!-- Product A -->
+    <section class="prod-card" id="card-a" aria-label="商品A">
+      <div class="prod-head">
+        <span class="prod-badge"><span class="tag tag-a">A</span>商品A</span>
+        <span class="win-pill">こっちが割安</span>
+      </div>
+      <div class="input-grid">
+        <div class="field">
+          <label for="price-a">価格</label>
+          <div class="input-row">
+            <input id="price-a" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 298">
+            <span class="unit-addon">円</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="qty-a">内容量・単位</label>
+          <div class="qty-row">
+            <input id="qty-a" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 400">
+            <select id="unit-a" aria-label="商品Aの単位">
+              <option value="g">g</option>
+              <option value="kg">kg</option>
+              <option value="mL">mL</option>
+              <option value="L">L</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="prod-unit-preview">
+        <span>商品Aの単価</span>
+        <strong id="preview-a">—</strong>
+      </div>
+    </section>
+
+    <!-- Product B -->
+    <section class="prod-card" id="card-b" aria-label="商品B">
+      <div class="prod-head">
+        <span class="prod-badge"><span class="tag tag-b">B</span>商品B</span>
+        <span class="win-pill">こっちが割安</span>
+      </div>
+      <div class="input-grid">
+        <div class="field">
+          <label for="price-b">価格</label>
+          <div class="input-row">
+            <input id="price-b" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 598">
+            <span class="unit-addon">円</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="qty-b">内容量・単位</label>
+          <div class="qty-row">
+            <input id="qty-b" type="number" inputmode="decimal" min="0" step="any" placeholder="例: 1">
+            <select id="unit-b" aria-label="商品Bの単位">
+              <option value="g">g</option>
+              <option value="kg">kg</option>
+              <option value="mL">mL</option>
+              <option value="L">L</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="prod-unit-preview">
+        <span>商品Bの単価</span>
+        <strong id="preview-b">—</strong>
+      </div>
+    </section>
+
+    <div class="actions-row">
+      <button type="button" id="btn-calc" class="btn-calc">比較する</button>
+      <button type="button" id="btn-clear" class="btn-clear">クリア</button>
+    </div>
+
+    <section class="result-panel" id="result-panel" aria-live="polite">
+      <div class="res-verdict" id="res-verdict">価格と量を入れると自動で比べます</div>
+      <div class="res-diff-banner" id="res-diff-banner" hidden>
+        <div class="res-diff-main" id="res-diff-main"></div>
+        <div class="res-diff-sub" id="res-diff-sub"></div>
+      </div>
+      <p class="res-msg" id="res-msg">税込・税抜は両方で揃えて入れてねー。gとkg、mLとLは自動で揃えます。</p>
+      <div class="res-cards" id="res-cards" hidden>
+        <div class="rc" id="rc-a">
+          <div class="rc-name">商品A</div>
+          <div class="rc-price" id="rc-a-price">—</div>
+          <div class="rc-unit" id="rc-a-unit">100gあたり</div>
+          <div class="rc-raw" id="rc-a-raw"></div>
+        </div>
+        <div class="rc" id="rc-b">
+          <div class="rc-name">商品B</div>
+          <div class="rc-price" id="rc-b-price">—</div>
+          <div class="rc-unit" id="rc-b-unit">100gあたり</div>
+          <div class="rc-raw" id="rc-b-raw"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="notes">
+      ・重さ（g / kg）は <strong>100gあたり</strong>、容量（mL / L）は <strong>100mLあたり</strong> に換算して比較します。<br>
+      ・重さと容量のように<strong>単位の種類が違う場合は比較しません</strong>（比重が違うと正確に出せないため）。<br>
+      ・金額は小数第2位まで表示（四捨五入）。まとめ買いは合計の価格と量を入れてねー。
+    </div>
+
+    <div class="footer-back">
+      <a class="btn-back-foot" href="index.html">← 工作室に戻る</a>
+    </div>
+    <footer class="mini-footer">
+      18歳以上向け · 登録不要 · 消音 · 広告・販売リンクなし
+    </footer>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const UNIT_META = {
+    g:  { group: 'weight', factor: 1,    baseUnit: 'g',  perLabel: '100gあたり' },
+    kg: { group: 'weight', factor: 1000, baseUnit: 'g',  perLabel: '100gあたり' },
+    mL: { group: 'volume', factor: 1,    baseUnit: 'mL', perLabel: '100mLあたり' },
+    L:  { group: 'volume', factor: 1000, baseUnit: 'mL', perLabel: '100mLあたり' }
+  };
+
+  const el = {
+    priceA: document.getElementById('price-a'),
+    qtyA: document.getElementById('qty-a'),
+    unitA: document.getElementById('unit-a'),
+    priceB: document.getElementById('price-b'),
+    qtyB: document.getElementById('qty-b'),
+    unitB: document.getElementById('unit-b'),
+    cardA: document.getElementById('card-a'),
+    cardB: document.getElementById('card-b'),
+    prevA: document.getElementById('preview-a'),
+    prevB: document.getElementById('preview-b'),
+    panel: document.getElementById('result-panel'),
+    verdict: document.getElementById('res-verdict'),
+    diffBanner: document.getElementById('res-diff-banner'),
+    diffMain: document.getElementById('res-diff-main'),
+    diffSub: document.getElementById('res-diff-sub'),
+    msg: document.getElementById('res-msg'),
+    cards: document.getElementById('res-cards'),
+    rcA: document.getElementById('rc-a'),
+    rcB: document.getElementById('rc-b'),
+    rcAPrice: document.getElementById('rc-a-price'),
+    rcAUnit: document.getElementById('rc-a-unit'),
+    rcARaw: document.getElementById('rc-a-raw'),
+    rcBPrice: document.getElementById('rc-b-price'),
+    rcBUnit: document.getElementById('rc-b-unit'),
+    rcBRaw: document.getElementById('rc-b-raw')
+  };
+
+  function fmtYen(v) {
+    return v.toLocaleString('ja-JP', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) + '円';
+  }
+  function fmtNum(v) {
+    return v.toLocaleString('ja-JP', { maximumFractionDigits: 3 });
+  }
+
+  function parseItem(priceStr, qtyStr, unit) {
+    const hasAny = priceStr.trim() !== '' || qtyStr.trim() !== '';
+    if (!hasAny) return { state: 'empty', unit };
+    if (priceStr.trim() === '' || qtyStr.trim() === '') {
+      return { state: 'incomplete', unit };
+    }
+    const price = Number(priceStr);
+    const qty = Number(qtyStr);
+    if (!Number.isFinite(price) || !Number.isFinite(qty) || price < 0 || qty <= 0) {
+      return { state: 'invalid', unit };
+    }
+    const meta = UNIT_META[unit];
+    const baseQty = qty * meta.factor;
+    const per100 = (price / baseQty) * 100;
+    return {
+      state: 'valid',
+      price,
+      qty,
+      unit,
+      group: meta.group,
+      baseQty,
+      baseUnit: meta.baseUnit,
+      perLabel: meta.perLabel,
+      per100
+    };
+  }
+
+  function compareItems(a, b) {
+    if (a.state === 'invalid' || b.state === 'invalid') {
+      return { status: 'invalid' };
+    }
+    if (a.state !== 'valid' || b.state !== 'valid') {
+      return { status: 'waiting' };
+    }
+    if (a.group !== b.group) {
+      return { status: 'unit_mismatch', a, b };
+    }
+    const diff = Math.abs(a.per100 - b.per100);
+    const perUnit = a.perLabel;
+    if (diff < 0.005) {
+      return { status: 'tie', a, b, diff: 0, perUnit };
+    }
+    const winner = a.per100 < b.per100 ? 'A' : 'B';
+    const high = Math.max(a.per100, b.per100);
+    const pct = high > 0 ? (diff / high) * 100 : 0;
+    return { status: 'ok', winner, a, b, diff, pct, perUnit };
+  }
+
+  function update() {
+    const a = parseItem(el.priceA.value, el.qtyA.value, el.unitA.value);
+    const b = parseItem(el.priceB.value, el.qtyB.value, el.unitB.value);
+
+    el.prevA.textContent = a.state === 'valid'
+      ? a.perLabel + ' ' + fmtYen(a.per100) + '（' + fmtNum(a.baseQty) + a.baseUnit + '）'
+      : (a.state === 'invalid' ? '0より大きい量を入力' : '—');
+    el.prevB.textContent = b.state === 'valid'
+      ? b.perLabel + ' ' + fmtYen(b.per100) + '（' + fmtNum(b.baseQty) + b.baseUnit + '）'
+      : (b.state === 'invalid' ? '0より大きい量を入力' : '—');
+
+    el.cardA.classList.remove('winner');
+    el.cardB.classList.remove('winner');
+    el.rcA.classList.remove('is-win');
+    el.rcB.classList.remove('is-win');
+    el.diffBanner.hidden = true;
+    el.cards.hidden = true;
+    el.panel.className = 'result-panel';
+
+    const res = compareItems(a, b);
+    window.__UNITPRICE_LAST__ = res;
+
+    if (res.status === 'invalid') {
+      el.panel.classList.add('is-err');
+      el.verdict.textContent = '入力値を確認してねー';
+      el.msg.textContent = '価格は0以上、内容量は0より大きい数字で入れてください。';
+      return;
+    }
+
+    if (res.status === 'waiting') {
+      el.verdict.textContent = '価格と量を入れると自動で比べます';
+      el.msg.textContent = '税込・税抜は両方で揃えて入れてねー。gとkg、mLとLは自動で揃えます。';
+      return;
+    }
+
+    // Fill individual cards for both unit_mismatch, tie, and ok
+    el.cards.hidden = false;
+    el.rcAPrice.textContent = fmtYen(a.per100);
+    el.rcAUnit.textContent = a.perLabel;
+    el.rcARaw.textContent = fmtNum(a.price) + '円 / ' + fmtNum(a.qty) + a.unit + (a.unit !== a.baseUnit ? '（' + fmtNum(a.baseQty) + a.baseUnit + '）' : '');
+    el.rcBPrice.textContent = fmtYen(b.per100);
+    el.rcBUnit.textContent = b.perLabel;
+    el.rcBRaw.textContent = fmtNum(b.price) + '円 / ' + fmtNum(b.qty) + b.unit + (b.unit !== b.baseUnit ? '（' + fmtNum(b.baseQty) + b.baseUnit + '）' : '');
+
+    if (res.status === 'unit_mismatch') {
+      el.panel.classList.add('is-warn');
+      el.verdict.textContent = '単位が違うため比較しません';
+      el.msg.textContent = '重さ（g / kg）と容量（mL / L）は単位が異なるため、割安判定と差額計算は行いません。各商品の単価だけ参考表示しています。';
+      return;
+    }
+
+    if (res.status === 'tie') {
+      el.panel.classList.add('is-ok');
+      el.verdict.textContent = 'どちらもほぼ同じ単価です';
+      el.diffBanner.hidden = false;
+      el.diffMain.textContent = '差額 0.00円（' + res.perUnit + '）';
+      el.diffSub.textContent = '好きなサイズや賞味期限で選んでOKー';
+      el.msg.textContent = '小数第2位までで一致しました。';
+      return;
+    }
+
+    // Winner found
+    el.panel.classList.add('is-ok');
+    el.diffBanner.hidden = false;
+    const isA = res.winner === 'A';
+    if (isA) {
+      el.cardA.classList.add('winner');
+      el.rcA.classList.add('is-win');
+    } else {
+      el.cardB.classList.add('winner');
+      el.rcB.classList.add('is-win');
+    }
+    el.verdict.textContent = '商品' + res.winner + ' のほうが割安だわー！';
+    el.diffMain.textContent = res.perUnit + ' ' + fmtYen(res.diff) + ' お得';
+    el.diffSub.textContent = '割高な方より約 ' + res.pct.toFixed(1) + '% 安い';
+    const refQty = Math.min(a.baseQty, b.baseQty);
+    const equivSave = (res.diff / 100) * refQty;
+    el.msg.textContent = fmtNum(refQty) + a.baseUnit + ' あたりに換算すると ' + fmtYen(equivSave) + ' の差が出るよー。';
+  }
+
+  // Expose helper for automated numeric verification
+  window.__UNITPRICE_CALC__ = { parseItem, compareItems };
+
+  const PRESETS = {
+    weight: { pa: '298', qa: '400', ua: 'g', pb: '598', qb: '1', ub: 'kg' },
+    volume: { pa: '398', qa: '750', ua: 'mL', pb: '698', qb: '1.5', ub: 'L' },
+    mismatch: { pa: '250', qa: '300', ua: 'g', pb: '250', qb: '300', ub: 'mL' }
+  };
+
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = PRESETS[btn.dataset.preset];
+      if (!p) return;
+      el.priceA.value = p.pa; el.qtyA.value = p.qa; el.unitA.value = p.ua;
+      el.priceB.value = p.pb; el.qtyB.value = p.qb; el.unitB.value = p.ub;
+      update();
+    });
+  });
+
+  [el.priceA, el.qtyA, el.unitA, el.priceB, el.qtyB, el.unitB].forEach(input => {
+    input.addEventListener('input', update);
+    input.addEventListener('change', update);
+  });
+
+  document.getElementById('btn-calc').addEventListener('click', update);
+  document.getElementById('btn-clear').addEventListener('click', () => {
+    el.priceA.value = ''; el.qtyA.value = ''; el.unitA.value = 'g';
+    el.priceB.value = ''; el.qtyB.value = ''; el.unitB.value = 'g';
+    update();
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

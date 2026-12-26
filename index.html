@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>サトケンの早番工作室｜小道具とミニゲーム置き場</title>
+<meta name="description" content="早番上がりにAIで作った小道具とミニゲームの置き場。登録不要・消音・スマホ縦画面対応。18歳以上向け。">
+<meta property="og:title" content="サトケンの早番工作室">
+<meta property="og:description" content="棚番ピッキング30秒・単価比較ツールなど、登録不要・消音で使える小道具置き場（18歳以上向け）。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="index.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="サトケンの早番工作室">
+<meta name="twitter:description" content="棚番ピッキング30秒・どっちが割安？単価比較ツール。登録不要・消音・スマホ向け（18歳以上向け）。">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e293b'/%3E%3Crect x='14' y='18' width='36' height='28' rx='4' fill='%23f59e0b'/%3E%3Cpath d='M14 26h36M32 18v28' stroke='%231e293b' stroke-width='3'/%3E%3Crect x='22' y='31' width='20' height='9' rx='2' fill='%23ffffff'/%3E%3C/svg%3E">
+
+
+
+<style>
+  :root {
+    --bg: #f3f5f7;
+    --grid: #e4e9ee;
+    --card: #ffffff;
+    --ink: #18202c;
+    --muted: #526071;
+    --subtle: #6b7785;
+    --border: #d8e0e8;
+    --teal: #0f766e;
+    --teal-dark: #0b5d57;
+    --teal-soft: #e6f4f2;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --amber-ink: #92400e;
+    --slate: #1e293b;
+    --shadow: 0 2px 10px rgba(24, 32, 44, 0.06);
+    --shadow-lg: 0 8px 24px rgba(24, 32, 44, 0.09);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    font-family: 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Yu Gothic UI', 'Meiryo', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 16px 40px;
+  }
+  /* Header */
+  .site-header {
+    background: var(--slate);
+    color: #fff;
+    border-radius: 16px;
+    padding: 18px 18px 16px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 4px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #f59e0b,
+      #f59e0b 10px,
+      #1e293b 10px,
+      #1e293b 20px
+    );
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: clamp(1.18rem, 4.6vw, 1.48rem);
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+  }
+  .age-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #f1f5f9;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .lead {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+  }
+  .header-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .h-chip {
+    font-size: 0.74rem;
+    background: rgba(15, 118, 110, 0.32);
+    border: 1px solid rgba(94, 234, 212, 0.35);
+    color: #ccfbf1;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  /* Section heading */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 22px 2px 10px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--slate);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .section-head h2::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 16px;
+    border-radius: 3px;
+    background: var(--amber);
+  }
+  .section-note {
+    font-size: 0.76rem;
+    color: var(--subtle);
+  }
+
+  /* Featured Latest Card */
+  .featured-card {
+    background: var(--card);
+    border: 2px solid var(--teal);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow-lg);
+    display: grid;
+    gap: 14px;
+  }
+  .featured-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge-new {
+    background: var(--amber);
+    color: #fff;
+    font-size: 0.73rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+  .badge-num {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .featured-title {
+    margin: 0;
+    font-size: clamp(1.32rem, 5vw, 1.65rem);
+    font-weight: 900;
+    color: var(--slate);
+    line-height: 1.25;
+  }
+  .mini-shelf-preview {
+    background: #eef2f6;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: grid;
+    gap: 10px;
+  }
+  .preview-order {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--slate);
+    color: #fff;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .preview-order .mark {
+    color: #fbbf24;
+    font-size: 1.05rem;
+  }
+  .preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .p-cell {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 7px 4px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 0.78rem;
+    color: var(--ink);
+  }
+  .p-cell span {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .p-cell.is-target {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+  }
+  .p-cell.is-target span {
+    color: var(--teal-dark);
+  }
+  .p-cell.is-trap {
+    border-color: #fdba74;
+    background: #fff7ed;
+  }
+  .featured-desc {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--muted);
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .meta-pill {
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 20px;
+    border-radius: 12px;
+    background: var(--teal);
+    color: #fff;
+    font-size: 1.04rem;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 3px 0 var(--teal-dark);
+    transition: transform 0.08s ease, background 0.12s ease;
+  }
+  .btn-primary:hover { background: var(--teal-dark); }
+  .btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--teal-dark); }
+
+  /* Work cards grid */
+  .works-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 620px) {
+    .works-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .featured-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: center;
+    }
+  }
+  .featured-body {
+    display: grid;
+    gap: 14px;
+  }
+  .featured-info {
+    display: grid;
+    gap: 12px;
+  }
+  .work-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .work-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .work-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: var(--slate);
+  }
+  .work-tag.game { background: var(--teal-soft); color: var(--teal-dark); }
+  .work-tag.tool { background: var(--amber-soft); color: var(--amber-ink); }
+  .work-time {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--subtle);
+    font-variant-numeric: tabular-nums;
+  }
+  .work-card h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--slate);
+  }
+  .work-card p {
+    margin: 0;
+    font-size: 0.87rem;
+    color: var(--muted);
+    flex: 1;
+  }
+  .btn-card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--teal);
+    background: #fff;
+    color: var(--teal-dark);
+    font-size: 0.94rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .btn-card:hover { background: var(--teal); color: #fff; }
+  .btn-card.solid { background: var(--teal); color: #fff; }
+  .btn-card.solid:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+
+  /* Note box */
+  .about-box {
+    margin-top: 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 0.84rem;
+    color: var(--muted);
+    box-shadow: var(--shadow);
+  }
+  .about-box strong { color: var(--ink); }
+
+  /* Footer */
+  .site-footer {
+    margin-top: 22px;
+    padding: 14px 6px 4px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.77rem;
+    color: var(--subtle);
+    display: grid;
+    gap: 6px;
+  }
+  .blog-link-note a {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .blog-link-note a:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="5" width="18" height="14" rx="2" fill="#f59e0b" stroke="#1e293b" stroke-width="1.8"/>
+              <path d="M3 10h18M12 5v14" stroke="#1e293b" stroke-width="1.8"/>
+              <rect x="6.5" y="12.5" width="11" height="4.5" rx="1" fill="#ffffff"/>
+            </svg>
+          </div>
+          <h1>サトケンの早番工作室</h1>
+        </div>
+        <span class="age-badge">18歳以上向け</span>
+      </div>
+      <p class="lead">早番の倉庫勤務から帰って、AIでコツコツ作った小道具とミニゲームを置いてるー。</p>
+      <div class="header-chips">
+        <span class="h-chip">登録不要</span>
+        <span class="h-chip">消音・音なし</span>
+        <span class="h-chip">スマホ縦画面対応</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="section-head">
+        <h2>最新作</h2>
+        <span class="section-note">まずはこれからどうぞー</span>
+      </div>
+
+      <article class="featured-card" aria-label="最新作 棚番ピッキング30秒">
+        <div class="featured-top">
+          <span class="badge-new">NEW 最新作</span>
+          <span class="badge-num">No.02 · ミニゲーム</span>
+        </div>
+        <div class="featured-body">
+          <div class="featured-info">
+            <h3 class="featured-title">棚番ピッキング30秒</h3>
+            <p class="featured-desc">
+              3×4の棚から指示された「棚番とマーク（例：A-07の△）」を探してタップ。
+              A-70みたいな紛らわしい棚番がすぐ近くに並ぶので、落ち着いて目が追えるか試せるー。
+            </p>
+            <div class="meta-row">
+              <span class="meta-pill">所要時間：30秒</span>
+              <span class="meta-pill">消音</span>
+              <span class="meta-pill">正解数・取り違え数別表示</span>
+            </div>
+            <a class="btn-primary" href="pick30.html">
+              遊ぶ（棚番ピッキング30秒） →
+            </a>
+          </div>
+          <div class="mini-shelf-preview" aria-hidden="true">
+            <div class="preview-order">指示：<span class="shelf-demo">A-07</span> の <span class="mark">△</span></div>
+            <div class="preview-grid">
+              <div class="p-cell is-trap">A-70<span>△</span></div>
+              <div class="p-cell is-target">A-07<span>△</span></div>
+              <div class="p-cell">B-07<span>△</span></div>
+              <div class="p-cell">A-07<span>○</span></div>
+              <div class="p-cell">A-17<span>□</span></div>
+              <div class="p-cell">C-07<span>◇</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="section-head">
+        <h2>作品一覧</h2>
+        <span class="section-note">全2本（少しずつ増やす予定ー）</span>
+      </div>
+
+      <section class="works-grid" aria-label="作品一覧">
+        <article class="work-card">
+          <div class="work-card-head">
+            <span class="work-tag game">No.02 · ミニゲーム</span>
+            <span class="work-time">所要時間：30秒</span>
+          </div>
+          <h3>棚番ピッキング30秒</h3>
+          <p>
+            3×4棚から指示（棚番＋マーク）を探してタップ。紛らわしい棚番を避けて30秒で何個取れるか挑戦。正解数と取り違え数を別々に表示するー。
+          </p>
+          <a class="btn-card solid" href="pick30.html">遊ぶ</a>
+        </article>
+
+        <article class="work-card">
+          <div class="work-card-head">
+            <span class="work-tag tool">No.01 · 実用ツール</span>
+            <span class="work-time">所要時間：約10秒</span>
+          </div>
+          <h3>どっちが割安？単価比較ツール</h3>
+          <p>
+            2商品の価格と量を入れると、100gまたは100mLあたりの単価と差額を計算。gとkg、mLとLは自動換算して、単位違いは比較しない旨を表示するー。
+          </p>
+          <a class="btn-card" href="unitprice.html">遊ぶ・使う</a>
+        </article>
+      </section>
+
+      <section class="about-box" aria-label="工作室について">
+        <strong>この工作室について：</strong>
+        全部ブラウザだけで動きます（インストール・登録不要）。
+        各作品ページには広告・販売リンク・外部サムネ・音は置いてないので、休憩中や移動中にも安心して触れるー。
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>※18歳以上向けページです（本ページおよび各作品に成人向け広告・画像・販売リンクはありません）。</div>
+      <div class="blog-link-note">
+        サトケンの別ページ（ブログ・18歳以上向け）：
+      </div>
+      <div>© サトケンの早番工作室</div>
+    </footer>
+  </div>
+<footer style="text-align:center;padding:24px;font-family:sans-serif"><a href="https://note.com/satoken_hayaban">note</a> ｜ <a href="https://x.com/cospanavi">X @cospanavi</a></footer></body>
+</html>
