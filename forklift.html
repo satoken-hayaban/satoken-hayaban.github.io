@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101116">
+<title>フォークリフト | サトケンの早番工作室</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#101116;color:#fafafa;font:16px/1.65 system-ui,"Noto Sans JP",sans-serif;--accent:#ff893e;--panel:#1c1e26;--muted:#b5b7c4}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button,a,select{touch-action:manipulation}button{background:#282b35;border:0;border-radius:10px;font-weight:700;cursor:pointer;padding:10px 16px}button:hover{filter:brightness(1.16)}button.active,.primary{background:var(--accent);color:#150f0b}header{border-bottom:1px solid #ffffff15}nav,main,footer{width:min(1120px,92%);margin:auto}nav,.row,footer,.brand,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:76px}.brand{font-size:19px;font-weight:900;letter-spacing:-.04em;gap:10px}.links{gap:22px;font-size:18px;font-weight:900}.links a:hover,.back:hover{color:var(--accent)}footer{border-top:1px solid #ffffff1a;padding:26px 0;margin-top:54px;font:12px monospace;color:var(--muted)}h1,h2,h3,p{margin:0}small,.back{color:var(--muted);font-size:14px}button:focus-visible,a:focus-visible,input:focus,select:focus{outline:2px solid var(--accent)}[hidden]{display:none!important}@media(max-width:600px){nav{height:62px}.brand{font-size:15px;gap:6px}.brand svg{width:25px}.links{gap:14px;font-size:16px}.back{font-size:12px}}
+nav{height:55px}main{width:min(960px,100%)}.hud{padding:9px 14px;gap:6px;font-size:14px;flex-wrap:wrap}h1{font-size:clamp(15px,3vw,21px)}.hud button{padding:6px 9px;font-size:13px}.hud b{font:900 19px monospace}.stage{position:relative;height:calc(100dvh - 118px);min-height:360px;max-height:850px;overflow:hidden;background:#172238;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:16px}canvas{display:block;width:100%;height:100%}.overlay{position:absolute;inset:0;background:#0b0f1c77;display:grid;place-items:center;z-index:4}.dialog{background:#171923f5;border:1px solid #ffffff30;width:min(380px,90%);padding:25px;border-radius:20px;text-align:center;box-shadow:0 16px 44px #0005}.dialog p{margin:12px 0 18px;color:#dcdeeb}.primary{width:100%}#hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#101322dd;padding:7px 15px;border-radius:24px;font-size:14px;pointer-events:none}#stick{position:absolute;bottom:22px;left:24px;width:114px;height:114px;background:#10111675;border-radius:50%;border:2px solid #ffffff88;touch-action:none}#stick i{position:absolute;inset:30px;background:#ff934b;border:3px solid #ffdba6;border-radius:50%;box-shadow:0 5px 15px #0005}.help{padding:16px;color:var(--muted);font-size:14px}@media(max-width:560px){.stage{border-radius:0}.hud{padding:9px 8px;font-size:12px}.hud button{font-size:12px}.hud b{font-size:16px}}@media(max-height:550px) and (orientation:landscape){header{display:none}.stage{height:calc(100dvh - 55px);min-height:240px}.dialog{padding:12px}.dialog p{margin:5px 0}.hud{padding:6px}.hud h1:before{content:"← "}}</style></head>
+<body><header><nav><a class="brand" href="index.html"><svg width="34" height="36" viewBox="0 0 34 36" fill="#ff8535"><path d="M1 10L17 1l16 9-16 9zM1 13l14.5 8v14L1 27zM18.5 21l14.5-8v14l-14.5 8z"/><path d="M8 6l16 9v6l4-2v-6L12 4z" fill="#111217"/></svg>サトケンの早番工作室</a><a class="back" href="index.html">← 一覧へ</a></nav></header><main><div class="hud row"><h1><a href="index.html">フォークリフト</a></h1><span>スコア <b id="score">0</b></span><span id="extra">60秒</span><button id="restart">リスタート</button></div>
+<div class="stage" id="stage"><div id="hint"></div><div id="stick"><i></i></div>
+<div class="overlay" id="overlay"><div class="dialog"><h2 id="title">フォークリフト</h2><p id="detail">左下のスティックか矢印キー・WASDで移動。黄色の荷物に近づいて拾い、緑の棚に届けよう。60秒で何個運べる？</p><button id="start" class="primary">ゲーム開始</button></div></div></div>
+<p class="help">左下のスティックか矢印キー・WASDで移動。黄色の荷物に近づいて拾い、緑の棚に届けよう。60秒で何個運べる？　<a href="index.html">← 一覧へ</a></p></main>
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),stage=$('stage'),hint=$('hint'),overlay=$('overlay')
+function boot(){
+ const T=THREE,scene=new T.Scene(),cam=new T.OrthographicCamera(-10,10,10,-10,.1,150)
+ const renderer=new T.WebGLRenderer({antialias:true,alpha:true})
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))
+ stage.prepend(renderer.domElement)
+ scene.add(new T.HemisphereLight(0xfffaff,0xa0baff,1.85))
+ const sun=new T.DirectionalLight(0xffecd6,2.15)
+ sun.position.set(6,12,7);scene.add(sun)
+ const cube=new T.BoxGeometry(),mats=new Map()
+ function block(parent,x,y,z,w,h,d,c){
+  if(!mats.has(c))mats.set(c,c.isTexture?new T.MeshLambertMaterial({map:c}):new T.MeshLambertMaterial({color:c}))
+  const obj=new T.Mesh(cube,mats.get(c))
+  obj.scale.set(w,h,d);obj.position.set(x,y,z);parent.add(obj);return obj
+ }
+ function group(){const g=new T.Group();scene.add(g);return g}
+ function cardboard(){
+  const c=document.createElement('canvas');c.width=c.height=128
+  const ctx=c.getContext('2d')
+  function rect(color,...args){ctx.fillStyle=color;ctx.fillRect(...args)}
+  rect('#7e421e',0,0,128,128);rect('#d88c42',3,3,122,122);rect('#f6bd71',4,4,120,4)
+  rect('#ffdb93',50,3,28,39);rect('#fff4dd',12,80,48,34)
+  for(let i=0;i<11;i++)rect('#342432',16+i*4,88,i%3+1,18)
+  ctx.fillStyle='#673617';ctx.font='bold 28px sans-serif';ctx.fillText('↑↑',77,112)
+  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;return map
+ }
+ const carton=cardboard(),orange=0xff751b,metal=0x27344e
+ const box=(x,y,z,w=1,h=w,d=w)=>block(scene,x,y,z,w,h,d,carton)
+ function view(width,height,x,y,z,target=0){
+  const ar=stage.clientWidth/stage.clientHeight,v=Math.max(height,width/ar)/2
+  cam.left=-v*ar;cam.right=v*ar;cam.top=v;cam.bottom=-v
+  cam.position.set(x,y+target,z);cam.lookAt(0,target,0);cam.updateProjectionMatrix();cam.updateMatrixWorld()
+ }
+ let running=false,score=0,last=0
+ function display(){ $('score').textContent=score }
+ function finish(title){
+  running=false;$('title').textContent=title;$('detail').textContent='スコア '+score+'　'+help
+  $('start').textContent='もう一度プレイ';overlay.hidden=false
+ }
+ function start(){
+  score=0;display();running=true;overlay.hidden=true;last=performance.now();reset();resize()
+ }
+ const help=$('detail').textContent
+ $('start').onclick=$('restart').onclick=e=>{e.currentTarget.blur();start()}
+ function resize(){
+  renderer.setSize(stage.clientWidth,stage.clientHeight,false);frame();renderer.render(scene,cam)
+ }
+ function loop(now){
+  requestAnimationFrame(loop)
+  const dt=Math.max(0,(now-last)/1000);last=now
+  if(!running||document.hidden)return
+  tick(Math.min(.05,dt),dt);renderer.render(scene,cam)
+ }
+ document.addEventListener('visibilitychange',()=>last=performance.now())
+ window.addEventListener('resize',resize)
+ scene.background=new T.Color(0x162137)
+ block(scene,0,-.24,0,15,.44,17,0x536580)
+ const grid=new T.GridHelper(16,16,0x42536e,0x42536e);scene.add(grid)
+ for(const x of [-5,5])for(let z=-7;z<=7;z+=2)block(scene,x,.025,z,.09,.02,1,0xffbf37)
+ const racks=[]
+ for(const x of [-6.4,6.4])for(const z of [-5,0,5]){
+  for(const dx of [-.85,.85])for(const dz of [-1.8,1.8])block(scene,x+dx,1.2,z+dz,.12,2.4,.12,metal)
+  for(const y of [.2,1.45])block(scene,x,y,z,1.9,.16,3.8,orange)
+  for(const dz of [-1.15,0,1.15])box(x,2.04,z+dz,1)
+  racks.push({x:x*.70,z,pad:block(scene,x*.70,.06,z,1.8,.07,2.8,0x26ef9c)})
+ }
+ const truck=group()
+ block(truck,0,.57,0,1.44,.8,1.95,orange)
+ block(truck,0,1.12,.16,1.22,.43,1.12,0x183956)
+ block(truck,0,1.45,.2,1.38,.2,1.32,0xffae22)
+ block(truck,0,1.58,.2,.95,.08,.09,metal)
+ block(truck,.5,1.62,.64,.23,.21,.23,0xff4411)
+ for(const x of [-.72,.72])for(const z of [-.59,.59])block(truck,x,.35,z,.26,.65,.55,0x161822)
+ for(const x of [-.48,.48]){
+  block(truck,x,.95,-1,.16,1.9,.14,metal)
+  block(truck,x,.18,-1.65,.2,.14,1.42,0xc5d8ed)
+ }
+ const cargo=box(0,0,0,1.36),pad=block(scene,0,.07,0,2,.1,2,0xffc000)
+ let held,time,target,ax=0,az=0,pointer=null,keys={}
+ const stick=$('stick'),knob=stick.firstElementChild
+ function drag(e){
+  if(pointer!==e.pointerId)return
+  const rect=stick.getBoundingClientRect(),x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2
+  const d=Math.max(36,Math.hypot(x,y));ax=x/d;az=y/d
+  knob.style.transform='translate('+ax*36+'px,'+az*36+'px)'
+ }
+ function release(){pointer=null;ax=az=0;knob.style.transform=''}
+ stick.onpointerdown=e=>{pointer=e.pointerId;stick.setPointerCapture(pointer);drag(e)}
+ stick.onpointermove=drag;stick.onlostpointercapture=release
+ onkeydown=e=>{if(e.key.startsWith('Arrow'))e.preventDefault();keys[e.key.toLowerCase()]=1}
+ onkeyup=e=>delete keys[e.key.toLowerCase()]
+ onblur=()=>{keys={};release()}
+ function spawn(){
+  held=false;pad.visible=true;racks.forEach(r=>r.pad.visible=false)
+  scene.attach(cargo);cargo.rotation.set(0,0,0)
+  const x=score?Math.random()*5-2.5:0,z=score?Math.random()*11-5.5:-2
+  pad.position.set(x,.08,z);cargo.position.set(x,.84,z)
+  hint.textContent='黄色の荷物を拾おう'
+ }
+ function reset(){
+  time=60;$('extra').textContent='60秒';release();keys={}
+  truck.position.set(0,0,4);truck.rotation.y=0;spawn()
+ }
+ function frame(){view(15.6,stage.clientWidth>stage.clientHeight*1.3?18:22,0,30,17,stage.clientWidth>stage.clientHeight*1.3?0:-2.9)}
+ function tick(dt,elapsed){
+  time=Math.max(0,time-elapsed);$('extra').textContent=Math.ceil(time)+'秒'
+  if(!time)return finish('タイムアップ！')
+  const x=ax+Number(!!(keys.d||keys.arrowright))-Number(!!(keys.a||keys.arrowleft))
+  const z=az+Number(!!(keys.s||keys.arrowdown))-Number(!!(keys.w||keys.arrowup))
+  const len=Math.hypot(x,z),pos=truck.position
+  if(len>.08){
+   const step=dt*6.6/Math.max(1,len)
+   pos.x=T.MathUtils.clamp(pos.x+x*step,-4.42,4.42);pos.z=T.MathUtils.clamp(pos.z+z*step,-6.6,6.6)
+   truck.rotation.y=Math.atan2(-x,-z)
+  }
+  const goal=held?target:pad.position
+  const dist=Math.hypot(goal.x-pos.x,goal.z-pos.z)
+  if(!held&&dist<1.8){
+   held=true;truck.add(cargo);cargo.position.set(0,.98,-1.72);pad.visible=false
+   target=racks[Math.floor(Math.random()*6)];target.pad.visible=true
+   hint.textContent='緑の棚へ運ぼう　'+(target.x<0?'左':'右')+({[-5]:'上',0:'中央',5:'下'}[target.z])
+  }else if(held&&dist<1.56){score+=10;display();spawn()}
+ }
+
+ reset();resize();requestAnimationFrame(loop)
+}
+try{boot()}catch(err){
+ console.error(err);$('detail').textContent=window.THREE?'3D表示を開始できません。WebGL対応のブラウザで開いてください。':'Three.jsを読み込めません。通信環境を確認して再読み込みしてください。'
+ $('start').hidden=$('restart').hidden=true
+}
+</script>
+</body></html>

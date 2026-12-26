@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101116">
+<title>段ボール崩し | サトケンの早番工作室</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#101116;color:#fafafa;font:16px/1.65 system-ui,"Noto Sans JP",sans-serif;--accent:#ff893e;--panel:#1c1e26;--muted:#b5b7c4}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button,a,select{touch-action:manipulation}button{background:#282b35;border:0;border-radius:10px;font-weight:700;cursor:pointer;padding:10px 16px}button:hover{filter:brightness(1.16)}button.active,.primary{background:var(--accent);color:#150f0b}header{border-bottom:1px solid #ffffff15}nav,main,footer{width:min(1120px,92%);margin:auto}nav,.row,footer,.brand,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:76px}.brand{font-size:19px;font-weight:900;letter-spacing:-.04em;gap:10px}.links{gap:22px;font-size:18px;font-weight:900}.links a:hover,.back:hover{color:var(--accent)}footer{border-top:1px solid #ffffff1a;padding:26px 0;margin-top:54px;font:12px monospace;color:var(--muted)}h1,h2,h3,p{margin:0}small,.back{color:var(--muted);font-size:14px}button:focus-visible,a:focus-visible,input:focus,select:focus{outline:2px solid var(--accent)}[hidden]{display:none!important}@media(max-width:600px){nav{height:62px}.brand{font-size:15px;gap:6px}.brand svg{width:25px}.links{gap:14px;font-size:16px}.back{font-size:12px}}
+nav{height:55px}main{width:min(960px,100%)}.hud{padding:9px 14px;gap:6px;font-size:14px;flex-wrap:wrap}h1{font-size:clamp(15px,3vw,21px)}.hud button{padding:6px 9px;font-size:13px}.hud b{font:900 19px monospace}.stage{position:relative;height:calc(100dvh - 118px);min-height:360px;max-height:850px;overflow:hidden;background:#172238;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:16px}canvas{display:block;width:100%;height:100%}.overlay{position:absolute;inset:0;background:#0b0f1c77;display:grid;place-items:center;z-index:4}.dialog{background:#171923f5;border:1px solid #ffffff30;width:min(380px,90%);padding:25px;border-radius:20px;text-align:center;box-shadow:0 16px 44px #0005}.dialog p{margin:12px 0 18px;color:#dcdeeb}.primary{width:100%}#hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#101322dd;padding:7px 15px;border-radius:24px;font-size:14px;pointer-events:none}#stick{position:absolute;bottom:22px;left:24px;width:114px;height:114px;background:#10111675;border-radius:50%;border:2px solid #ffffff88;touch-action:none}#stick i{position:absolute;inset:30px;background:#ff934b;border:3px solid #ffdba6;border-radius:50%;box-shadow:0 5px 15px #0005}.help{padding:16px;color:var(--muted);font-size:14px}@media(max-width:560px){.stage{border-radius:0}.hud{padding:9px 8px;font-size:12px}.hud button{font-size:12px}.hud b{font-size:16px}}@media(max-height:550px) and (orientation:landscape){header{display:none}.stage{height:calc(100dvh - 55px);min-height:240px}.dialog{padding:12px}.dialog p{margin:5px 0}.hud{padding:6px}.hud h1:before{content:"← "}}</style></head>
+<body><header><nav><a class="brand" href="index.html"><svg width="34" height="36" viewBox="0 0 34 36" fill="#ff8535"><path d="M1 10L17 1l16 9-16 9zM1 13l14.5 8v14L1 27zM18.5 21l14.5-8v14l-14.5 8z"/><path d="M8 6l16 9v6l4-2v-6L12 4z" fill="#111217"/></svg>サトケンの早番工作室</a><a class="back" href="index.html">← 一覧へ</a></nav></header><main><div class="hud row"><h1><a href="index.html">段ボール崩し</a></h1><span>スコア <b id="score">0</b></span><span id="extra">残り8球</span><button id="restart">リスタート</button></div>
+<div class="stage" id="stage"><div id="hint"></div>
+<div class="overlay" id="overlay"><div class="dialog"><h2 id="title">段ボール崩し</h2><p id="detail">壁の狙った場所をタップ・クリックして投球。箱を1つ崩すと10点。8球で全消しを目指そう！</p><button id="start" class="primary">ゲーム開始</button></div></div></div>
+<p class="help">壁の狙った場所をタップ・クリックして投球。箱を1つ崩すと10点。8球で全消しを目指そう！　<a href="index.html">← 一覧へ</a></p></main>
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),stage=$('stage'),hint=$('hint'),overlay=$('overlay')
+function boot(){
+ const T=THREE,scene=new T.Scene(),cam=new T.OrthographicCamera(-10,10,10,-10,.1,150)
+ const renderer=new T.WebGLRenderer({antialias:true,alpha:true})
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))
+ stage.prepend(renderer.domElement)
+ scene.add(new T.HemisphereLight(0xfffaff,0xa0baff,1.85))
+ const sun=new T.DirectionalLight(0xffecd6,2.15)
+ sun.position.set(6,12,7);scene.add(sun)
+ const cube=new T.BoxGeometry(),mats=new Map()
+ function block(parent,x,y,z,w,h,d,c){
+  if(!mats.has(c))mats.set(c,c.isTexture?new T.MeshLambertMaterial({map:c}):new T.MeshLambertMaterial({color:c}))
+  const obj=new T.Mesh(cube,mats.get(c))
+  obj.scale.set(w,h,d);obj.position.set(x,y,z);parent.add(obj);return obj
+ }
+ function group(){const g=new T.Group();scene.add(g);return g}
+ function cardboard(){
+  const c=document.createElement('canvas');c.width=c.height=128
+  const ctx=c.getContext('2d')
+  function rect(color,...args){ctx.fillStyle=color;ctx.fillRect(...args)}
+  rect('#7e421e',0,0,128,128);rect('#d88c42',3,3,122,122);rect('#f6bd71',4,4,120,4)
+  rect('#ffdb93',50,3,28,39);rect('#fff4dd',12,80,48,34)
+  for(let i=0;i<11;i++)rect('#342432',16+i*4,88,i%3+1,18)
+  ctx.fillStyle='#673617';ctx.font='bold 28px sans-serif';ctx.fillText('↑↑',77,112)
+  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;return map
+ }
+ const carton=cardboard(),orange=0xff751b,metal=0x27344e
+ const box=(x,y,z,w=1,h=w,d=w)=>block(scene,x,y,z,w,h,d,carton)
+ function view(width,height,x,y,z,target=0){
+  const ar=stage.clientWidth/stage.clientHeight,v=Math.max(height,width/ar)/2
+  cam.left=-v*ar;cam.right=v*ar;cam.top=v;cam.bottom=-v
+  cam.position.set(x,y+target,z);cam.lookAt(0,target,0);cam.updateProjectionMatrix();cam.updateMatrixWorld()
+ }
+ let running=false,score=0,last=0
+ function display(){ $('score').textContent=score }
+ function finish(title){
+  running=false;$('title').textContent=title;$('detail').textContent='スコア '+score+'　'+help
+  $('start').textContent='もう一度プレイ';overlay.hidden=false
+ }
+ function start(){
+  score=0;display();running=true;overlay.hidden=true;last=performance.now();reset();resize()
+ }
+ const help=$('detail').textContent
+ $('start').onclick=$('restart').onclick=e=>{e.currentTarget.blur();start()}
+ function resize(){
+  renderer.setSize(stage.clientWidth,stage.clientHeight,false);frame();renderer.render(scene,cam)
+ }
+ function loop(now){
+  requestAnimationFrame(loop)
+  const dt=Math.max(0,(now-last)/1000);last=now
+  if(!running||document.hidden)return
+  tick(Math.min(.05,dt),dt);renderer.render(scene,cam)
+ }
+ document.addEventListener('visibilitychange',()=>last=performance.now())
+ window.addEventListener('resize',resize)
+ scene.background=new T.Color(0x283755)
+ block(scene,0,-.25,0,56,.5,44,0x435879)
+ const grid=new T.GridHelper(44,44,0x324968,0x324968);scene.add(grid)
+ block(scene,0,5,-5,42,12,.4,metal)
+ for(let x=-18;x<=18;x+=3){
+  block(scene,x,5,-4.6,.22,12,.3,0x42567a)
+  block(scene,x+1.5,5,-4.7,2.55,1.7,.24,0x91d9ff)
+ }
+ for(const x of [-4.8,4.8]){
+  block(scene,x,.02,2,.15,.04,14,orange)
+  block(scene,x,3,-1,.24,6,.3,orange)
+ }
+ block(scene,0,6,-1,9.8,.2,.3,orange)
+ const ball=new T.Mesh(new T.SphereGeometry(.38,18,12),new T.MeshStandardMaterial({color:0xff3519,roughness:.3}))
+ scene.add(ball)
+ const blocks=[]
+ for(let x=-3;x<=3;x++)for(let y=0;y<5;y++)blocks.push({obj:box(x,y+.5,0,.985),x,y:y+.5})
+ let shots,target,flight,wait
+ const origin=new T.Vector3(0,1,8)
+ function frame(){view(9.8,9.5,0,8,28,2)}
+ function count(){$('extra').textContent='残り'+shots+'球'}
+ function reset(){
+  shots=8;target=null;wait=0;count();hint.textContent='狙った場所をタップ！'
+  for(const b of blocks){
+   b.obj.position.set(b.x,b.y,0);b.obj.rotation.set(0,0,0);b.obj.visible=true;b.hit=false
+  }
+  ball.visible=true;ball.position.copy(origin)
+ }
+ const ray=new T.Raycaster()
+ stage.onpointerdown=e=>{
+  if(e.target!==renderer.domElement||!running||target||wait>0||!shots)return
+  const rect=stage.getBoundingClientRect()
+  ray.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},cam)
+  const aim=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,0,1),-.5),new T.Vector3())
+  if(!aim||Math.abs(aim.x)>4.3||aim.y<-.4||aim.y>5.7){hint.textContent='壁の中を狙おう';return}
+  target=aim;flight=0;shots--;count();hint.textContent='投球！'
+ }
+ function strike(){
+  let hits=0
+  const direct=blocks.filter(b=>!b.hit&&Math.hypot(target.x-b.x,target.y-b.y)<1.26)
+  for(const b of blocks){
+   if(b.hit||!direct.some(a=>a.x===b.x&&a.y<=b.y))continue
+   b.hit=true;hits++
+   b.vx=(b.x-target.x)*4+Math.random()*3-1.5
+   b.vy=2+Math.random()*5;b.vz=3-Math.random()*11
+  }
+  score+=hits*10;display();hint.textContent=hits?'＋'+hits*10+' 点！':'ミス！'
+  wait=shots&&score<350?.4:1.3;target=null;ball.visible=false
+ }
+ function tick(dt){
+  if(target){
+   flight=Math.min(1,flight+dt*3.3)
+   ball.position.lerpVectors(origin,target,flight);ball.position.y+=4*flight*(1-flight)
+   if(flight>=1)strike()
+  }else if(wait>0){
+   wait-=dt
+   if(wait<=0){
+    if(score===350||!shots)return finish(score===350?'全消し成功！':'投球終了！')
+    ball.visible=true;ball.position.copy(origin);hint.textContent='次の箱を狙おう'
+   }
+  }
+  for(const b of blocks){
+   if(!b.hit||!b.obj.visible)continue
+   const o=b.obj;b.vy-=dt*22
+   o.position.x+=dt*b.vx;o.position.y+=dt*b.vy;o.position.z+=dt*b.vz
+   o.rotation.x+=dt*b.vz;o.rotation.z+=dt*(b.vx+2)
+   if(o.position.y<.48&&b.vy<0){
+    if(b.vy< -9){o.position.y=.48;b.vy=3.2}
+    else o.visible=false
+   }
+  }
+ }
+
+ reset();resize();requestAnimationFrame(loop)
+}
+try{boot()}catch(err){
+ console.error(err);$('detail').textContent=window.THREE?'3D表示を開始できません。WebGL対応のブラウザで開いてください。':'Three.jsを読み込めません。通信環境を確認して再読み込みしてください。'
+ $('start').hidden=$('restart').hidden=true
+}
+</script>
+</body></html>
