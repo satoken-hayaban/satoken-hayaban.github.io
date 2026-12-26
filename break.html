@@ -1,12 +1,24 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101116">
-<title>段ボール崩し | サトケンの早番工作室</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#101116;color:#fafafa;font:16px/1.65 system-ui,"Noto Sans JP",sans-serif;--accent:#ff893e;--panel:#1c1e26;--muted:#b5b7c4}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button,a,select{touch-action:manipulation}button{background:#282b35;border:0;border-radius:10px;font-weight:700;cursor:pointer;padding:10px 16px}button:hover{filter:brightness(1.16)}button.active,.primary{background:var(--accent);color:#150f0b}header{border-bottom:1px solid #ffffff15}nav,main,footer{width:min(1120px,92%);margin:auto}nav,.row,footer,.brand,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:76px}.brand{font-size:19px;font-weight:900;letter-spacing:-.04em;gap:10px}.links{gap:22px;font-size:18px;font-weight:900}.links a:hover,.back:hover{color:var(--accent)}footer{border-top:1px solid #ffffff1a;padding:26px 0;margin-top:54px;font:12px monospace;color:var(--muted)}h1,h2,h3,p{margin:0}small,.back{color:var(--muted);font-size:14px}button:focus-visible,a:focus-visible,input:focus,select:focus{outline:2px solid var(--accent)}[hidden]{display:none!important}@media(max-width:600px){nav{height:62px}.brand{font-size:15px;gap:6px}.brand svg{width:25px}.links{gap:14px;font-size:16px}.back{font-size:12px}}
-nav{height:55px}main{width:min(960px,100%)}.hud{padding:9px 14px;gap:6px;font-size:14px;flex-wrap:wrap}h1{font-size:clamp(15px,3vw,21px)}.hud button{padding:6px 9px;font-size:13px}.hud b{font:900 19px monospace}.stage{position:relative;height:calc(100dvh - 118px);min-height:360px;max-height:850px;overflow:hidden;background:#172238;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:16px}canvas{display:block;width:100%;height:100%}.overlay{position:absolute;inset:0;background:#0b0f1c77;display:grid;place-items:center;z-index:4}.dialog{background:#171923f5;border:1px solid #ffffff30;width:min(380px,90%);padding:25px;border-radius:20px;text-align:center;box-shadow:0 16px 44px #0005}.dialog p{margin:12px 0 18px;color:#dcdeeb}.primary{width:100%}#hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#101322dd;padding:7px 15px;border-radius:24px;font-size:14px;pointer-events:none}#stick{position:absolute;bottom:22px;left:24px;width:114px;height:114px;background:#10111675;border-radius:50%;border:2px solid #ffffff88;touch-action:none}#stick i{position:absolute;inset:30px;background:#ff934b;border:3px solid #ffdba6;border-radius:50%;box-shadow:0 5px 15px #0005}.help{padding:16px;color:var(--muted);font-size:14px}@media(max-width:560px){.stage{border-radius:0}.hud{padding:9px 8px;font-size:12px}.hud button{font-size:12px}.hud b{font-size:16px}}@media(max-height:550px) and (orientation:landscape){header{display:none}.stage{height:calc(100dvh - 55px);min-height:240px}.dialog{padding:12px}.dialog p{margin:5px 0}.hud{padding:6px}.hud h1:before{content:"← "}}</style></head>
-<body><header><nav><a class="brand" href="index.html"><svg width="34" height="36" viewBox="0 0 34 36" fill="#ff8535"><path d="M1 10L17 1l16 9-16 9zM1 13l14.5 8v14L1 27zM18.5 21l14.5-8v14l-14.5 8z"/><path d="M8 6l16 9v6l4-2v-6L12 4z" fill="#111217"/></svg>サトケンの早番工作室</a><a class="back" href="index.html">← 一覧へ</a></nav></header><main><div class="hud row"><h1><a href="index.html">段ボール崩し</a></h1><span>スコア <b id="score">0</b></span><span id="extra">残り8球</span><button id="restart">リスタート</button></div>
-<div class="stage" id="stage"><div id="hint"></div>
-<div class="overlay" id="overlay"><div class="dialog"><h2 id="title">段ボール崩し</h2><p id="detail">壁の狙った場所をタップ・クリックして投球。箱を1つ崩すと10点。8球で全消しを目指そう！</p><button id="start" class="primary">ゲーム開始</button></div></div></div>
-<p class="help">壁の狙った場所をタップ・クリックして投球。箱を1つ崩すと10点。8球で全消しを目指そう！　<a href="index.html">← 一覧へ</a></p></main>
+<title>段ボール崩し | サトケンの早番工作室</title><style>*{box-sizing:border-box}body{margin:0;background:#101116;color:#fafafa;font:16px/1.65 system-ui,"Noto Sans JP",sans-serif;--accent:#ff893e;--panel:#1c1e26;--muted:#b5b7c4}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button,a,select{touch-action:manipulation}button{background:#282b35;border:0;border-radius:10px;font-weight:700;cursor:pointer;padding:10px 16px}button:hover{filter:brightness(1.16)}button.active,.primary{background:var(--accent);color:#150f0b}header{border-bottom:1px solid #ffffff15}nav,main,footer{width:min(1120px,92%);margin:auto}nav,.row,footer,.brand,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:76px}.brand{font-size:19px;font-weight:900;letter-spacing:-.04em;gap:10px}.links{gap:22px;font-size:18px;font-weight:900}.links a:hover,.back:hover{color:var(--accent)}footer{border-top:1px solid #ffffff1a;padding:26px 0;margin-top:54px;font:12px monospace;color:var(--muted)}h1,h2,h3,p{margin:0}small,.back{color:var(--muted);font-size:14px}button:focus-visible,a:focus-visible,input:focus,select:focus{outline:2px solid var(--accent)}[hidden]{display:none!important}@media(max-width:600px){nav{height:62px}.brand{font-size:15px;gap:6px}.brand svg{width:25px}.links{gap:14px;font-size:16px}.back{font-size:12px}}
+nav{height:52px}main{width:min(960px,100%)}.hud,#stats{display:flex;align-items:center;gap:8px;font:bold 13px monospace}.hud{height:50px;padding:0 9px}.hud a{font:900 clamp(13px,2.6vw,19px) system-ui;margin-right:auto}.hud button{padding:9px}.hud b,#lv,small{color:#ffa158}.hud b{font-size:18px}
+#stage{position:relative;height:min(850px,calc(100dvh - 110px));min-height:280px;border-radius:16px;overflow:hidden;background:linear-gradient(#24233e,#784563 44%,#ff8b45 78%,#ffce79);touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%}#stats,#hint,#track{position:absolute;pointer-events:none;background:#10121ce8}
+#stats{top:8px;left:3%;width:94%;justify-content:space-between;padding:8px 12px;border-radius:9px}#stats span{color:#c5c7db}#extra{font:900 16px system-ui}
+#hint{bottom:17px;left:50%;transform:translateX(-50%);border-radius:9px;white-space:nowrap;padding:7px 13px;font-weight:800;font-size:clamp(12px,3.4vw,15px)}
+#track{bottom:0;width:100%;height:6px}#track i{display:block;height:100%;background:#ff903f}
+#overlay{position:absolute;inset:0;background:#0b0f1c55;display:grid;place-items:center;z-index:4}.dialog{background:#171923f7;border:1px solid #ffffff30;width:min(372px,90%);padding:24px;border-radius:18px;text-align:center;box-shadow:0 16px 44px #0005}small{font:bold 12px monospace;letter-spacing:2px}h1{font-size:25px;margin:6px 0}.dialog p{font-size:15px;margin:8px 0 18px;color:#dcdeeb}.primary{width:100%}#again{margin-top:8px}
+#stick{position:absolute;width:84px;height:84px;background:#10111675;border-radius:50%;border:2px solid #ffffff88;pointer-events:none}#stick i{position:absolute;inset:23px;background:#ff934b;border:2px solid #ffdba6;border-radius:50%}
+.help{padding:14px;color:var(--muted);font-size:14px}.pop{position:absolute;pointer-events:none;white-space:nowrap;font:1000 clamp(16px,4vw,24px) system-ui;text-shadow:0 2px 2px #151224,1px -1px 2px #151224;animation:rise .85s both}
+@keyframes rise{0%{transform:translate(-50%,0) scale(.65)}18%{transform:translate(-50%,-16px) scale(1.14)}100%{transform:translate(-50%,-68px);opacity:0}}
+@media(max-width:550px){#stage{border-radius:0}.hud{gap:5px;font-size:10px;padding:0 5px}.hud button{font-size:11px;padding:9px 6px}.hud b{font-size:14px}#stats{font-size:11px}#extra{font-size:14px}}
+@media(max-height:580px){header{display:none}#stage{height:calc(100dvh - 50px);min-height:200px}.dialog{padding:9px;width:min(520px,96%)}.dialog p{margin:4px;font-size:13px}h1{font-size:18px}.dialog button{padding:6px}#stats{top:0;padding:3px 9px}#hint{bottom:6px;padding:3px 8px;font-size:12px}}
+</style></head><body><header><nav><a class="brand" href="index.html"><svg width="34" height="36" viewBox="0 0 34 36" fill="#ff8535"><path d="M1 10L17 1l16 9-16 9zM1 13l14.5 8v14L1 27zM18.5 21l14.5-8v14l-14.5 8z"/><path d="M8 6l16 9v6l4-2v-6L12 4z" fill="#111217"/></svg>サトケンの早番工作室</a><a class="back" href="index.html">← 一覧へ</a></nav></header>
+<main><div class="hud"><a href="index.html">‹ 段ボール崩し</a><span>SCORE <b id="score">0</b></span><button id="sound">音 ON</button><button id="pause">休憩</button></div>
+<div id="stage"><div id="stats"><b id="lv"></b><strong id="extra"></strong><span>BEST <b id="best"></b></span></div>
+<div id="hint"></div><div id="track"><i></i></div><div id="stick" hidden><i></i></div>
+<div id="overlay"><div class="dialog"><small id="label">HAYABAN ARCADE　/　03</small><h1 id="title">段ボール崩し</h1><p id="detail">画面のどこでも下に引いて離す。左右の角度で狙い、強く引くほど高く飛ぶ。タップで直接照準もOK。赤い爆発箱と足元を狙おう！</p><button id="start" class="primary">ゲーム開始</button><button id="again" hidden>最初から</button></div></div></div>
+<p class="help">画面のどこでも下に引いて離す。左右の角度で狙い、強く引くほど高く飛ぶ。タップで直接照準もOK。赤い爆発箱と足元を狙おう！　<a href="index.html">← 一覧へ</a></p></main>
 <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),stage=$('stage'),hint=$('hint'),overlay=$('overlay')
@@ -42,106 +54,257 @@ function boot(){
   cam.left=-v*ar;cam.right=v*ar;cam.top=v;cam.bottom=-v
   cam.position.set(x,y+target,z);cam.lookAt(0,target,0);cam.updateProjectionMatrix();cam.updateMatrixWorld()
  }
- let running=false,score=0,last=0
- function display(){ $('score').textContent=score }
- function finish(title){
-  running=false;$('title').textContent=title;$('detail').textContent='スコア '+score+'　'+help
-  $('start').textContent='もう一度プレイ';overlay.hidden=false
+ const storageKey='hayaban-break-best'
+ const clamp=T.MathUtils.clamp,rand=Math.random,bar=$('track').firstChild,canvas=renderer.domElement
+ let state='ready',score=0,best=0,level=1,elapsed=0,last=0,freeze=0,shake=0,audio,muted=false
+ try{best=Number(localStorage.getItem(storageKey))||0}catch{}
+ $('best').textContent=best
+ function unlock(){
+  try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{}
  }
- function start(){
-  score=0;display();running=true;overlay.hidden=true;last=performance.now();reset();resize()
+ $('sound').onclick=e=>{muted=!muted;e.target.textContent=muted?'音 OFF':'音 ON';unlock();tone(720)}
+ function tone(freq,duration=.1,wave='square',end=freq*1.3,delay=0){
+  if(!audio||muted)return
+  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay
+  o.type=wave;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(end,t+duration)
+  g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration)
+  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+duration)
  }
- const help=$('detail').textContent
- $('start').onclick=$('restart').onclick=e=>{e.currentTarget.blur();start()}
- function resize(){
-  renderer.setSize(stage.clientWidth,stage.clientHeight,false);frame();renderer.render(scene,cam)
+ function pop(msg,p,color='#ffdc62'){
+  const v=p.clone().project(cam),el=document.createElement('div')
+  el.className='pop';el.textContent=msg;el.style.color=color
+  el.style.left=clamp((1+v.x)*50,26,74)+'%';el.style.top=clamp((1-v.y)*50,27,85)+'%'
+  stage.append(el);setTimeout(()=>el.remove(),880)
  }
+ function award(n,p,msg='',show=true){
+  score+=n;$('score').textContent=score
+  if(score>best){$('best').textContent=best=score;try{localStorage.setItem(storageKey,best)}catch{}}
+  if(show)pop(msg+' +'+n,p)
+ }
+ const particles=[]
+ function burst(p,color,n=16,power=1){
+  for(let i=0;i<n&&particles.length<110;i++){
+   const s=.06+rand()*.16,m=block(scene,p.x,p.y,p.z,s,s,s,i%3?color:0xffe590)
+   particles.push({m,v:new T.Vector3(rand()*10-5,rand()*8,rand()*10-5).multiplyScalar(power),life:.32+rand()*.38})
+  }
+ }
+ function impact(k=1){shake=Math.max(shake,k*7);freeze=Math.max(freeze,k*.052)}
+ function status(detail,msg,fraction){
+  $('lv').textContent='LV '+String(level).padStart(2,'0');$('extra').textContent=detail;hint.textContent=msg
+  bar.style.width=clamp(fraction*100,0,100)+'%'
+ }
+ function dialog(mode,title,detail,button){
+  state=mode;cancel();overlay.hidden=false;$('again').hidden=mode!=='pause'
+  $('title').textContent=title;$('detail').textContent=detail;$('start').textContent=button
+  $('label').textContent='LV '+level+'　/　BEST '+best
+ }
+ function finish(msg){
+  tone(300,.55,'sawtooth',45)
+  dialog('over',msg,'スコア '+score+(score===best&&score?'　★ 自己ベスト！':''),'もう一度プレイ')
+ }
+ function pause(){if(state==='play')dialog('pause','休憩中',document.querySelector('.help').firstChild.textContent,'つづける')}
+ function start(fresh){
+  unlock();document.activeElement.blur()
+  if(fresh){
+   cancel();score=elapsed=freeze=shake=0;level=1;$('score').textContent=0
+   particles.splice(0).forEach(q=>scene.remove(q.m));stage.querySelectorAll('.pop').forEach(e=>e.remove())
+   reset();resize()
+  }
+  canvas.style.transform='';state='play';overlay.hidden=true;last=performance.now();tone(440);tone(880,.12,'triangle',980,.08)
+ }
+ $('start').onclick=()=>start(state!=='pause');$('again').onclick=()=>start(true);$('pause').onclick=pause
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+ window.addEventListener('blur',pause)
+ window.addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat)state==='pause'?start(false):pause()})
+ let pointer=null,sx,sy
+ function cancel(){pointer=null;release()}
+ canvas.oncontextmenu=e=>e.preventDefault()
+ canvas.onpointerdown=e=>{
+  if(state!=='play'||pointer!==null||e.button!==0||!e.isPrimary)return
+  pointer=e.pointerId;canvas.setPointerCapture(pointer);sx=e.clientX;sy=e.clientY;press()
+ }
+ canvas.onpointermove=e=>{if(pointer===e.pointerId)move(e.clientX-sx,e.clientY-sy)}
+ canvas.onpointerup=e=>{if(pointer===e.pointerId){pointer=null;up(e.clientX-sx,e.clientY-sy)}}
+ canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(pointer===e.pointerId)cancel()}
+ function resize(){renderer.setSize(stage.clientWidth,stage.clientHeight,false);frame();renderer.render(scene,cam)}
+ window.addEventListener('resize',resize)
  function loop(now){
   requestAnimationFrame(loop)
-  const dt=Math.max(0,(now-last)/1000);last=now
-  if(!running||document.hidden)return
-  tick(Math.min(.05,dt),dt);renderer.render(scene,cam)
+  let dt=clamp((now-last)/1000,0,.1);last=now
+  if(state!=='play'||document.hidden)return
+  freeze-=dt
+  if(freeze<=0){
+   elapsed+=dt;tick(dt)
+   for(let i=particles.length-1;i>=0;i--){
+    const q=particles[i];q.v.y-=19*dt;q.m.position.addScaledVector(q.v,dt);q.m.rotation.x+=dt*10
+    if((q.life-=dt)<.18)q.m.scale.multiplyScalar(.8)
+    if(q.life<=0){scene.remove(q.m);particles.splice(i,1)}
+   }
+  }
+  frame();shake=Math.max(0,shake-32*dt)
+  canvas.style.transform='translate('+(rand()-.5)*shake+'px,'+(rand()-.5)*shake+'px)'
+  renderer.render(scene,cam)
  }
- document.addEventListener('visibilitychange',()=>last=performance.now())
- window.addEventListener('resize',resize)
- scene.background=new T.Color(0x283755)
- block(scene,0,-.25,0,56,.5,44,0x435879)
- const grid=new T.GridHelper(44,44,0x324968,0x324968);scene.add(grid)
- block(scene,0,5,-5,42,12,.4,metal)
- for(let x=-18;x<=18;x+=3){
-  block(scene,x,5,-4.6,.22,12,.3,0x42567a)
-  block(scene,x+1.5,5,-4.7,2.55,1.7,.24,0x91d9ff)
+ // Pixel skyline behind the transparent WebGL canvas.
+ const sky=document.createElement('canvas')
+ sky.width=240;sky.height=192
+ const ctx=sky.getContext('2d')
+ function pixel(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),w,h)}
+ for(let i=0;i<70;i++)pixel(rand()*240,rand()*72,1,1,'#fff4cf88')
+ const sunDisc=document.createElement('canvas')
+ sunDisc.width=sunDisc.height=32
+ const disc=sunDisc.getContext('2d')
+ disc.fillStyle='#ffdb83'
+ for(let i=-16;i<16;i++){
+  const w=Math.round(Math.sqrt(256-i*i))
+  if(i<4||i%4)disc.fillRect(16-w,16+i,w*2,1)
  }
- for(const x of [-4.8,4.8]){
-  block(scene,x,.02,2,.15,.04,14,orange)
-  block(scene,x,3,-1,.24,6,.3,orange)
+ sunDisc.style='position:absolute;left:74%;top:51%;width:min(17%,14vh);height:auto;transform:translate(-50%,-50%);image-rendering:pixelated;pointer-events:none'
+ stage.prepend(sunDisc)
+ for(let i=0;i<18;i++){
+  let x=rand()*240,y=22+rand()*100
+  for(let j=0;j<4;j++)pixel(x+rand()*15,y+rand()*5,10+Math.floor(rand()*20),2,'#ffab7c33')
  }
- block(scene,0,6,-1,9.8,.2,.3,orange)
- const ball=new T.Mesh(new T.SphereGeometry(.38,18,12),new T.MeshStandardMaterial({color:0xff3519,roughness:.3}))
+ for(let i=0;i<36;i++){
+  const y=132+rand()*16
+  pixel(i*7,y,8,64,'#904558')
+  pixel(i*7+3,y-rand()*7,1,10,'#904558')
+ }
+ for(let i=0;i<22;i++){
+  const y=148+rand()*18
+  pixel(i*11,y,12,46,'#35283f')
+  for(let j=0;j<4;j++)for(let k=0;k<4;k++)if(rand()<.5)pixel(i*11+j*2+1,y+3+k*3,1,2,'#ffaa56')
+ }
+ sky.style='position:absolute;inset:0;image-rendering:pixelated;pointer-events:none'
+ canvas.style.position='relative';stage.prepend(sky)
+ const platform=block(scene,0,-.27,0,11,.54,2,metal)
+ block(scene,0,-.08,1,11,.16,.1,orange)
+ for(const x of [-5.35,5.35]){
+  block(scene,x,3.4,-1,.22,7,1,metal)
+  for(let i=0;i<7;i++)block(scene,x,i+.4,-.44,.24,.55,.15,orange)
+ }
+ for(const sign of [-1,1]){
+  block(scene,sign*.69,-1.62,8,.21,.98,.23,metal)
+  block(scene,sign*.69,-1.21,8,.24,.2,.26,orange)
+  block(scene,sign*.34,-2.3,8,.93,.24,.23,metal).rotation.z=sign*.67
+ }
+ block(scene,0,-3.14,8,.38,1.25,.34,orange)
+ const ball=new T.Mesh(new T.IcosahedronGeometry(.42,1),new T.MeshStandardMaterial({color:0xff872c,flatShading:true}))
  scene.add(ball)
- const blocks=[]
- for(let x=-3;x<=3;x++)for(let y=0;y<5;y++)blocks.push({obj:box(x,y+.5,0,.985),x,y:y+.5})
- let shots,target,flight,wait
- const origin=new T.Vector3(0,1,8)
- function frame(){view(9.8,9.5,0,8,28,2)}
- function count(){$('extra').textContent='残り'+shots+'球'}
+ const origin=new T.Vector3(0,-1.5,8),aim=new T.Vector3(),dots=Array.from({length:17},()=>block(scene,0,0,0,.1,.1,.1,0xffef9d))
+ const ring=group()
+ for(const s of [-1,1]){
+  block(ring,s*.55,0,0,.09,1.18,.1,0xfffa80)
+  block(ring,0,s*.55,0,1.18,.09,.1,0xfffa80)
+ }
+ let boxes=[],shots,chain,flight,delay,queued=[],ready,drag,cleared
+ function frame(){view(11.8,15,0,7,26,1.7)}
+ function hud(){
+  status('残り '+shots+' 球',cleared?'全消し！':ready?'下に引いて離す　／　タップで発射':chain?chain+' 連鎖！':'発射！',shots/budget())
+ }
+ function budget(){return Math.max(4,Math.ceil(Math.min(9,3+2*level)/2)+(level<4?2:1)-Math.floor(level/5))}
  function reset(){
-  shots=8;target=null;wait=0;count();hint.textContent='狙った場所をタップ！'
-  for(const b of blocks){
-   b.obj.position.set(b.x,b.y,0);b.obj.rotation.set(0,0,0);b.obj.visible=true;b.hit=false
+  boxes.forEach(b=>scene.remove(b.g));boxes=[];queued=[]
+  shots=budget();chain=flight=delay=0;ready=true;cleared=drag=false
+  ball.position.copy(origin);ball.visible=true;guide(false)
+  const width=Math.min(9,3+level*2)
+  for(let x=-(width-1)/2;x<width/2;x++){
+   const h=level===1?4-Math.abs(x):Math.min(7,3+level+Math.floor(rand()*3)-1)
+   for(let y=0;y<h;y++){
+    const bomb=level===1?y===1&&x%2===0:
+     y===(level>=5?2:1)&&((x+level)%3===0)||y===3&&(x+level)%4===0
+    const steel=!bomb&&level>=3&&y===0&&(x+level)%2===0
+    const g=group();g.position.set(x,y+.5,0)
+    block(g,0,0,0,.98,.98,1,bomb?0xff2627:steel?0x72879e:carton)
+    if(bomb){
+     for(const sign of [-1,1])block(g,0,0,.52,.16,.79,.06,0xffefbd).rotation.z=sign*.78
+    }
+    if(steel)for(const sign of [-1,1])block(g,0,sign*.26,.52,.77,.09,.06,metal)
+    boxes.push({x,y,g,bomb,hp:steel?2:1})
+   }
   }
-  ball.visible=true;ball.position.copy(origin)
+  hud()
  }
- const ray=new T.Raycaster()
- stage.onpointerdown=e=>{
-  if(e.target!==renderer.domElement||!running||target||wait>0||!shots)return
-  const rect=stage.getBoundingClientRect()
-  ray.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},cam)
-  const aim=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,0,1),-.5),new T.Vector3())
-  if(!aim||Math.abs(aim.x)>4.3||aim.y<-.4||aim.y>5.7){hint.textContent='壁の中を狙おう';return}
-  target=aim;flight=0;shots--;count();hint.textContent='投球！'
+ function path(p,t){p.lerpVectors(origin,aim,t);p.y+=4*t*(1-t)}
+ function guide(show){
+  ring.visible=show;ring.position.copy(aim);ring.position.z=.66
+  dots.forEach((m,i)=>{m.visible=show;if(show)path(m.position,i/18)})
  }
- function strike(){
-  let hits=0
-  const direct=blocks.filter(b=>!b.hit&&Math.hypot(target.x-b.x,target.y-b.y)<1.26)
-  for(const b of blocks){
-   if(b.hit||!direct.some(a=>a.x===b.x&&a.y<=b.y))continue
-   b.hit=true;hits++
-   b.vx=(b.x-target.x)*4+Math.random()*3-1.5
-   b.vy=2+Math.random()*5;b.vz=3-Math.random()*11
+ function press(){drag=false}
+ function move(x,y){
+  if(!ready)return
+  if(Math.hypot(x,y)>9)drag=true
+  if(!drag)return
+  const unit=Math.min(canvas.clientWidth,canvas.clientHeight)/3
+  aim.set(clamp(-x/unit*6,-4.4,4.4),clamp((y/unit-.22)*7+.5,.5,6.5),0)
+  guide(y>12)
+ }
+ function release(){drag=false;guide(false)}
+ function up(x,y){
+  if(!ready)return
+  move(x,y);guide(false)
+  if(drag&&y<=12)return
+  if(!drag){
+   const r=canvas.getBoundingClientRect(),ray=new T.Raycaster()
+   ray.setFromCamera({x:(sx-r.left)/r.width*2-1,y:1-(sy-r.top)/r.height*2},cam)
+   ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,0,1),-.5),aim);aim.z=0
+   if(!boxes.some(b=>Math.hypot(b.x-aim.x,b.y+.5-aim.y)<.78))return
   }
-  score+=hits*10;display();hint.textContent=hits?'＋'+hits*10+' 点！':'ミス！'
-  wait=shots&&score<350?.4:1.3;target=null;ball.visible=false
+  ready=false;shots--;chain=0;flight=.001;tone(120,.24,'triangle',720);hud()
+ }
+ function enqueue(b,wait,force=false){
+  if(!b.dead)queued.push({b,at:elapsed+wait,force})
+ }
+ function hit(b,force){
+  if(b.dead)return
+  const p=b.g.position
+  if(!force&&--b.hp>0){
+   burst(p,0xa2ddff);tone(180);impact(.4);b.g.children[0].material=mats.get(carton);pop('ヒビ！',p);return
+  }
+  b.dead=true;chain++;scene.remove(b.g)
+  burst(p,b.bomb?0xff3523:0xd58747,b.bomb?32:9,b.bomb?1.7:1)
+  if(b.bomb||chain===1)impact(b.bomb?1.45:.55)
+  tone(230+Math.min(chain,18)*47,.12,'triangle')
+  if(b.bomb)tone(145,.31,'sawtooth',24)
+  award(25*chain+(b.bomb?100:0),p,b.bomb?'BOOM':'×'+chain,b.bomb||chain===1||chain%4===0)
+  for(const other of boxes){
+   if(other.dead)continue
+   if(b.bomb&&Math.hypot(other.x-b.x,other.y-b.y)<=2.26)enqueue(other,.12,true)
+   else if(other.x===b.x&&other.y===b.y+1)enqueue(other,.09,true)
+  }
  }
  function tick(dt){
-  if(target){
-   flight=Math.min(1,flight+dt*3.3)
-   ball.position.lerpVectors(origin,target,flight);ball.position.y+=4*flight*(1-flight)
-   if(flight>=1)strike()
-  }else if(wait>0){
-   wait-=dt
-   if(wait<=0){
-    if(score===350||!shots)return finish(score===350?'全消し成功！':'投球終了！')
-    ball.visible=true;ball.position.copy(origin);hint.textContent='次の箱を狙おう'
-   }
+  if(ready)return
+  if(flight){
+   flight+=dt*2.6;path(ball.position,Math.min(1,flight));ball.rotation.x-=dt*12
+   if(flight<1)return
+   ball.visible=false;flight=0
+   for(const b of boxes)if(Math.hypot(b.x-aim.x,b.y+.5-aim.y)<1.09)enqueue(b,0)
+   delay=.38
   }
-  for(const b of blocks){
-   if(!b.hit||!b.obj.visible)continue
-   const o=b.obj;b.vy-=dt*22
-   o.position.x+=dt*b.vx;o.position.y+=dt*b.vy;o.position.z+=dt*b.vz
-   o.rotation.x+=dt*b.vz;o.rotation.z+=dt*(b.vx+2)
-   if(o.position.y<.48&&b.vy<0){
-    if(b.vy< -9){o.position.y=.48;b.vy=3.2}
-    else o.visible=false
+  if(queued.length){
+   const index=queued.findIndex(q=>q.at<=elapsed)
+   if(index>=0){
+    const q=queued.splice(index,1)[0];hit(q.b,q.force)
+    queued=queued.filter(q=>!q.b.dead);hud()
    }
+   return
   }
+  if(!cleared&&boxes.every(b=>b.dead)){
+   cleared=true;delay=1.05;award(500+shots*250,new T.Vector3(0,2,0),'CLEAR')
+   burst(new T.Vector3(0,3,0),0x62ffcc,54);tone(480,.35,'triangle',1650);hud()
+  }
+  if((delay-=dt)>0)return
+  if(cleared){level++;reset()}
+  else if(!shots)finish('レベル '+level+' で弾切れ！')
+  else{ready=true;ball.visible=true;ball.position.copy(origin);hud()}
  }
 
  reset();resize();requestAnimationFrame(loop)
 }
 try{boot()}catch(err){
  console.error(err);$('detail').textContent=window.THREE?'3D表示を開始できません。WebGL対応のブラウザで開いてください。':'Three.jsを読み込めません。通信環境を確認して再読み込みしてください。'
- $('start').hidden=$('restart').hidden=true
+ $('start').hidden=$('pause').hidden=true
 }
 </script>
 </body></html>

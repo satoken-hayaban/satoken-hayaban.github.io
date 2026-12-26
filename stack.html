@@ -1,12 +1,24 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101116">
-<title>箱積みバランス | サトケンの早番工作室</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#101116;color:#fafafa;font:16px/1.65 system-ui,"Noto Sans JP",sans-serif;--accent:#ff893e;--panel:#1c1e26;--muted:#b5b7c4}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button,a,select{touch-action:manipulation}button{background:#282b35;border:0;border-radius:10px;font-weight:700;cursor:pointer;padding:10px 16px}button:hover{filter:brightness(1.16)}button.active,.primary{background:var(--accent);color:#150f0b}header{border-bottom:1px solid #ffffff15}nav,main,footer{width:min(1120px,92%);margin:auto}nav,.row,footer,.brand,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:76px}.brand{font-size:19px;font-weight:900;letter-spacing:-.04em;gap:10px}.links{gap:22px;font-size:18px;font-weight:900}.links a:hover,.back:hover{color:var(--accent)}footer{border-top:1px solid #ffffff1a;padding:26px 0;margin-top:54px;font:12px monospace;color:var(--muted)}h1,h2,h3,p{margin:0}small,.back{color:var(--muted);font-size:14px}button:focus-visible,a:focus-visible,input:focus,select:focus{outline:2px solid var(--accent)}[hidden]{display:none!important}@media(max-width:600px){nav{height:62px}.brand{font-size:15px;gap:6px}.brand svg{width:25px}.links{gap:14px;font-size:16px}.back{font-size:12px}}
-nav{height:55px}main{width:min(960px,100%)}.hud{padding:9px 14px;gap:6px;font-size:14px;flex-wrap:wrap}h1{font-size:clamp(15px,3vw,21px)}.hud button{padding:6px 9px;font-size:13px}.hud b{font:900 19px monospace}.stage{position:relative;height:calc(100dvh - 118px);min-height:360px;max-height:850px;overflow:hidden;background:#172238;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:16px}canvas{display:block;width:100%;height:100%}.overlay{position:absolute;inset:0;background:#0b0f1c77;display:grid;place-items:center;z-index:4}.dialog{background:#171923f5;border:1px solid #ffffff30;width:min(380px,90%);padding:25px;border-radius:20px;text-align:center;box-shadow:0 16px 44px #0005}.dialog p{margin:12px 0 18px;color:#dcdeeb}.primary{width:100%}#hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#101322dd;padding:7px 15px;border-radius:24px;font-size:14px;pointer-events:none}#stick{position:absolute;bottom:22px;left:24px;width:114px;height:114px;background:#10111675;border-radius:50%;border:2px solid #ffffff88;touch-action:none}#stick i{position:absolute;inset:30px;background:#ff934b;border:3px solid #ffdba6;border-radius:50%;box-shadow:0 5px 15px #0005}.help{padding:16px;color:var(--muted);font-size:14px}@media(max-width:560px){.stage{border-radius:0}.hud{padding:9px 8px;font-size:12px}.hud button{font-size:12px}.hud b{font-size:16px}}@media(max-height:550px) and (orientation:landscape){header{display:none}.stage{height:calc(100dvh - 55px);min-height:240px}.dialog{padding:12px}.dialog p{margin:5px 0}.hud{padding:6px}.hud h1:before{content:"← "}}</style></head>
-<body><header><nav><a class="brand" href="index.html"><svg width="34" height="36" viewBox="0 0 34 36" fill="#ff8535"><path d="M1 10L17 1l16 9-16 9zM1 13l14.5 8v14L1 27zM18.5 21l14.5-8v14l-14.5 8z"/><path d="M8 6l16 9v6l4-2v-6L12 4z" fill="#111217"/></svg>サトケンの早番工作室</a><a class="back" href="index.html">← 一覧へ</a></nav></header><main><div class="hud row"><h1><a href="index.html">箱積みバランス</a></h1><span>スコア <b id="score">0</b></span><span id="extra"></span><button id="restart">リスタート</button></div>
-<div class="stage" id="stage"><div id="hint"></div>
-<div class="overlay" id="overlay"><div class="dialog"><h2 id="title">箱積みバランス</h2><p id="detail">画面をタップ・クリック、またはスペースキーで箱を落とそう。重心がずれて崩れたら終了。1段で1点！</p><button id="start" class="primary">ゲーム開始</button></div></div></div>
-<p class="help">画面をタップ・クリック、またはスペースキーで箱を落とそう。重心がずれて崩れたら終了。1段で1点！　<a href="index.html">← 一覧へ</a></p></main>
+<title>箱積みバランス | サトケンの早番工作室</title><style>*{box-sizing:border-box}body{margin:0;background:#101116;color:#fafafa;font:16px/1.65 system-ui,"Noto Sans JP",sans-serif;--accent:#ff893e;--panel:#1c1e26;--muted:#b5b7c4}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button,a,select{touch-action:manipulation}button{background:#282b35;border:0;border-radius:10px;font-weight:700;cursor:pointer;padding:10px 16px}button:hover{filter:brightness(1.16)}button.active,.primary{background:var(--accent);color:#150f0b}header{border-bottom:1px solid #ffffff15}nav,main,footer{width:min(1120px,92%);margin:auto}nav,.row,footer,.brand,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:76px}.brand{font-size:19px;font-weight:900;letter-spacing:-.04em;gap:10px}.links{gap:22px;font-size:18px;font-weight:900}.links a:hover,.back:hover{color:var(--accent)}footer{border-top:1px solid #ffffff1a;padding:26px 0;margin-top:54px;font:12px monospace;color:var(--muted)}h1,h2,h3,p{margin:0}small,.back{color:var(--muted);font-size:14px}button:focus-visible,a:focus-visible,input:focus,select:focus{outline:2px solid var(--accent)}[hidden]{display:none!important}@media(max-width:600px){nav{height:62px}.brand{font-size:15px;gap:6px}.brand svg{width:25px}.links{gap:14px;font-size:16px}.back{font-size:12px}}
+nav{height:52px}main{width:min(960px,100%)}.hud,#stats{display:flex;align-items:center;gap:8px;font:bold 13px monospace}.hud{height:50px;padding:0 9px}.hud a{font:900 clamp(13px,2.6vw,19px) system-ui;margin-right:auto}.hud button{padding:9px}.hud b,#lv,small{color:#ffa158}.hud b{font-size:18px}
+#stage{position:relative;height:min(850px,calc(100dvh - 110px));min-height:280px;border-radius:16px;overflow:hidden;background:linear-gradient(#24233e,#784563 44%,#ff8b45 78%,#ffce79);touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%}#stats,#hint,#track{position:absolute;pointer-events:none;background:#10121ce8}
+#stats{top:8px;left:3%;width:94%;justify-content:space-between;padding:8px 12px;border-radius:9px}#stats span{color:#c5c7db}#extra{font:900 16px system-ui}
+#hint{bottom:17px;left:50%;transform:translateX(-50%);border-radius:9px;white-space:nowrap;padding:7px 13px;font-weight:800;font-size:clamp(12px,3.4vw,15px)}
+#track{bottom:0;width:100%;height:6px}#track i{display:block;height:100%;background:#ff903f}
+#overlay{position:absolute;inset:0;background:#0b0f1c55;display:grid;place-items:center;z-index:4}.dialog{background:#171923f7;border:1px solid #ffffff30;width:min(372px,90%);padding:24px;border-radius:18px;text-align:center;box-shadow:0 16px 44px #0005}small{font:bold 12px monospace;letter-spacing:2px}h1{font-size:25px;margin:6px 0}.dialog p{font-size:15px;margin:8px 0 18px;color:#dcdeeb}.primary{width:100%}#again{margin-top:8px}
+#stick{position:absolute;width:84px;height:84px;background:#10111675;border-radius:50%;border:2px solid #ffffff88;pointer-events:none}#stick i{position:absolute;inset:23px;background:#ff934b;border:2px solid #ffdba6;border-radius:50%}
+.help{padding:14px;color:var(--muted);font-size:14px}.pop{position:absolute;pointer-events:none;white-space:nowrap;font:1000 clamp(16px,4vw,24px) system-ui;text-shadow:0 2px 2px #151224,1px -1px 2px #151224;animation:rise .85s both}
+@keyframes rise{0%{transform:translate(-50%,0) scale(.65)}18%{transform:translate(-50%,-16px) scale(1.14)}100%{transform:translate(-50%,-68px);opacity:0}}
+@media(max-width:550px){#stage{border-radius:0}.hud{gap:5px;font-size:10px;padding:0 5px}.hud button{font-size:11px;padding:9px 6px}.hud b{font-size:14px}#stats{font-size:11px}#extra{font-size:14px}}
+@media(max-height:580px){header{display:none}#stage{height:calc(100dvh - 50px);min-height:200px}.dialog{padding:9px;width:min(520px,96%)}.dialog p{margin:4px;font-size:13px}h1{font-size:18px}.dialog button{padding:6px}#stats{top:0;padding:3px 9px}#hint{bottom:6px;padding:3px 8px;font-size:12px}}
+</style></head><body><header><nav><a class="brand" href="index.html"><svg width="34" height="36" viewBox="0 0 34 36" fill="#ff8535"><path d="M1 10L17 1l16 9-16 9zM1 13l14.5 8v14L1 27zM18.5 21l14.5-8v14l-14.5 8z"/><path d="M8 6l16 9v6l4-2v-6L12 4z" fill="#111217"/></svg>サトケンの早番工作室</a><a class="back" href="index.html">← 一覧へ</a></nav></header>
+<main><div class="hud"><a href="index.html">‹ 箱積みバランス</a><span>SCORE <b id="score">0</b></span><button id="sound">音 ON</button><button id="pause">休憩</button></div>
+<div id="stage"><div id="stats"><b id="lv"></b><strong id="extra"></strong><span>BEST <b id="best"></b></span></div>
+<div id="hint"></div><div id="track"><i></i></div><div id="stick" hidden><i></i></div>
+<div id="overlay"><div class="dialog"><small id="label">HAYABAN ARCADE　/　02</small><h1 id="title">箱積みバランス</h1><p id="detail">タップかスペースで落下。点線は着地点の目安。中心をそろえて連続ボーナス！ 青は軽く、赤は重い。重心が外れると崩壊。</p><button id="start" class="primary">ゲーム開始</button><button id="again" hidden>最初から</button></div></div></div>
+<p class="help">タップかスペースで落下。点線は着地点の目安。中心をそろえて連続ボーナス！ 青は軽く、赤は重い。重心が外れると崩壊。　<a href="index.html">← 一覧へ</a></p></main>
 <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),stage=$('stage'),hint=$('hint'),overlay=$('overlay')
@@ -42,101 +54,236 @@ function boot(){
   cam.left=-v*ar;cam.right=v*ar;cam.top=v;cam.bottom=-v
   cam.position.set(x,y+target,z);cam.lookAt(0,target,0);cam.updateProjectionMatrix();cam.updateMatrixWorld()
  }
- let running=false,score=0,last=0
- function display(){ $('score').textContent=score }
- function finish(title){
-  running=false;$('title').textContent=title;$('detail').textContent='スコア '+score+'　'+help
-  $('start').textContent='もう一度プレイ';overlay.hidden=false
+ const storageKey='hayaban-stack-best'
+ const clamp=T.MathUtils.clamp,rand=Math.random,bar=$('track').firstChild,canvas=renderer.domElement
+ let state='ready',score=0,best=0,level=1,elapsed=0,last=0,freeze=0,shake=0,audio,muted=false
+ try{best=Number(localStorage.getItem(storageKey))||0}catch{}
+ $('best').textContent=best
+ function unlock(){
+  try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{}
  }
- function start(){
-  score=0;display();running=true;overlay.hidden=true;last=performance.now();reset();resize()
+ $('sound').onclick=e=>{muted=!muted;e.target.textContent=muted?'音 OFF':'音 ON';unlock();tone(720)}
+ function tone(freq,duration=.1,wave='square',end=freq*1.3,delay=0){
+  if(!audio||muted)return
+  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay
+  o.type=wave;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(end,t+duration)
+  g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration)
+  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+duration)
  }
- const help=$('detail').textContent
- $('start').onclick=$('restart').onclick=e=>{e.currentTarget.blur();start()}
- function resize(){
-  renderer.setSize(stage.clientWidth,stage.clientHeight,false);frame();renderer.render(scene,cam)
+ function pop(msg,p,color='#ffdc62'){
+  const v=p.clone().project(cam),el=document.createElement('div')
+  el.className='pop';el.textContent=msg;el.style.color=color
+  el.style.left=clamp((1+v.x)*50,26,74)+'%';el.style.top=clamp((1-v.y)*50,27,85)+'%'
+  stage.append(el);setTimeout(()=>el.remove(),880)
  }
+ function award(n,p,msg='',show=true){
+  score+=n;$('score').textContent=score
+  if(score>best){$('best').textContent=best=score;try{localStorage.setItem(storageKey,best)}catch{}}
+  if(show)pop(msg+' +'+n,p)
+ }
+ const particles=[]
+ function burst(p,color,n=16,power=1){
+  for(let i=0;i<n&&particles.length<110;i++){
+   const s=.06+rand()*.16,m=block(scene,p.x,p.y,p.z,s,s,s,i%3?color:0xffe590)
+   particles.push({m,v:new T.Vector3(rand()*10-5,rand()*8,rand()*10-5).multiplyScalar(power),life:.32+rand()*.38})
+  }
+ }
+ function impact(k=1){shake=Math.max(shake,k*7);freeze=Math.max(freeze,k*.052)}
+ function status(detail,msg,fraction){
+  $('lv').textContent='LV '+String(level).padStart(2,'0');$('extra').textContent=detail;hint.textContent=msg
+  bar.style.width=clamp(fraction*100,0,100)+'%'
+ }
+ function dialog(mode,title,detail,button){
+  state=mode;cancel();overlay.hidden=false;$('again').hidden=mode!=='pause'
+  $('title').textContent=title;$('detail').textContent=detail;$('start').textContent=button
+  $('label').textContent='LV '+level+'　/　BEST '+best
+ }
+ function finish(msg){
+  tone(300,.55,'sawtooth',45)
+  dialog('over',msg,'スコア '+score+(score===best&&score?'　★ 自己ベスト！':''),'もう一度プレイ')
+ }
+ function pause(){if(state==='play')dialog('pause','休憩中',document.querySelector('.help').firstChild.textContent,'つづける')}
+ function start(fresh){
+  unlock();document.activeElement.blur()
+  if(fresh){
+   cancel();score=elapsed=freeze=shake=0;level=1;$('score').textContent=0
+   particles.splice(0).forEach(q=>scene.remove(q.m));stage.querySelectorAll('.pop').forEach(e=>e.remove())
+   reset();resize()
+  }
+  canvas.style.transform='';state='play';overlay.hidden=true;last=performance.now();tone(440);tone(880,.12,'triangle',980,.08)
+ }
+ $('start').onclick=()=>start(state!=='pause');$('again').onclick=()=>start(true);$('pause').onclick=pause
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+ window.addEventListener('blur',pause)
+ window.addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat)state==='pause'?start(false):pause()})
+ let pointer=null,sx,sy
+ function cancel(){pointer=null;release()}
+ canvas.oncontextmenu=e=>e.preventDefault()
+ canvas.onpointerdown=e=>{
+  if(state!=='play'||pointer!==null||e.button!==0||!e.isPrimary)return
+  pointer=e.pointerId;canvas.setPointerCapture(pointer);sx=e.clientX;sy=e.clientY;press()
+ }
+ canvas.onpointermove=e=>{if(pointer===e.pointerId)move(e.clientX-sx,e.clientY-sy)}
+ canvas.onpointerup=e=>{if(pointer===e.pointerId){pointer=null;up(e.clientX-sx,e.clientY-sy)}}
+ canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(pointer===e.pointerId)cancel()}
+ function resize(){renderer.setSize(stage.clientWidth,stage.clientHeight,false);frame();renderer.render(scene,cam)}
+ window.addEventListener('resize',resize)
  function loop(now){
   requestAnimationFrame(loop)
-  const dt=Math.max(0,(now-last)/1000);last=now
-  if(!running||document.hidden)return
-  tick(Math.min(.05,dt),dt);renderer.render(scene,cam)
+  let dt=clamp((now-last)/1000,0,.1);last=now
+  if(state!=='play'||document.hidden)return
+  freeze-=dt
+  if(freeze<=0){
+   elapsed+=dt;tick(dt)
+   for(let i=particles.length-1;i>=0;i--){
+    const q=particles[i];q.v.y-=19*dt;q.m.position.addScaledVector(q.v,dt);q.m.rotation.x+=dt*10
+    if((q.life-=dt)<.18)q.m.scale.multiplyScalar(.8)
+    if(q.life<=0){scene.remove(q.m);particles.splice(i,1)}
+   }
+  }
+  frame();shake=Math.max(0,shake-32*dt)
+  canvas.style.transform='translate('+(rand()-.5)*shake+'px,'+(rand()-.5)*shake+'px)'
+  renderer.render(scene,cam)
  }
- document.addEventListener('visibilitychange',()=>last=performance.now())
- window.addEventListener('resize',resize)
- stage.style.background='linear-gradient(#242358,#ae71a4 60%,#ffbd79)'
- for(let i=-12;i<=12;i++){
-  const h=3+Math.random()*13
-  block(scene,i*2,-9+h/2,-8,1.94,h,2,0x393859)
-  for(let j=1;j<h-1;j+=2)block(scene,i*2,-9+j,-6.98,1.2,.38,.05,0xe29953)
+ // Pixel skyline behind the transparent WebGL canvas.
+ const sky=document.createElement('canvas')
+ sky.width=240;sky.height=192
+ const ctx=sky.getContext('2d')
+ function pixel(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),w,h)}
+ for(let i=0;i<70;i++)pixel(rand()*240,rand()*72,1,1,'#fff4cf88')
+ const sunDisc=document.createElement('canvas')
+ sunDisc.width=sunDisc.height=32
+ const disc=sunDisc.getContext('2d')
+ disc.fillStyle='#ffdb83'
+ for(let i=-16;i<16;i++){
+  const w=Math.round(Math.sqrt(256-i*i))
+  if(i<4||i%4)disc.fillRect(16-w,16+i,w*2,1)
  }
- block(scene,0,-.55,0,4.6,1.1,3.4,metal)
- block(scene,0,-.11,0,4.65,.22,3.45,orange)
- const crane=group()
- block(crane,0,1.55,0,.12,1,.12,metal)
- block(crane,0,.97,0,2.82,.35,.6,orange)
- for(const x of [-1.31,1.31])block(crane,x,.52,0,.2,1,.55,metal)
- const guide=block(scene,0,.01,0,2.4,.02,2.4,0xffdb83)
- guide.material=new T.MeshBasicMaterial({color:0xfff4be,transparent:true,opacity:.4})
- const rail=block(scene,0,0,0,15,.25,.5,metal)
- let pile=[],current,mode,speed,phase,focus,fallAt,dir,clock
- function frame(){view(12,14,5,6,27,focus+4.25)}
- function spawn(){
-  guide.visible=true;guide.position.set(-4.2,pile.length*1.6+.02,0);mode='move';phase=-Math.PI/2
-  current=box(-4.2,pile.length*1.6+5.6,0,2.4,1.6,2.4)
-  crane.position.copy(current.position);rail.position.y=current.position.y+2
-  hint.textContent='タップで落とす'
+ sunDisc.style='position:absolute;left:74%;top:51%;width:min(17%,14vh);height:auto;transform:translate(-50%,-50%);image-rendering:pixelated;pointer-events:none'
+ stage.prepend(sunDisc)
+ for(let i=0;i<18;i++){
+  let x=rand()*240,y=22+rand()*100
+  for(let j=0;j<4;j++)pixel(x+rand()*15,y+rand()*5,10+Math.floor(rand()*20),2,'#ffab7c33')
+ }
+ for(let i=0;i<36;i++){
+  const y=132+rand()*16
+  pixel(i*7,y,8,64,'#904558')
+  pixel(i*7+3,y-rand()*7,1,10,'#904558')
+ }
+ for(let i=0;i<22;i++){
+  const y=148+rand()*18
+  pixel(i*11,y,12,46,'#35283f')
+  for(let j=0;j<4;j++)for(let k=0;k<4;k++)if(rand()<.5)pixel(i*11+j*2+1,y+3+k*3,1,2,'#ffaa56')
+ }
+ sky.style='position:absolute;inset:0;image-rendering:pixelated;pointer-events:none'
+ canvas.style.position='relative';stage.prepend(sky)
+ block(scene,0,-.5,0,4,1,2.8,metal)
+ block(scene,0,-.1,0,4.2,.2,3,orange)
+ const crane=group(),rope=block(crane,0,3,0,.08,6,.08,metal)
+ block(crane,0,.1,0,1.4,.25,.65,orange)
+ for(let i=-2;i<=2;i++)block(crane,i*.26,.1,.34,.11,.26,.04,metal).rotation.z=-.4
+ const dots=Array.from({length:10},()=>block(scene,0,0,0,.075,.14,.08,0xffee91))
+ const center=block(scene,0,0,0,.12,.42,.08,0x64ffe3)
+ let pile=[],active,phase,wind,fall,combo,focus,collapse,risk,speed
+ function next(){
+  const n=pile.length
+  level=1+Math.floor(n/5);speed=1.12+Math.min(1.45,n*.064)
+  wind=n<3?0:(rand()<.5?-1:1)*Math.min(6,1.4+level*.85)
+  const mass=n%6===3?.55:n%6===5?2:1,w=mass===2?2.6:mass<1?2:3
+  const obj=group()
+  block(obj,0,0,0,w,1,2,carton)
+  if(mass!==1)block(obj,0,0,0,.36,1.02,2.02,mass===2?0xff4236:0x35dfff)
+  active={obj,w,mass,x:0,vx:0,vy:0};fall=false;hang();hud()
+ }
+ function hang(){
+  const a=active,p=a.obj.position
+  p.set((pile.length?3.65:2.55)*Math.sin(phase),pile.length+4.4+.34*Math.cos(2*phase),0)
+  a.vx=(pile.length?3.65:2.55)*speed*Math.cos(phase)*.28
+  a.obj.rotation.z=Math.sin(phase)*.075
+  crane.position.set(p.x,p.y+.52,0);crane.visible=true
+  const t=Math.sqrt(2*(p.y-pile.length-.5)/24)
+  dots.forEach((m,i)=>{
+   const u=t*(i+1)/10
+   m.visible=true;m.position.set(p.x+a.vx*u+.5*wind/a.mass*u*u,p.y-12*u*u-.45,1.04)
+  })
+ }
+ function hud(){
+  status(pile.length+' 段　×'+Math.max(1,combo),(wind?'風 '+(wind>0?'▶ ':'◀ ')+Math.abs(wind).toFixed(1):'無風')+'　'+(risk>.72?'重心注意！':active.mass===2?'重量箱':active.mass<1?'軽量箱':'タップで落下'),1-risk)
+  bar.style.background=risk>.72?'#ff483a':'#67eec6'
  }
  function reset(){
-  for(const obj of pile)scene.remove(obj)
-  if(current)scene.remove(current)
-  pile=[];focus=0;spawn()
+  for(const a of [...pile,active])if(a)scene.remove(a.obj)
+  pile=[];phase=-1.2;focus=combo=collapse=risk=0;next()
  }
- function drop(){
-  if(!running||mode!=='move')return
-  guide.visible=false;mode='drop';speed=0;hint.textContent='落下中'
+ function frame(){
+  center.position.set(pile.at(-1)?.x||0,pile.length-.18,1.56)
+  center.visible=!collapse
+  view(11.8,12,0,5,31,focus+2.05)
+
  }
- stage.onpointerdown=e=>{if(e.target===renderer.domElement)drop()}
- onkeydown=e=>{if(e.code==='Space'&&running){e.preventDefault();if(!e.repeat)drop()}}
- function land(){
-  current.position.y=pile.length*1.6+.8;pile.push(current);current=null
-  // Each contact must support the center of mass of every box above it.
-  let sum=0
-  for(let j=pile.length-1;j>=0;j--){
-   const x=pile[j].position.x,base=j?pile[j-1].position.x:0,half=j?1.2:2.3
-   sum+=x
-   const center=sum/(pile.length-j),left=Math.max(x-1.2,base-half),right=Math.min(x+1.2,base+half)
-   if(center<left||center>right){
-    mode='collapse';fallAt=j;dir=center<left?-1:1;clock=0;hint.textContent='バランスを崩した！';return
-   }
+ function press(){
+  if(fall||collapse)return
+  fall=true;crane.visible=false;dots.forEach(m=>m.visible=false);tone(440,.19,'triangle',130)
+ }
+ function up(){}function release(){}function move(){}
+ onkeydown=e=>{if(state==='play'&&e.code==='Space'&&!e.repeat){e.preventDefault();press()}}
+ // Check the combined center of mass above each contact.
+ function stability(){
+  let sum=0,weight=0;risk=0
+  for(let i=pile.length-1;i>=0;i--){
+   const a=pile[i],b=pile[i-1]||{x:0,w:4}
+   sum+=a.x*a.mass;weight+=a.mass
+   const left=Math.max(a.x-a.w/2,b.x-b.w/2),right=Math.min(a.x+a.w/2,b.x+b.w/2)
+   if(left>=right)return false
+   risk=Math.max(risk,Math.abs(2*sum/weight-left-right)/(right-left))
+   if(risk>=1)return false
   }
-  score++;display();mode='raise';hint.textContent=score+'段成功！'
+  return true
+ }
+ function land(){
+  const a=active,p=a.obj.position,base=pile.at(-1)?.x||0
+  const perfect=Math.abs(p.x-base)<.24
+  if(perfect)p.x=base
+  p.y=pile.length+.5;a.x=p.x;a.obj.rotation.z=0
+  pile.push(a);burst(p,orange,perfect?30:12);impact(perfect?1:.65)
+  if(!stability()){
+   collapse=.001;tone(165,.5,'sawtooth',37);impact(1.8)
+   pile.forEach((b,i)=>{b.vx=(p.x>=0?1:-1)*(rand()*4+1);b.vy=rand()*5;b.spin=rand()*6-3})
+   return
+  }
+  combo=perfect?combo+1:0
+  award(level*50+(perfect?150*combo:0),p,perfect?'PERFECT ×'+combo:'')
+  tone(220+combo*85,.17,'triangle');if(perfect)tone(760,.19,'square',1280,.06)
+  next()
  }
  function tick(dt){
-  if(mode==='move'){
-   phase+=dt*Math.min(2.3,1.05+score*.075)
-   guide.position.x=current.position.x=crane.position.x=4.2*Math.sin(phase)
-  }else if(mode==='drop'){
-   speed+=dt*24;current.position.y-=speed*dt
-   if(current.position.y<=pile.length*1.6+.8)land()
-  }else if(mode==='raise'){
-   const dy=Math.min(dt*5,score*1.6-focus)
-   focus+=dy;crane.position.y+=dy;rail.position.y+=dy;frame()
-   if(focus>=score*1.6-.001)spawn()
-  }else{
-   clock+=dt
-   for(let i=fallAt;i<pile.length;i++){
-    const o=pile[i];o.rotation.z-=dt*dir*(2+i-fallAt);o.position.x+=dt*dir*(3+i-fallAt);o.position.y-=dt*clock*16
-   }
-   if(clock>1.1)finish(score+'段で終了！')
+  if(collapse){
+   collapse+=dt
+   pile.forEach((a,i)=>{
+    if(collapse<(pile.length-i)*.035)return
+    a.obj.position.x+=a.vx*dt;a.obj.position.y+=(a.vy-=19*dt)*dt
+    a.obj.rotation.z+=a.spin*dt;a.obj.rotation.x+=dt
+   })
+   if(collapse>1.08)finish(pile.length===1?'中央の水色を狙おう！':(pile.length-1)+'段 達成！')
+   return
   }
+  focus+=(pile.length-focus)*(1-Math.exp(-8*dt))
+  phase+=dt*speed
+  if(!fall)return hang()
+  const a=active,p=a.obj.position
+  const remaining=p.y-pile.length-.5
+  dt=Math.min(dt,(a.vy+Math.sqrt(a.vy*a.vy+48*remaining))/24)
+  p.y+=a.vy*dt-12*dt*dt;a.vy-=24*dt
+  p.x+=a.vx*dt+.5*wind/a.mass*dt*dt;a.vx+=wind/a.mass*dt
+  a.obj.rotation.z*=.84
+  if(p.y<=pile.length+.50001)land()
  }
 
  reset();resize();requestAnimationFrame(loop)
 }
 try{boot()}catch(err){
  console.error(err);$('detail').textContent=window.THREE?'3D表示を開始できません。WebGL対応のブラウザで開いてください。':'Three.jsを読み込めません。通信環境を確認して再読み込みしてください。'
- $('start').hidden=$('restart').hidden=true
+ $('start').hidden=$('pause').hidden=true
 }
 </script>
 </body></html>

@@ -1,12 +1,24 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101116">
-<title>フォークリフト | サトケンの早番工作室</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#101116;color:#fafafa;font:16px/1.65 system-ui,"Noto Sans JP",sans-serif;--accent:#ff893e;--panel:#1c1e26;--muted:#b5b7c4}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button,a,select{touch-action:manipulation}button{background:#282b35;border:0;border-radius:10px;font-weight:700;cursor:pointer;padding:10px 16px}button:hover{filter:brightness(1.16)}button.active,.primary{background:var(--accent);color:#150f0b}header{border-bottom:1px solid #ffffff15}nav,main,footer{width:min(1120px,92%);margin:auto}nav,.row,footer,.brand,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:76px}.brand{font-size:19px;font-weight:900;letter-spacing:-.04em;gap:10px}.links{gap:22px;font-size:18px;font-weight:900}.links a:hover,.back:hover{color:var(--accent)}footer{border-top:1px solid #ffffff1a;padding:26px 0;margin-top:54px;font:12px monospace;color:var(--muted)}h1,h2,h3,p{margin:0}small,.back{color:var(--muted);font-size:14px}button:focus-visible,a:focus-visible,input:focus,select:focus{outline:2px solid var(--accent)}[hidden]{display:none!important}@media(max-width:600px){nav{height:62px}.brand{font-size:15px;gap:6px}.brand svg{width:25px}.links{gap:14px;font-size:16px}.back{font-size:12px}}
-nav{height:55px}main{width:min(960px,100%)}.hud{padding:9px 14px;gap:6px;font-size:14px;flex-wrap:wrap}h1{font-size:clamp(15px,3vw,21px)}.hud button{padding:6px 9px;font-size:13px}.hud b{font:900 19px monospace}.stage{position:relative;height:calc(100dvh - 118px);min-height:360px;max-height:850px;overflow:hidden;background:#172238;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:16px}canvas{display:block;width:100%;height:100%}.overlay{position:absolute;inset:0;background:#0b0f1c77;display:grid;place-items:center;z-index:4}.dialog{background:#171923f5;border:1px solid #ffffff30;width:min(380px,90%);padding:25px;border-radius:20px;text-align:center;box-shadow:0 16px 44px #0005}.dialog p{margin:12px 0 18px;color:#dcdeeb}.primary{width:100%}#hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#101322dd;padding:7px 15px;border-radius:24px;font-size:14px;pointer-events:none}#stick{position:absolute;bottom:22px;left:24px;width:114px;height:114px;background:#10111675;border-radius:50%;border:2px solid #ffffff88;touch-action:none}#stick i{position:absolute;inset:30px;background:#ff934b;border:3px solid #ffdba6;border-radius:50%;box-shadow:0 5px 15px #0005}.help{padding:16px;color:var(--muted);font-size:14px}@media(max-width:560px){.stage{border-radius:0}.hud{padding:9px 8px;font-size:12px}.hud button{font-size:12px}.hud b{font-size:16px}}@media(max-height:550px) and (orientation:landscape){header{display:none}.stage{height:calc(100dvh - 55px);min-height:240px}.dialog{padding:12px}.dialog p{margin:5px 0}.hud{padding:6px}.hud h1:before{content:"← "}}</style></head>
-<body><header><nav><a class="brand" href="index.html"><svg width="34" height="36" viewBox="0 0 34 36" fill="#ff8535"><path d="M1 10L17 1l16 9-16 9zM1 13l14.5 8v14L1 27zM18.5 21l14.5-8v14l-14.5 8z"/><path d="M8 6l16 9v6l4-2v-6L12 4z" fill="#111217"/></svg>サトケンの早番工作室</a><a class="back" href="index.html">← 一覧へ</a></nav></header><main><div class="hud row"><h1><a href="index.html">フォークリフト</a></h1><span>スコア <b id="score">0</b></span><span id="extra">60秒</span><button id="restart">リスタート</button></div>
-<div class="stage" id="stage"><div id="hint"></div><div id="stick"><i></i></div>
-<div class="overlay" id="overlay"><div class="dialog"><h2 id="title">フォークリフト</h2><p id="detail">左下のスティックか矢印キー・WASDで移動。黄色の荷物に近づいて拾い、緑の棚に届けよう。60秒で何個運べる？</p><button id="start" class="primary">ゲーム開始</button></div></div></div>
-<p class="help">左下のスティックか矢印キー・WASDで移動。黄色の荷物に近づいて拾い、緑の棚に届けよう。60秒で何個運べる？　<a href="index.html">← 一覧へ</a></p></main>
+<title>フォークリフト | サトケンの早番工作室</title><style>*{box-sizing:border-box}body{margin:0;background:#101116;color:#fafafa;font:16px/1.65 system-ui,"Noto Sans JP",sans-serif;--accent:#ff893e;--panel:#1c1e26;--muted:#b5b7c4}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button,a,select{touch-action:manipulation}button{background:#282b35;border:0;border-radius:10px;font-weight:700;cursor:pointer;padding:10px 16px}button:hover{filter:brightness(1.16)}button.active,.primary{background:var(--accent);color:#150f0b}header{border-bottom:1px solid #ffffff15}nav,main,footer{width:min(1120px,92%);margin:auto}nav,.row,footer,.brand,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:76px}.brand{font-size:19px;font-weight:900;letter-spacing:-.04em;gap:10px}.links{gap:22px;font-size:18px;font-weight:900}.links a:hover,.back:hover{color:var(--accent)}footer{border-top:1px solid #ffffff1a;padding:26px 0;margin-top:54px;font:12px monospace;color:var(--muted)}h1,h2,h3,p{margin:0}small,.back{color:var(--muted);font-size:14px}button:focus-visible,a:focus-visible,input:focus,select:focus{outline:2px solid var(--accent)}[hidden]{display:none!important}@media(max-width:600px){nav{height:62px}.brand{font-size:15px;gap:6px}.brand svg{width:25px}.links{gap:14px;font-size:16px}.back{font-size:12px}}
+nav{height:52px}main{width:min(960px,100%)}.hud,#stats{display:flex;align-items:center;gap:8px;font:bold 13px monospace}.hud{height:50px;padding:0 9px}.hud a{font:900 clamp(13px,2.6vw,19px) system-ui;margin-right:auto}.hud button{padding:9px}.hud b,#lv,small{color:#ffa158}.hud b{font-size:18px}
+#stage{position:relative;height:min(850px,calc(100dvh - 110px));min-height:280px;border-radius:16px;overflow:hidden;background:linear-gradient(#24233e,#784563 44%,#ff8b45 78%,#ffce79);touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%}#stats,#hint,#track{position:absolute;pointer-events:none;background:#10121ce8}
+#stats{top:8px;left:3%;width:94%;justify-content:space-between;padding:8px 12px;border-radius:9px}#stats span{color:#c5c7db}#extra{font:900 16px system-ui}
+#hint{bottom:17px;left:50%;transform:translateX(-50%);border-radius:9px;white-space:nowrap;padding:7px 13px;font-weight:800;font-size:clamp(12px,3.4vw,15px)}
+#track{bottom:0;width:100%;height:6px}#track i{display:block;height:100%;background:#ff903f}
+#overlay{position:absolute;inset:0;background:#0b0f1c55;display:grid;place-items:center;z-index:4}.dialog{background:#171923f7;border:1px solid #ffffff30;width:min(372px,90%);padding:24px;border-radius:18px;text-align:center;box-shadow:0 16px 44px #0005}small{font:bold 12px monospace;letter-spacing:2px}h1{font-size:25px;margin:6px 0}.dialog p{font-size:15px;margin:8px 0 18px;color:#dcdeeb}.primary{width:100%}#again{margin-top:8px}
+#stick{position:absolute;width:84px;height:84px;background:#10111675;border-radius:50%;border:2px solid #ffffff88;pointer-events:none}#stick i{position:absolute;inset:23px;background:#ff934b;border:2px solid #ffdba6;border-radius:50%}
+.help{padding:14px;color:var(--muted);font-size:14px}.pop{position:absolute;pointer-events:none;white-space:nowrap;font:1000 clamp(16px,4vw,24px) system-ui;text-shadow:0 2px 2px #151224,1px -1px 2px #151224;animation:rise .85s both}
+@keyframes rise{0%{transform:translate(-50%,0) scale(.65)}18%{transform:translate(-50%,-16px) scale(1.14)}100%{transform:translate(-50%,-68px);opacity:0}}
+@media(max-width:550px){#stage{border-radius:0}.hud{gap:5px;font-size:10px;padding:0 5px}.hud button{font-size:11px;padding:9px 6px}.hud b{font-size:14px}#stats{font-size:11px}#extra{font-size:14px}}
+@media(max-height:580px){header{display:none}#stage{height:calc(100dvh - 50px);min-height:200px}.dialog{padding:9px;width:min(520px,96%)}.dialog p{margin:4px;font-size:13px}h1{font-size:18px}.dialog button{padding:6px}#stats{top:0;padding:3px 9px}#hint{bottom:6px;padding:3px 8px;font-size:12px}}
+</style></head><body><header><nav><a class="brand" href="index.html"><svg width="34" height="36" viewBox="0 0 34 36" fill="#ff8535"><path d="M1 10L17 1l16 9-16 9zM1 13l14.5 8v14L1 27zM18.5 21l14.5-8v14l-14.5 8z"/><path d="M8 6l16 9v6l4-2v-6L12 4z" fill="#111217"/></svg>サトケンの早番工作室</a><a class="back" href="index.html">← 一覧へ</a></nav></header>
+<main><div class="hud"><a href="index.html">‹ フォークリフト</a><span>SCORE <b id="score">0</b></span><button id="sound">音 ON</button><button id="pause">休憩</button></div>
+<div id="stage"><div id="stats"><b id="lv"></b><strong id="extra"></strong><span>BEST <b id="best"></b></span></div>
+<div id="hint"></div><div id="track"><i></i></div><div id="stick" hidden><i></i></div>
+<div id="overlay"><div class="dialog"><small id="label">HAYABAN ARCADE　/　01</small><h1 id="title">フォークリフト</h1><p id="detail">タップで移動、ドラッグで操縦。矢印キーも対応。黄色の荷物を緑の棚へ！ 赤い障害物を避け、連続配送で時間を延ばそう。</p><button id="start" class="primary">ゲーム開始</button><button id="again" hidden>最初から</button></div></div></div>
+<p class="help">タップで移動、ドラッグで操縦。矢印キーも対応。黄色の荷物を緑の棚へ！ 赤い障害物を避け、連続配送で時間を延ばそう。　<a href="index.html">← 一覧へ</a></p></main>
 <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),stage=$('stage'),hint=$('hint'),overlay=$('overlay')
@@ -42,28 +54,97 @@ function boot(){
   cam.left=-v*ar;cam.right=v*ar;cam.top=v;cam.bottom=-v
   cam.position.set(x,y+target,z);cam.lookAt(0,target,0);cam.updateProjectionMatrix();cam.updateMatrixWorld()
  }
- let running=false,score=0,last=0
- function display(){ $('score').textContent=score }
- function finish(title){
-  running=false;$('title').textContent=title;$('detail').textContent='スコア '+score+'　'+help
-  $('start').textContent='もう一度プレイ';overlay.hidden=false
+ const storageKey='hayaban-forklift-best'
+ const clamp=T.MathUtils.clamp,rand=Math.random,bar=$('track').firstChild,canvas=renderer.domElement
+ let state='ready',score=0,best=0,level=1,elapsed=0,last=0,freeze=0,shake=0,audio,muted=false
+ try{best=Number(localStorage.getItem(storageKey))||0}catch{}
+ $('best').textContent=best
+ function unlock(){
+  try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{}
  }
- function start(){
-  score=0;display();running=true;overlay.hidden=true;last=performance.now();reset();resize()
+ $('sound').onclick=e=>{muted=!muted;e.target.textContent=muted?'音 OFF':'音 ON';unlock();tone(720)}
+ function tone(freq,duration=.1,wave='square',end=freq*1.3,delay=0){
+  if(!audio||muted)return
+  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay
+  o.type=wave;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(end,t+duration)
+  g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration)
+  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+duration)
  }
- const help=$('detail').textContent
- $('start').onclick=$('restart').onclick=e=>{e.currentTarget.blur();start()}
- function resize(){
-  renderer.setSize(stage.clientWidth,stage.clientHeight,false);frame();renderer.render(scene,cam)
+ function pop(msg,p,color='#ffdc62'){
+  const v=p.clone().project(cam),el=document.createElement('div')
+  el.className='pop';el.textContent=msg;el.style.color=color
+  el.style.left=clamp((1+v.x)*50,26,74)+'%';el.style.top=clamp((1-v.y)*50,27,85)+'%'
+  stage.append(el);setTimeout(()=>el.remove(),880)
  }
+ function award(n,p,msg='',show=true){
+  score+=n;$('score').textContent=score
+  if(score>best){$('best').textContent=best=score;try{localStorage.setItem(storageKey,best)}catch{}}
+  if(show)pop(msg+' +'+n,p)
+ }
+ const particles=[]
+ function burst(p,color,n=16,power=1){
+  for(let i=0;i<n&&particles.length<110;i++){
+   const s=.06+rand()*.16,m=block(scene,p.x,p.y,p.z,s,s,s,i%3?color:0xffe590)
+   particles.push({m,v:new T.Vector3(rand()*10-5,rand()*8,rand()*10-5).multiplyScalar(power),life:.32+rand()*.38})
+  }
+ }
+ function impact(k=1){shake=Math.max(shake,k*7);freeze=Math.max(freeze,k*.052)}
+ function status(detail,msg,fraction){
+  $('lv').textContent='LV '+String(level).padStart(2,'0');$('extra').textContent=detail;hint.textContent=msg
+  bar.style.width=clamp(fraction*100,0,100)+'%'
+ }
+ function dialog(mode,title,detail,button){
+  state=mode;cancel();overlay.hidden=false;$('again').hidden=mode!=='pause'
+  $('title').textContent=title;$('detail').textContent=detail;$('start').textContent=button
+  $('label').textContent='LV '+level+'　/　BEST '+best
+ }
+ function finish(msg){
+  tone(300,.55,'sawtooth',45)
+  dialog('over',msg,'スコア '+score+(score===best&&score?'　★ 自己ベスト！':''),'もう一度プレイ')
+ }
+ function pause(){if(state==='play')dialog('pause','休憩中',document.querySelector('.help').firstChild.textContent,'つづける')}
+ function start(fresh){
+  unlock();document.activeElement.blur()
+  if(fresh){
+   cancel();score=elapsed=freeze=shake=0;level=1;$('score').textContent=0
+   particles.splice(0).forEach(q=>scene.remove(q.m));stage.querySelectorAll('.pop').forEach(e=>e.remove())
+   reset();resize()
+  }
+  canvas.style.transform='';state='play';overlay.hidden=true;last=performance.now();tone(440);tone(880,.12,'triangle',980,.08)
+ }
+ $('start').onclick=()=>start(state!=='pause');$('again').onclick=()=>start(true);$('pause').onclick=pause
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+ window.addEventListener('blur',pause)
+ window.addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat)state==='pause'?start(false):pause()})
+ let pointer=null,sx,sy
+ function cancel(){pointer=null;release()}
+ canvas.oncontextmenu=e=>e.preventDefault()
+ canvas.onpointerdown=e=>{
+  if(state!=='play'||pointer!==null||e.button!==0||!e.isPrimary)return
+  pointer=e.pointerId;canvas.setPointerCapture(pointer);sx=e.clientX;sy=e.clientY;press()
+ }
+ canvas.onpointermove=e=>{if(pointer===e.pointerId)move(e.clientX-sx,e.clientY-sy)}
+ canvas.onpointerup=e=>{if(pointer===e.pointerId){pointer=null;up(e.clientX-sx,e.clientY-sy)}}
+ canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(pointer===e.pointerId)cancel()}
+ function resize(){renderer.setSize(stage.clientWidth,stage.clientHeight,false);frame();renderer.render(scene,cam)}
+ window.addEventListener('resize',resize)
  function loop(now){
   requestAnimationFrame(loop)
-  const dt=Math.max(0,(now-last)/1000);last=now
-  if(!running||document.hidden)return
-  tick(Math.min(.05,dt),dt);renderer.render(scene,cam)
+  let dt=clamp((now-last)/1000,0,.1);last=now
+  if(state!=='play'||document.hidden)return
+  freeze-=dt
+  if(freeze<=0){
+   elapsed+=dt;tick(dt)
+   for(let i=particles.length-1;i>=0;i--){
+    const q=particles[i];q.v.y-=19*dt;q.m.position.addScaledVector(q.v,dt);q.m.rotation.x+=dt*10
+    if((q.life-=dt)<.18)q.m.scale.multiplyScalar(.8)
+    if(q.life<=0){scene.remove(q.m);particles.splice(i,1)}
+   }
+  }
+  frame();shake=Math.max(0,shake-32*dt)
+  canvas.style.transform='translate('+(rand()-.5)*shake+'px,'+(rand()-.5)*shake+'px)'
+  renderer.render(scene,cam)
  }
- document.addEventListener('visibilitychange',()=>last=performance.now())
- window.addEventListener('resize',resize)
  scene.background=new T.Color(0x162137)
  block(scene,0,-.24,0,15,.44,17,0x536580)
  const grid=new T.GridHelper(16,16,0x42536e,0x42536e);scene.add(grid)
@@ -87,57 +168,118 @@ function boot(){
   block(truck,x,.18,-1.65,.2,.14,1.42,0xc5d8ed)
  }
  const cargo=box(0,0,0,1.36),pad=block(scene,0,.07,0,2,.1,2,0xffc000)
- let held,time,target,ax=0,az=0,pointer=null,keys={}
- const stick=$('stick'),knob=stick.firstElementChild
- function drag(e){
-  if(pointer!==e.pointerId)return
-  const rect=stick.getBoundingClientRect(),x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2
-  const d=Math.max(36,Math.hypot(x,y));ax=x/d;az=y/d
-  knob.style.transform='translate('+ax*36+'px,'+az*36+'px)'
+ const stick=$('stick'),pos=truck.position,keys=new Set(),velocity=new T.Vector3()
+ const hazards=[[-2,-2.6],[2,2.6],[2,-2.6],[-2,2.6]].map(([x,z])=>{
+  const g=group();g.position.set(x,0,z)
+  block(g,0,.15,0,1.2,.3,1.2,metal)
+  for(let i=0;i<4;i++)block(g,0,.4+i*.25,0,1-i*.13,.26,1-i*.13,i===2?0xffffff:0xff2434)
+  return g
+ })
+ for(const z of [-8.35,8.35]){
+  block(scene,0,.05,z,15,.15,.25,metal)
+  for(let x=-7;x<=7;x++)block(scene,x,.15,z,.55,.06,.25,0xffad37).rotation.y=.35
  }
- function release(){pointer=null;ax=az=0;knob.style.transform=''}
- stick.onpointerdown=e=>{pointer=e.pointerId;stick.setPointerCapture(pointer);drag(e)}
- stick.onpointermove=drag;stick.onlostpointercapture=release
- onkeydown=e=>{if(e.key.startsWith('Arrow'))e.preventDefault();keys[e.key.toLowerCase()]=1}
- onkeyup=e=>delete keys[e.key.toLowerCase()]
- onblur=()=>{keys={};release()}
+ const marker=group()
+ for(const sign of [-1,1])block(marker,.29*sign,0,0,.84,.24,.28,0xffef66).rotation.z=sign*.66
+ const spots=[[0,-2.5],[2.3,5],[-2,0],[0,-5.8],[-2,5.5],[2,0],[0,3.5]]
+ let held,target,time,count,combo,windowLeft,cool,boost,ax,az,destination,dragging
+ function press(){dragging=false;destination=null}
+ function move(x,z){
+  const d=Math.hypot(x,z)
+  if(d<8&&!dragging)return
+  dragging=true;ax=x/Math.max(42,d);az=z/Math.max(42,d)
+  const r=canvas.getBoundingClientRect()
+  stick.hidden=false;stick.style.left=sx-r.left-42+'px';stick.style.top=sy-r.top-42+'px'
+  stick.firstChild.style.transform='translate('+ax*32+'px,'+az*32+'px)'
+ }
+ function release(){stick.hidden=true;ax=az=0;destination=null;keys.clear()}
+ function up(x,z){
+  move(x,z);stick.hidden=true;ax=az=0
+  if(!dragging){
+   const r=canvas.getBoundingClientRect(),ray=new T.Raycaster()
+   ray.setFromCamera({x:2*(sx-r.left)/r.width-1,y:1-2*(sy-r.top)/r.height},cam)
+   destination=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),new T.Vector3())
+   destination.x=clamp(destination.x,-4.6,4.6);destination.z=clamp(destination.z,-7,7)
+  }
+ }
+ onkeydown=e=>{if(state==='play'&&/^(Arrow|Key[WASD])/.test(e.code)){e.preventDefault();keys.add(e.code);destination=null}}
+ onkeyup=e=>keys.delete(e.code)
  function spawn(){
   held=false;pad.visible=true;racks.forEach(r=>r.pad.visible=false)
-  scene.attach(cargo);cargo.rotation.set(0,0,0)
-  const x=score?Math.random()*5-2.5:0,z=score?Math.random()*11-5.5:-2
-  pad.position.set(x,.08,z);cargo.position.set(x,.84,z)
-  hint.textContent='黄色の荷物を拾おう'
+  const choices=spots.filter(([x,z])=>Math.hypot(x-pos.x,z-pos.z)>4)
+  const [x,z]=count?choices[Math.floor(rand()*choices.length)]:spots[0]
+  scene.add(cargo);cargo.rotation.set(0,0,0);cargo.position.set(x,.84,z);pad.position.set(x,.08,z)
+  hazards.forEach((g,i)=>g.visible=i<level+1)
  }
  function reset(){
-  time=60;$('extra').textContent='60秒';release();keys={}
-  truck.position.set(0,0,4);truck.rotation.y=0;spawn()
+  hazards.forEach((g,i)=>g.position.x=i===0||i===3?-2:2)
+  time=35;count=combo=windowLeft=cool=boost=0
+  pos.set(0,0,5);velocity.set(0,0,0);truck.rotation.y=0;release();spawn();hud()
  }
- function frame(){view(15.6,stage.clientWidth>stage.clientHeight*1.3?18:22,0,30,17,stage.clientWidth>stage.clientHeight*1.3?0:-2.9)}
- function tick(dt,elapsed){
-  time=Math.max(0,time-elapsed);$('extra').textContent=Math.ceil(time)+'秒'
-  if(!time)return finish('タイムアップ！')
-  const x=ax+Number(!!(keys.d||keys.arrowright))-Number(!!(keys.a||keys.arrowleft))
-  const z=az+Number(!!(keys.s||keys.arrowdown))-Number(!!(keys.w||keys.arrowup))
-  const len=Math.hypot(x,z),pos=truck.position
-  if(len>.08){
-   const step=dt*6.6/Math.max(1,len)
-   pos.x=T.MathUtils.clamp(pos.x+x*step,-4.42,4.42);pos.z=T.MathUtils.clamp(pos.z+z*step,-6.6,6.6)
-   truck.rotation.y=Math.atan2(-x,-z)
-  }
+ function frame(){
+  view(16,Math.max(18,16*stage.clientHeight/Math.max(1,stage.clientHeight-118)),0,32,14)
   const goal=held?target:pad.position
-  const dist=Math.hypot(goal.x-pos.x,goal.z-pos.z)
-  if(!held&&dist<1.8){
-   held=true;truck.add(cargo);cargo.position.set(0,.98,-1.72);pad.visible=false
-   target=racks[Math.floor(Math.random()*6)];target.pad.visible=true
-   hint.textContent='緑の棚へ運ぼう　'+(target.x<0?'左':'右')+({[-5]:'上',0:'中央',5:'下'}[target.z])
-  }else if(held&&dist<1.56){score+=10;display();spawn()}
+  marker.position.set(goal.x,2.3+Math.sin(elapsed*7)*.27,goal.z-1.1)
+ }
+ function hud(){
+  status(Math.ceil(time)+'秒　'+count+'件', (held?'緑の棚へ '+(target.x<0?'左':'右')+(target.z===0?'中央':target.z<0?'上':'下'):'黄色の荷物へ')+(combo?'　×'+combo+'　'+windowLeft.toFixed(1)+'秒':''),combo?windowLeft/Math.max(2.5,5-level*.25):time/35)
+ }
+ function tick(dt){
+  time=Math.max(0,time-dt);cool-=dt;boost-=dt
+  if((windowLeft-=dt)<=0)combo=0
+  if(!time){hud();return finish(count+'件 配送完了！')}
+  const key=(a,b)=>Number(keys.has('Arrow'+a)||keys.has('Key'+b))
+  let x=ax+key('Right','D')-key('Left','A'),z=az+key('Down','S')-key('Up','W')
+  if(destination){
+   x=destination.x-pos.x;z=destination.z-pos.z
+   if(Math.hypot(x,z)<.4){destination=null;x=z=0}
+  }
+  const d=Math.hypot(x,z),speed=(boost>0?13:9+Math.min(2,level*.3))/Math.max(1,d)
+  const before=velocity.length()
+  if(d>.08){
+   const a=Math.atan2(-x,-z)-truck.rotation.y
+   truck.rotation.y+=Math.atan2(Math.sin(a),Math.cos(a))*(1-Math.exp(-17*dt))
+   if((Math.cos(a)<.7||boost>0)&&before>6)burst(pos,boost>0?0xffac32:0xc0cde9,2,.35)
+  }
+  velocity.lerp(new T.Vector3(x*speed,0,z*speed),1-Math.exp(-(d>.08?8:13)*dt))
+  pos.addScaledVector(velocity,dt);pos.x=clamp(pos.x,-4.6,4.6);pos.z=clamp(pos.z,-7,7)
+  hazards.forEach((g,i)=>{
+   if(!g.visible)return
+   if(level>=3)g.position.x=(i===0||i===3?-2:2)+Math.sin(elapsed*1.9+i)*.74
+   const delta=pos.clone().sub(g.position),dist=delta.length()
+   if(dist>=1.16)return
+   if(!dist)delta.x=1
+   delta.normalize();pos.addScaledVector(delta,1.17-dist)
+   if(cool<=0){
+    velocity.copy(delta).multiplyScalar(5);impact();burst(pos,0xff4021);tone(130,.23,'sawtooth',32)
+    combo=boost=0;cool=.85;time=Math.max(0,time-1);pop('−1 秒',pos,'#ff8777')
+   }
+  })
+  const goal=held?target:pad.position
+  if(Math.hypot(pos.x-goal.x,pos.z-goal.z)<1.42){
+   burst(pos,held?0x28ffc0:0xffad36);impact(held?.9:.42)
+   if(!held){
+    held=true;truck.add(cargo);cargo.position.set(0,1,-1.58);pad.visible=false
+    const far=racks.filter(r=>Math.hypot(r.x-pos.x,r.z-pos.z)>5)
+    target=count?far[Math.floor(rand()*far.length)]:racks[4];target.pad.visible=true
+    tone(540);boost=.6
+   }else{
+    count++;level=1+Math.floor(count/4);combo=Math.min(10,combo+1)
+    windowLeft=Math.max(2.5,5-level*.25)
+    const bonus=Math.max(.3,2-level*.25)
+    time+=bonus;award(100*combo+20*level,pos,count%4?'×'+combo:'LV UP!')
+    tone(450+combo*70,.2);tone(990,.22,'triangle',1610,.08)
+    spawn()
+   }
+  }
+  hud()
  }
 
  reset();resize();requestAnimationFrame(loop)
 }
 try{boot()}catch(err){
  console.error(err);$('detail').textContent=window.THREE?'3D表示を開始できません。WebGL対応のブラウザで開いてください。':'Three.jsを読み込めません。通信環境を確認して再読み込みしてください。'
- $('start').hidden=$('restart').hidden=true
+ $('start').hidden=$('pause').hidden=true
 }
 </script>
 </body></html>
