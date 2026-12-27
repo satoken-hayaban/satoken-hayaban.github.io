@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101116">
+<meta name="description" content="空いた数分でできる家の手入れを提案し、終えた日と次の目安を覚えてくれる家事メモアプリ。">
+<title>家事の余白 | なんかできた。</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3S8HBRTLQ2"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-3S8HBRTLQ2');
+</script>
+<style>
+:root{
+--bg:#101116;--panel:#191a21;--panel2:#20212a;--line:#30313d;
+--text:#f5f6fa;--muted:#b8bac6;--faint:#8f92a3;
+--accent:#ff893e;--accent2:#ffb15e;--good:#69d49a;--warn:#ffd166;--bad:#ff7a7a;
+--shadow:0 18px 42px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06);
+--radius:22px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+margin:0;background:
+radial-gradient(720px 420px at 88% -8%,rgba(255,137,62,.20),transparent 62%),
+radial-gradient(560px 380px at -12% 22%,rgba(105,212,154,.10),transparent 60%),
+linear-gradient(180deg,#12131a,#101116 46%,#0d0e13);
+color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+line-height:1.55;min-height:100vh;
+}
+a{color:var(--accent2)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(920px,100%);margin:0 auto;padding:18px 14px 42px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.back{
+display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;
+border:1px solid var(--line);background:rgba(25,26,33,.78);padding:9px 12px;border-radius:999px;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.05);font-size:14px;font-weight:700;
+}
+.back:active{transform:translateY(1px)}
+.local-note{color:var(--faint);font-size:13px;text-align:right}
+.hero{
+position:relative;overflow:hidden;border:1px solid rgba(255,177,94,.28);border-radius:28px;
+background:linear-gradient(145deg,rgba(255,137,62,.20),rgba(25,26,33,.96) 42%,rgba(25,26,33,.98));
+box-shadow:var(--shadow);padding:22px 18px 18px;margin-bottom:14px;
+}
+.hero:after{
+content:"";position:absolute;right:-58px;top:-74px;width:190px;height:190px;border-radius:50%;
+background:radial-gradient(circle,rgba(255,177,94,.34),transparent 66%);pointer-events:none;
+}
+.eyebrow{color:var(--accent2);font-weight:800;letter-spacing:.08em;font-size:13px;margin:0 0 4px}
+h1{font-size:clamp(34px,8vw,56px);line-height:1.08;margin:0 0 8px;letter-spacing:.01em}
+.lead{margin:0;color:#e7e8ef;max-width:38em;font-size:16px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:18px;position:relative;z-index:1}
+.today-card,.stats-card{
+border:1px solid rgba(255,255,255,.10);background:rgba(16,17,22,.58);border-radius:20px;padding:15px;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.today-label{color:var(--accent2);font-size:13px;font-weight:800;margin:0 0 4px}
+.today-title{font-size:24px;line-height:1.25;margin:0 0 6px}
+.today-text{color:var(--muted);margin:0 0 12px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07);border-radius:15px;padding:10px 4px}
+.stat strong{display:block;font-size:25px;line-height:1.1}
+.stat span{color:var(--muted);font-size:12px;font-weight:700}
+.progress{height:10px;background:#2a2b35;border-radius:999px;overflow:hidden;margin-top:12px;border:1px solid rgba(255,255,255,.06)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:width .35s ease}
+.progress-note{color:var(--muted);font-size:13px;margin:7px 0 0}
+.tabs{
+display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(25,26,33,.88);
+border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:var(--shadow);margin:14px 0;
+position:sticky;top:10px;z-index:5;backdrop-filter:blur(12px);
+}
+.tab{
+border:0;border-radius:13px;background:transparent;color:var(--muted);min-height:46px;
+font-weight:800;padding:8px 4px;
+}
+.tab[aria-selected="true"]{background:linear-gradient(180deg,#ff9a52,#f47a2d);color:#1b120b;box-shadow:0 8px 20px rgba(255,137,62,.25)}
+.panel{
+border:1px solid var(--line);background:linear-gradient(180deg,rgba(32,33,42,.96),rgba(25,26,33,.98));
+border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px;
+}
+.panel h2{font-size:22px;margin:0 0 6px}
+.panel .sub{color:var(--muted);margin:0 0 14px}
+.toolbar{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;margin-bottom:13px}
+.field{display:grid;gap:6px}
+.field label{color:var(--muted);font-size:13px;font-weight:800}
+select,input,textarea{
+width:100%;border:1px solid #3a3b49;background:#14151c;color:var(--text);border-radius:14px;
+min-height:48px;padding:11px 12px;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+textarea{min-height:82px;resize:vertical}
+select:focus,input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,137,62,.18)}
+.btn{
+border:1px solid #3a3b49;background:linear-gradient(180deg,#2b2c37,#22232d);color:var(--text);
+border-radius:14px;min-height:48px;padding:10px 14px;font-weight:800;
+box-shadow:0 8px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,#ffa05c,#f47a2d);border-color:#ffb15e;color:#211309}
+.btn.ghost{background:rgba(255,255,255,.045)}
+.btn.danger{color:#ffd7d7;border-color:rgba(255,122,122,.45);background:rgba(255,122,122,.10)}
+.btn.small{min-height:42px;padding:8px 11px;border-radius:12px;font-size:14px}
+.add-btn{align-self:end;white-space:nowrap}
+.task-list{display:grid;gap:11px}
+.task{
+border:1px solid #343543;border-radius:20px;background:linear-gradient(180deg,#23242f,#1b1c25);
+box-shadow:0 13px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);
+overflow:hidden;touch-action:pan-y;
+}
+.task.overdue{border-color:rgba(255,122,122,.52)}
+.task.today{border-color:rgba(255,209,102,.55)}
+.task.done{opacity:.78}
+.swipe-inner{padding:15px;transition:transform .18s ease;background:inherit}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px}
+.badge{
+display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;
+background:rgba(255,255,255,.07);color:var(--muted);border:1px solid rgba(255,255,255,.08);
+}
+.badge.hot{background:rgba(255,122,122,.15);color:#ffc4c4;border-color:rgba(255,122,122,.35)}
+.badge.soon{background:rgba(255,209,102,.15);color:#ffe2a0;border-color:rgba(255,209,102,.35)}
+.badge.done{background:rgba(105,212,154,.15);color:#b9f0d0;border-color:rgba(105,212,154,.35)}
+.badge.sample{background:rgba(255,137,62,.14);color:#ffc79d;border-color:rgba(255,137,62,.32)}
+.task h3{font-size:20px;line-height:1.3;margin:0 0 4px}
+.task p{color:var(--muted);margin:0 0 10px}
+.detail{display:flex;flex-wrap:wrap;gap:7px 14px;color:#d8dae4;font-size:14px;margin-bottom:12px}
+.detail span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:2px}
+.actions{display:grid;grid-template-columns:1.25fr .8fr .65fr;gap:8px}
+.empty{
+border:1px dashed #454657;border-radius:20px;padding:24px 16px;text-align:center;color:var(--muted);
+background:rgba(255,255,255,.035);
+}
+.empty strong{display:block;color:var(--text);font-size:19px;margin-bottom:5px}
+.preset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.preset{
+text-align:left;border:1px solid #3a3b49;border-radius:17px;background:linear-gradient(180deg,#292a36,#20212b);
+color:var(--text);padding:13px;min-height:82px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.preset strong{display:block;font-size:16px;margin-bottom:3px}
+.preset span{color:var(--muted);font-size:13px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .wide{grid-column:1/-1}
+.form-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.form-actions .spacer{flex:1}
+.history-list{display:grid;gap:9px}
+.history-item{
+display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #343543;
+background:rgba(255,255,255,.04);border-radius:16px;padding:12px 13px;
+}
+.history-item strong{display:block}
+.history-item span{color:var(--muted);font-size:14px;white-space:nowrap}
+.data-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notice{
+border:1px solid rgba(255,209,102,.42);background:rgba(255,209,102,.10);color:#ffe9b8;
+border-radius:16px;padding:12px 13px;margin-bottom:13px;
+}
+.help{color:var(--muted);font-size:14px;margin:12px 0 0}
+.footer{color:var(--faint);font-size:13px;text-align:center;margin-top:20px}
+.toast{
+position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,24px);
+width:min(560px,calc(100% - 24px));background:#262733;color:var(--text);border:1px solid #454657;
+border-radius:17px;box-shadow:0 20px 46px rgba(0,0,0,.48);padding:12px 13px;z-index:20;
+display:flex;align-items:center;justify-content:space-between;gap:12px;opacity:0;pointer-events:none;transition:.22s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{flex:0 0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media (max-width:680px){
+.wrap{padding:12px 10px 34px}
+.local-note{display:none}
+.hero{padding:19px 15px 15px;border-radius:24px}
+.hero-grid{grid-template-columns:1fr}
+.toolbar{grid-template-columns:1fr 1fr}
+.add-btn{grid-column:1/-1;width:100%}
+.actions{grid-template-columns:1fr 1fr}
+.actions .primary{grid-column:1/-1}
+.form-grid,.data-actions{grid-template-columns:1fr}
+.tabs{top:6px}
+.tab{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+*{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+<a class="back" href="index.html">← 「なんかできた。」へ戻る</a>
+<div class="local-note">記録はこの端末のブラウザに保存されます</div>
+</div>
+
+<header class="hero">
+<p class="eyebrow">空いた数分を、家の味方に</p>
+<h1>家事の余白</h1>
+<p class="lead">「いま5分ある」から始められる、小さな家の手入れ。終えた日を覚えて、次にやる目安まで案内します。</p>
+<div class="hero-grid">
+<section class="today-card" id="today-card" aria-live="polite"></section>
+<section class="stats-card" aria-label="今日の進み具合">
+<div class="stats" id="stats"></div>
+<div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+<p class="progress-note" id="progress-note"></p>
+</section>
+</div>
+</header>
+
+<nav class="tabs" aria-label="表示切り替え">
+<button class="tab" type="button" data-view="tasks" aria-selected="true">手入れ</button>
+<button class="tab" type="button" data-view="add" aria-selected="false">追加</button>
+<button class="tab" type="button" data-view="history" aria-selected="false">履歴</button>
+<button class="tab" type="button" data-view="data" aria-selected="false">データ</button>
+</nav>
+
+<main id="app"></main>
+
+<p class="footer">右へスワイプで完了、左へスワイプで明日へ。ボタンでも同じ操作ができます。</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input class="sr-only" type="file" id="backup-file" accept="application/json,.json" aria-label="バックアップJSONを選ぶ">
+
+<script>
+'use strict';
+
+const STORAGE_KEY='kaji-no-yohaku-v1';
+const ZONES=['キッチン','バス・トイレ','リビング','寝室','玄関','デスク周り','その他'];
+const PRESETS=[
+['排水口のゴミ受けを洗う','ぬめりがたまる前に、さっと洗って乾かす。','キッチン',5,3],
+['洗濯機の糸くずフィルター','たまった糸くずを取り除いて、乾きをよくする。','バス・トイレ',3,7],
+['冷蔵庫のドアポケット点検','期限が近いものと、開封済みの調味料を確認する。','キッチン',5,7],
+['玄関の靴をそろえる','よく履く靴だけ残して、床を空ける。','玄関',3,2],
+['デスクの上を一面だけ空ける','置きっぱなしを戻し、作業面を広くする。','デスク周り',5,2],
+['エアコンのフィルター確認','ほこりが目立つときは掃除機で吸い取る。','リビング',10,14],
+['トイレの床を拭く','便器まわりと床の隅を軽く拭く。','バス・トイレ',5,4],
+['ベッド下のほこり取り','手の届く範囲だけでも、寝る場所をすっきりさせる。','寝室',10,14],
+['ゴミ袋と消耗品の残量確認','次に切れそうなものを買い物メモへ回す。','その他',3,7]
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const pad=n=>String(n).padStart(2,'0');
+
+function dateKey(date=new Date()){
+return date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate());
+}
+function parseKey(key){
+if(!validDateKey(key))return null;
+const [y,m,d]=key.split('-').map(Number);
+return new Date(y,m-1,d);
+}
+function addDays(key,days){
+const date=parseKey(key)||new Date();
+date.setDate(date.getDate()+days);
+return dateKey(date);
+}
+function validDateKey(key){
+if(typeof key!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(key))return false;
+const [y,m,d]=key.split('-').map(Number);
+const date=new Date(y,m-1,d);
+return date.getFullYear()===y&&date.getMonth()===m-1&&date.getDate()===d;
+}
+function formatKey(key){
+const date=parseKey(key);
+if(!date)return '未記録';
+const today=dateKey();
+if(key===today)return '今日';
+if(key===addDays(today,1))return '明日';
+if(key===addDays(today,-1))return '昨日';
+return (date.getMonth()+1)+'月'+date.getDate()+'日';
+}
+function cleanText(value,max){
+return typeof value==='string'?value.trim().slice(0,max):'';
+}
+function clampNumber(value,min,max,fallback){
+const n=Number(value);
+if(!Number.isFinite(n))return fallback;
+return Math.min(max,Math.max(min,Math.round(n)));
+}
+function normalizeTask(raw){
+if(!raw||typeof raw!=='object')return null;
+const name=cleanText(raw.name,80);
+if(!name)return null;
+return {
+id:typeof raw.id==='string'&&raw.id?raw.id:uid(),
+name,
+desc:cleanText(raw.desc,180),
+zone:ZONES.includes(raw.zone)?raw.zone:'その他',
+minutes:clampNumber(raw.minutes,1,180,10),
+interval:clampNumber(raw.interval,1,365,7),
+lastDone:validDateKey(raw.lastDone)?raw.lastDone:'',
+nextDue:validDateKey(raw.nextDue)?raw.nextDue:'',
+note:cleanText(raw.note,240),
+sample:raw.sample===true
+};
+}
+function parseState(raw){
+const data=typeof raw==='string'?JSON.parse(raw):raw;
+if(!data||typeof data!=='object'||!Array.isArray(data.tasks))throw new Error('invalid');
+const tasks=data.tasks.map(normalizeTask).filter(Boolean).slice(0,300);
+const seen=new Set();
+for(const task of tasks){
+if(seen.has(task.id))task.id=uid();
+seen.add(task.id);
+}
+return {
+version:1,
+tasks,
+history:Array.isArray(data.history)?data.history.map(h=>({name:cleanText(h&&h.name,80),date:h&&h.date})).filter(h=>h&&typeof h.name==='string'&&validDateKey(h.date)).slice(0,200):[]
+};
+}
+function seedState(){
+const today=dateKey();
+const seeds=[
+['排水口のゴミ受けを洗う','ぬめりがたまる前に、さっと洗って乾かす。','キッチン',5,3,-3],
+['デスクの上を一面だけ空ける','置きっぱなしを戻し、作業面を広くする。','デスク周り',5,2,-1],
+['玄関の靴をそろえる','よく履く靴だけ残して、床を空ける。','玄関',3,2,0],
+['洗濯機の糸くずフィルター','たまった糸くずを取り除いて、乾きをよくする。','バス・トイレ',3,7,-2],
+['エアコンのフィルター確認','ほこりが目立つときは掃除機で吸い取る。','リビング',10,14,-5]
+];
+return {
+version:1,
+tasks:seeds.map(s=>{
+const lastDone=addDays(today,s[5]);
+return {
+id:uid(),name:s[0],desc:s[1],zone:s[2],minutes:s[3],interval:s[4],
+lastDone,nextDue:addDays(lastDone,s[4]),note:'',sample:true
+};
+}),
+history:[]
+};
+}
+
+let storageAvailable=true;
+let damaged=false;
+let state;
+
+function loadState(){
+try{
+const raw=localStorage.getItem(STORAGE_KEY);
+if(!raw)return seedState();
+return parseState(raw);
+}catch(error){
+if(error instanceof SyntaxError||error.message==='invalid')damaged=true;
+else storageAvailable=false;
+return seedState();
+}
+}
+state=loadState();
+
+let view='tasks';
+let editingId='';
+let zoneFilter='all';
+let whenFilter='all';
+let lastUndo=null;
+let toastTimer=0;
+let lastDay=dateKey();
+
+function saveState(){
+try{
+localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+storageAvailable=true;
+damaged=false;
+return true;
+}catch(error){
+storageAvailable=false;
+return false;
+}
+}
+function change(mutator,save=true){
+mutator();
+if(save&&!saveState()){
+notify('このブラウザでは保存できませんでした。表示中の記録はそのまま使えます。');
+}
+render();
+}
+function daysUntil(task){
+if(!task.nextDue)return null;
+const today=parseKey(dateKey());
+const due=parseKey(task.nextDue);
+return Math.round((due-today)/86400000);
+}
+function statusOf(task){
+if(task.lastDone===dateKey())return 'done';
+const days=daysUntil(task);
+if(days===null)return 'unset';
+if(days<0)return 'overdue';
+if(days===0)return 'today';
+if(days<=2)return 'soon';
+return 'later';
+}
+function statusLabel(task){
+const status=statusOf(task);
+const days=daysUntil(task);
+if(status==='done')return '今日完了';
+if(status==='overdue')return Math.abs(days)+'日すぎています';
+if(status==='today')return '今日が目安';
+if(status==='soon')return 'あと'+days+'日';
+if(status==='unset')return '次回未設定';
+return '余裕あり';
+}
+function nextText(task){
+return task.nextDue?'次回 '+formatKey(task.nextDue):'次回は未設定';
+}
+function lastText(task){
+return task.lastDone?'前回 '+formatKey(task.lastDone):'まだ記録なし';
+}
+function dueRank(task){
+const status=statusOf(task);
+const order={overdue:0,today:1,soon:2,unset:3,later:4,done:5};
+return [order[status],task.nextDue||'9999-12-31',task.minutes];
+}
+function sortedTasks(tasks){
+return [...tasks].sort((a,b)=>{
+const ra=dueRank(a),rb=dueRank(b);
+return ra[0]-rb[0]||ra[1].localeCompare(rb[1])||ra[2]-rb[2]||a.name.localeCompare(b.name,'ja');
+});
+}
+function visibleTasks(){
+return sortedTasks(state.tasks).filter(task=>{
+if(zoneFilter!=='all'&&task.zone!==zoneFilter)return false;
+const status=statusOf(task);
+if(whenFilter==='due')return ['overdue','today','soon','unset'].includes(status);
+if(whenFilter==='later')return status==='later';
+if(whenFilter==='done')return status==='done';
+return true;
+});
+}
+
+function render(){
+renderSummary();
+document.querySelectorAll('[data-view]').forEach(button=>{
+button.setAttribute('aria-selected',button.dataset.view===view?'true':'false');
+});
+if(view==='tasks')renderTasks();
+else if(view==='add')renderAdd();
+else if(view==='edit')renderEdit();
+else if(view==='history')renderHistory();
+else if(view==='data')renderData();
+else renderTasks();
+}
+function renderSummary(){
+const tasks=state.tasks;
+const today=dateKey();
+const doneToday=tasks.filter(t=>t.lastDone===today).length;
+const due=tasks.filter(t=>['overdue','today','soon','unset'].includes(statusOf(t))).length;
+const total=tasks.length;
+$('stats').innerHTML=
+'<div class="stat"><strong>'+due+'</strong><span>そろそろ</span></div>'+
+'<div class="stat"><strong>'+doneToday+'</strong><span>今日完了</span></div>'+
+'<div class="stat"><strong>'+total+'</strong><span>登録中</span></div>';
+const percent=total?Math.round(doneToday/total*100):0;
+$('progress-bar').style.width=percent+'%';
+$('progress-note').textContent=total?
+'今日は'+doneToday+'件完了。全部やらなくても、ひとつ進めば十分です。':
+'手入れを追加すると、ここに今日の進み具合が出ます。';
+$('today-card').innerHTML=heroHtml();
+}
+function heroHtml(){
+const available=sortedTasks(state.tasks).filter(t=>statusOf(t)!=='done');
+if(!state.tasks.length){
+return '<p class="today-label">まずはひとつ</p>'+
+'<h2 class="today-title">小さな手入れを追加</h2>'+
+'<p class="today-text">見本から選ぶだけでも始められます。</p>'+
+'<button class="btn primary" type="button" data-view-jump="add">追加する</button>';
+}
+if(!available.length){
+return '<p class="today-label">今日のおすすめ</p>'+
+'<h2 class="today-title">今日はここまでで大丈夫</h2>'+
+'<p class="today-text">登録した手入れはすべて今日完了しています。余白を楽しんでください。</p>';
+}
+const t=available[0];
+return '<p class="today-label">今日のおすすめ・'+esc(statusLabel(t))+'</p>'+
+'<h2 class="today-title">'+esc(t.name)+'</h2>'+
+'<p class="today-text">'+esc(t.zone)+'・約'+t.minutes+'分。'+esc(t.desc||'終わったら記録して、次回の目安を自動で出します。')+'</p>'+
+'<div class="actions" style="grid-template-columns:1fr 1fr">'+
+'<button class="btn primary" type="button" data-action="complete" data-id="'+esc(t.id)+'">やった</button>'+
+'<button class="btn ghost" type="button" data-action="postpone" data-id="'+esc(t.id)+'">明日へ</button>'+
+'</div>';
+}
+function taskCard(t){
+const status=statusOf(t);
+const doneToday=t.lastDone===dateKey();
+const badgeClass=status==='overdue'?'hot':status==='today'||status==='soon'?'soon':status==='done'?'done':'';
+return '<article class="task '+status+'" data-id="'+esc(t.id)+'">'+
+'<div class="swipe-inner">'+
+'<div class="meta">'+
+'<span class="badge '+badgeClass+'">'+esc(statusLabel(t))+'</span>'+
+'<span class="badge">'+esc(t.zone)+'</span>'+
+'<span class="badge">約'+t.minutes+'分</span>'+
+(t.sample?'<span class="badge sample">見本</span>':'')+
+'</div>'+
+'<h3>'+esc(t.name)+'</h3>'+
+'<p>'+esc(t.desc||'説明なし')+'</p>'+
+'<div class="detail"><span>'+esc(lastText(t))+'</span><span>'+esc(nextText(t))+'</span><span>'+t.interval+'日ごと</span></div>'+
+(t.note?'<p>メモ：'+esc(t.note)+'</p>':'')+
+'<div class="actions">'+
+'<button class="btn primary" type="button" data-action="complete" data-id="'+esc(t.id)+'">'+(doneToday?'もう一度やった':'今日やった')+'</button>'+
+'<button class="btn ghost" type="button" data-action="postpone" data-id="'+esc(t.id)+'">明日へ</button>'+
+'<button class="btn ghost" type="button" data-action="edit" data-id="'+esc(t.id)+'">編集</button>'+
+'</div>'+
+'</div></article>';
+}
+function renderTasks(){
+const list=visibleTasks();
+const warning=damaged?
+'<div class="notice">保存されていた記録を読み取れなかったため、見本を表示しています。何か操作すると、新しい記録として保存し直します。</div>':
+!storageAvailable?
+'<div class="notice">このブラウザでは記録を保存できない状態です。閉じると変更が消える場合があります。</div>':'';
+$('app').innerHTML=
+'<section class="panel">'+warning+
+'<h2>手入れ一覧</h2>'+
+'<p class="sub">期限が近い順に並んでいます。短いものから片づけても、気になる場所から始めても大丈夫です。</p>'+
+'<div class="toolbar">'+
+'<div class="field"><label for="zone-filter">場所</label><select id="zone-filter">'+
+'<option value="all">すべての場所</option>'+
+ZONES.map(z=>'<option value="'+esc(z)+'">'+esc(z)+'</option>').join('')+
+'</select></div>'+
+'<div class="field"><label for="when-filter">時期</label><select id="when-filter">'+
+'<option value="all">すべて</option><option value="due">そろそろ</option>'+
+'<option value="later">余裕あり</option><option value="done">今日完了</option>'+
+'</select></div>'+
+'<button class="btn primary add-btn" type="button" data-view-jump="add">＋ 追加</button>'+
+'</div>'+
+(list.length?'<div class="task-list">'+list.map(taskCard).join('')+'</div>':
+'<div class="empty"><strong>表示できる手入れがありません</strong>絞り込みを変えるか、新しい手入れを追加してください。</div>')+
+'<p class="help">カードを右へスワイプすると完了、左へスワイプすると明日へ送れます。</p>'+
+'</section>';
+$('zone-filter').value=zoneFilter;
+$('when-filter').value=whenFilter;
+}
+function presetHtml(){
+return PRESETS.map((p,i)=>
+'<button class="preset" type="button" data-preset="'+i+'"><strong>'+esc(p[0])+'</strong>'+
+'<span>'+esc(p[2])+'・'+p[3]+'分・'+p[4]+'日ごと</span></button>'
+).join('');
+}
+function taskFormHtml(t){
+const minutesOptions=[3,5,10,15,30,45,60];
+return '<form id="task-form">'+
+'<input type="hidden" id="task-id" value="'+esc(t?t.id:'')+'">'+
+'<div class="form-grid">'+
+'<div class="field wide"><label for="task-name">名前</label>'+
+'<input id="task-name" maxlength="80" required value="'+esc(t?t.name:'')+'" placeholder="例：排水口のゴミ受けを洗う"></div>'+
+'<div class="field wide"><label for="task-desc">ひとこと説明</label>'+
+'<input id="task-desc" maxlength="180" value="'+esc(t?t.desc:'')+'" placeholder="やり方や、終わりの目安"></div>'+
+'<div class="field"><label for="task-zone">場所</label><select id="task-zone">'+
+ZONES.map(z=>'<option value="'+esc(z)+'"'+(t&&t.zone===z?' selected':'')+'>'+esc(z)+'</option>').join('')+
+'</select></div>'+
+'<div class="field"><label for="task-minutes">かかる時間</label><select id="task-minutes">'+
+minutesOptions.map(m=>'<option value="'+m+'"'+((t?t.minutes:10)===m?' selected':'')+'>約'+m+'分</option>').join('')+
+'</select></div>'+
+'<div class="field"><label for="task-interval">何日ごと</label>'+
+'<input id="task-interval" type="number" min="1" max="365" inputmode="numeric" value="'+(t?t.interval:7)+'"></div>'+
+'<div class="field"><label for="task-last">前回やった日</label>'+
+'<input id="task-last" type="date" value="'+esc(t?t.lastDone:'')+'"></div>'+
+'<div class="field"><label for="task-next">次回の目安</label>'+
+'<input id="task-next" type="date" value="'+esc(t?t.nextDue:'')+'"></div>'+
+'<div class="field wide"><label for="task-note">メモ</label>'+
+'<textarea id="task-note" maxlength="240" placeholder="道具の場所、気をつけることなど">'+esc(t?t.note:'')+'</textarea></div>'+
+'</div>'+
+'<div class="form-actions">'+
+'<button class="btn ghost" type="button" id="cancel-edit">キャンセル</button>'+
+(t?'<button class="btn danger" type="button" id="delete-task" data-id="'+esc(t.id)+'">削除</button>':'')+
+'<span class="spacer"></span>'+
+'<button class="btn primary" type="submit">'+(t?'変更を保存':'追加する')+'</button>'+
+'</div></form>';
+}
+function renderAdd(){
+$('app').innerHTML=
+'<section class="panel"><h2>見本から追加</h2>'+
+'<p class="sub">押すだけで追加できます。あとから名前や間隔を変えられます。</p>'+
+'<div class="preset-grid">'+presetHtml()+'</div></section>'+
+'<section class="panel"><h2>自分で作る</h2>'+
+'<p class="sub">次回の目安を空にすると、前回やった日と間隔から自動で決めます。</p>'+
+taskFormHtml(null)+'</section>';
+}
+function renderEdit(){
+const task=state.tasks.find(t=>t.id===editingId);
+if(!task){view='tasks';render();return;}
+$('app').innerHTML='<section class="panel"><h2>手入れを編集</h2>'+
+'<p class="sub">同じ名前の手入れが複数あっても、この1件だけを変更します。</p>'+
+taskFormHtml(task)+'</section>';
+}
+function renderHistory(){
+const items=[...state.history].sort((a,b)=>b.date.localeCompare(a.date));
+$('app').innerHTML='<section class="panel"><h2>完了履歴</h2>'+
+'<p class="sub">最近の完了を最大200件まで残します。続けた記録は、次に始める力になります。</p>'+
+(items.length?
+'<div class="history-list">'+items.map(h=>
+'<div class="history-item"><strong>'+esc(h.name)+'</strong><span>'+esc(formatKey(h.date))+'</span></div>'
+).join('')+'</div>'+
+'<div class="form-actions"><button class="btn danger" type="button" id="clear-history">履歴を消す</button></div>':
+'<div class="empty"><strong>まだ履歴がありません</strong>手入れを完了すると、ここに記録されます。</div>')+
+'</section>';
+}
+function renderData(){
+$('app').innerHTML='<section class="panel"><h2>データ</h2>'+
+'<p class="sub">記録はこの端末のブラウザ内に保存されます。機種変更やブラウザの整理に備えて、JSONで書き出せます。</p>'+
+'<div class="data-actions">'+
+'<button class="btn primary" type="button" id="backup">JSONを書き出す</button>'+
+'<button class="btn" type="button" id="restore">JSONを読み込む</button>'+
+'<button class="btn ghost" type="button" id="reset-sample">見本に戻す</button>'+
+'<button class="btn danger" type="button" id="clear-all">すべて消す</button>'+
+'</div>'+
+'<p class="help">読み込むと、現在の記録は読み込んだ内容に置き換わります。見本だけを消したい場合は、各カードの編集から削除できます。</p>'+
+'</section>';
+}
+function openEditor(id){
+editingId=id;
+view='edit';
+render();
+const name=$('task-name');
+if(name)name.focus();
+}
+function completeTask(id){
+const task=state.tasks.find(t=>t.id===id);
+if(!task)return;
+lastUndo={label:'「'+task.name+'」を完了にしました。',snapshot:JSON.stringify(state)};
+change(()=>{
+const today=dateKey();
+task.lastDone=today;
+task.nextDue=addDays(today,task.interval);
+task.sample=false;
+state.history.unshift({name:task.name,date:today});
+state.history=state.history.slice(0,200);
+});
+notify(lastUndo.label,true);
+}
+function postponeTask(id){
+const task=state.tasks.find(t=>t.id===id);
+if(!task)return;
+lastUndo={label:'「'+task.name+'」を明日へ送りました。',snapshot:JSON.stringify(state)};
+change(()=>{
+task.nextDue=addDays(dateKey(),1);
+task.sample=false;
+});
+notify(lastUndo.label,true);
+}
+function deleteTask(id){
+const task=state.tasks.find(t=>t.id===id);
+if(!task)return;
+if(!confirm('「'+task.name+'」を削除しますか？'))return;
+lastUndo={label:'「'+task.name+'」を削除しました。',snapshot:JSON.stringify(state)};
+editingId='';
+view='tasks';
+change(()=>{
+state.tasks=state.tasks.filter(t=>t.id!==id);
+});
+notify(lastUndo.label,true);
+}
+function undo(){
+if(!lastUndo)return;
+try{
+state=parseState(lastUndo.snapshot);
+lastUndo=null;
+change(()=>{});
+notify('元に戻しました。');
+}catch(error){
+notify('元に戻せませんでした。');
+}
+}
+function notify(message,canUndo=false){
+const toast=$('toast');
+toast.innerHTML='<span>'+esc(message)+'</span>'+
+(canUndo?'<button class="btn small primary" type="button" id="undo-btn">取り消す</button>':'');
+toast.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>toast.classList.remove('show'),6000);
+}
+
+document.addEventListener('click',event=>{
+const jump=event.target.closest('[data-view-jump]');
+if(jump){view=jump.dataset.viewJump;editingId='';render();window.scrollTo({top:0,behavior:'smooth'});return;}
+
+const tab=event.target.closest('[data-view]');
+if(tab){view=tab.dataset.view;editingId='';render();return;}
+
+if(event.target.closest('#undo-btn')){undo();return;}
+
+const actionButton=event.target.closest('[data-action]');
+if(actionButton){
+const id=actionButton.dataset.id;
+if(actionButton.dataset.action==='complete')completeTask(id);
+if(actionButton.dataset.action==='postpone')postponeTask(id);
+if(actionButton.dataset.action==='edit')openEditor(id);
+return;
+}
+
+const presetButton=event.target.closest('[data-preset]');
+if(presetButton){
+const p=PRESETS[Number(presetButton.dataset.preset)];
+if(!p)return;
+change(()=>{
+state.tasks.unshift({
+id:uid(),name:p[0],desc:p[1],zone:p[2],minutes:p[3],interval:p[4],
+lastDone:'',nextDue:dateKey(),note:'',sample:false
+});
+});
+view='tasks';
+render();
+notify('「'+p[0]+'」を追加しました。');
+return;
+}
+
+if(event.target.closest('#cancel-edit')){editingId='';view='tasks';render();return;}
+
+const deleteButton=event.target.closest('#delete-task');
+if(deleteButton){deleteTask(deleteButton.dataset.id);return;}
+
+if(event.target.closest('#clear-history')){
+if(!confirm('完了履歴をすべて消しますか？'))return;
+lastUndo={label:'履歴を消しました。',snapshot:JSON.stringify(state)};
+change(()=>{state.history=[];});
+notify(lastUndo.label,true);
+return;
+}
+
+if(event.target.closest('#reset-sample')){
+if(!confirm('現在の記録を見本に戻しますか？'))return;
+lastUndo={label:'見本に戻しました。',snapshot:JSON.stringify(state)};
+state=seedState();
+view='tasks';zoneFilter='all';whenFilter='all';
+change(()=>{});
+notify(lastUndo.label,true);
+return;
+}
+
+if(event.target.closest('#clear-all')){
+if(!confirm('手入れと履歴をすべて消しますか？'))return;
+lastUndo={label:'すべて消しました。',snapshot:JSON.stringify(state)};
+state={version:1,tasks:[],history:[]};
+view='tasks';zoneFilter='all';whenFilter='all';
+change(()=>{});
+notify(lastUndo.label,true);
+return;
+}
+
+if(event.target.closest('#backup')){
+const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const link=document.createElement('a');
+link.href=url;link.download='kaji-no-yohaku-'+dateKey()+'.json';
+document.body.append(link);link.click();link.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
+return;
+}
+
+if(event.target.closest('#restore')){$('backup-file').click();}
+});
+
+document.addEventListener('submit',event=>{
+if(event.target.id!=='task-form')return;
+event.preventDefault();
+const id=$('task-id').value;
+const name=cleanText($('task-name').value,80);
+if(!name){notify('名前を入れてください。');$('task-name').focus();return;}
+const interval=clampNumber($('task-interval').value,1,365,7);
+const lastDone=validDateKey($('task-last').value)?$('task-last').value:'';
+let nextDue=validDateKey($('task-next').value)?$('task-next').value:'';
+if(!nextDue)nextDue=lastDone?addDays(lastDone,interval):dateKey();
+const values={
+name,
+desc:cleanText($('task-desc').value,180),
+zone:ZONES.includes($('task-zone').value)?$('task-zone').value:'その他',
+minutes:clampNumber($('task-minutes').value,1,180,10),
+interval,lastDone,nextDue,
+note:cleanText($('task-note').value,240),
+sample:false
+};
+const apply=()=>{
+if(id){
+const task=state.tasks.find(t=>t.id===id);
+if(task)Object.assign(task,values);
+}else{
+state.tasks.unshift({id:uid(),...values});
+}
+};
+editingId='';
+view='tasks';
+change(apply);
+notify(id?'変更を保存しました。':'「'+name+'」を追加しました。');
+});
+
+document.addEventListener('change',event=>{
+if(event.target.id==='zone-filter'){zoneFilter=event.target.value;renderTasks();}
+if(event.target.id==='when-filter'){whenFilter=event.target.value;renderTasks();}
+});
+
+let swipe=null;
+document.addEventListener('pointerdown',event=>{
+const card=event.target.closest('.task');
+if(!card||event.target.closest('button,a,input,select,textarea'))return;
+swipe={id:card.dataset.id,x:event.clientX,y:event.clientY,inner:card.querySelector('.swipe-inner')};
+if(card.setPointerCapture)card.setPointerCapture(event.pointerId);
+});
+document.addEventListener('pointermove',event=>{
+if(!swipe)return;
+const dx=event.clientX-swipe.x;
+const dy=event.clientY-swipe.y;
+if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){
+swipe.inner.style.transform='translateX('+Math.max(-92,Math.min(92,dx))+'px)';
+}
+});
+function endSwipe(event,cancelled=false){
+if(!swipe)return;
+const dx=event.clientX-swipe.x;
+const dy=event.clientY-swipe.y;
+const id=swipe.id;
+swipe.inner.style.transform='';
+swipe=null;
+if(cancelled)return;
+if(Math.abs(dx)>=56&&Math.abs(dx)>Math.abs(dy)*1.6){
+if(dx>0)completeTask(id);
+else postponeTask(id);
+}
+}
+document.addEventListener('pointerup',event=>endSwipe(event));
+document.addEventListener('pointercancel',event=>endSwipe(event,true));
+
+$('backup-file').onchange=async event=>{
+const file=event.target.files[0];
+event.target.value='';
+if(!file)return;
+try{
+if(file.size>1200000)throw new Error('size');
+const incoming=parseState(await file.text());
+if(!confirm('現在の記録を、読み込んだ記録で置き換えますか？'))return;
+change(()=>{
+state=incoming;damaged=false;view='tasks';editingId='';
+zoneFilter='all';whenFilter='all';
+},true);
+notify('記録を読み込みました。');
+}catch(error){
+notify('読み込めませんでした。このアプリで書き出したJSONを選んでください。');
+}
+};
+
+function checkDay(){
+if(dateKey()!==lastDay){lastDay=dateKey();render();}
+}
+document.addEventListener('visibilitychange',checkDay);
+window.addEventListener('focus',checkDay);
+setInterval(checkDay,30000);
+render();
+</script>
+</body>
+</html>
