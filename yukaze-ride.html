@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#17131f">
+<title>夕風ライド | なんかできた。</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3S8HBRTLQ2"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-3S8HBRTLQ2');
+</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#17131f;color:#fff7e8;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+#game{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.top{position:fixed;z-index:5;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:10px}
+a.back{pointer-events:auto;color:#ffd7ae;text-decoration:none;font-size:13px;font-weight:700;background:rgba(23,19,31,.68);border:1px solid rgba(255,145,60,.55);border-radius:999px;padding:7px 11px;backdrop-filter:blur(6px)}
+.hud{text-align:right;text-shadow:0 2px 12px #000}
+#score{font-size:clamp(28px,7vw,46px);font-weight:900;line-height:.95;letter-spacing:.02em}
+#meta{margin-top:5px;font-size:13px;font-weight:800;color:#ffd0a0}
+#combo{height:24px;margin-top:2px;font-size:18px;font-weight:900;color:#ffb347}
+#pause{position:fixed;z-index:6;right:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,190,120,.7);background:rgba(23,19,31,.72);color:#fff;font-size:19px;font-weight:900;cursor:pointer}
+.panel{position:fixed;z-index:7;inset:0;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,rgba(12,9,20,.18),rgba(12,9,20,.58));transition:opacity .18s}
+.panel[hidden]{display:none}
+.card{width:min(430px,100%);text-align:center;padding:25px 22px 22px;border:1px solid rgba(255,145,60,.45);border-radius:24px;background:rgba(24,19,34,.82);box-shadow:0 24px 70px rgba(0,0,0,.45);backdrop-filter:blur(10px)}
+.kicker{color:#ff9a3d;font-size:12px;font-weight:900;letter-spacing:.22em}
+h1{margin:7px 0 8px;font-size:clamp(38px,11vw,58px);line-height:1.05;letter-spacing:.04em}
+h2{margin:4px 0 10px;font-size:34px}
+p{margin:8px 0;color:#ffe8cf;line-height:1.65;font-size:15px}
+.rule{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:15px 0}
+.rule span{border:1px solid rgba(255,177,102,.45);background:rgba(255,126,34,.12);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:800}
+button.main{appearance:none;border:0;border-radius:999px;background:linear-gradient(180deg,#ffb347,#ff7a1a);color:#2b1400;font:inherit;font-size:18px;font-weight:900;padding:14px 34px;cursor:pointer;box-shadow:0 8px 28px rgba(255,122,26,.38)}
+button.main:active{transform:translateY(1px) scale(.99)}
+.small{font-size:12px;color:#d8c8b8}
+#final{font-size:46px;font-weight:900;line-height:1.1;color:#ffb347}
+#pop{position:fixed;z-index:6;left:50%;top:34%;transform:translate(-50%,-50%);pointer-events:none;font-size:clamp(25px,7vw,42px);font-weight:1000;color:#ffe2a8;text-shadow:0 3px 18px #000;opacity:0}
+#pop.show{animation:pop .72s ease-out}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-35%) scale(.72)}22%{opacity:1}100%{opacity:0;transform:translate(-50%,-115%) scale(1.08)}}
+#fail{position:fixed;z-index:20;inset:0;display:none;place-items:center;padding:24px;background:#17131f;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="夕風ライドのゲーム画面"></canvas>
+<div class="top">
+<a class="back" href="index.html">← なんかできた。</a>
+<div class="hud"><div id="score">0</div><div id="meta">BEST 0　❤❤❤</div><div id="combo"></div></div>
+</div>
+<div id="pop"></div>
+<button id="pause" type="button" aria-label="ポーズ">Ⅱ</button>
+
+<section class="panel" id="startPanel">
+<div class="card">
+<div class="kicker">SUNSET CYCLING RUN</div>
+<h1>夕風ライド</h1>
+<p>夕日の河川敷を走って、<b>光の輪</b>を連続でくぐろう。<br>石や三角コーンに当たるとハートが減ります。</p>
+<div class="rule"><span>タップ左右／スワイプ</span><span>← →・A D</span><span>輪でコンボ</span></div>
+<button class="main" id="startBtn" type="button">走り出す</button>
+<p class="small">Space／Enterでも開始・ポーズはP／Esc</p>
+</div>
+</section>
+
+<section class="panel" id="pausePanel" hidden>
+<div class="card"><h2>ひと休み</h2><p>温かいお茶でもどうぞ。</p><button class="main" id="resumeBtn" type="button">再開する</button></div>
+</section>
+
+<section class="panel" id="overPanel" hidden>
+<div class="card">
+<div class="kicker">RIDE FINISH</div><h2>今日の夕風、到着</h2>
+<div id="final">0</div><p id="result"></p>
+<button class="main" id="retryBtn" type="button">もう一度走る</button>
+<p class="small">Space／Enterでもリスタート</p>
+</div>
+</section>
+
+<div id="fail"><div><h2>Three.jsを読み込めませんでした</h2><p>通信状態を確認して、ページを再読み込みしてください。</p></div></div>
+
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('game'),scoreEl=$('score'),metaEl=$('meta'),comboEl=$('combo'),popEl=$('pop');
+const panels={start:$('startPanel'),pause:$('pausePanel'),over:$('overPanel')};
+let broken=false;
+function fail(){if(broken)return;broken=true;$('fail').style.display='grid';Object.values(panels).forEach(p=>p.hidden=true)}
+if(!window.THREE){fail();return}
+
+const BEST_KEY='yukaze-ride-best-v1';
+const lanes=[-2.25,0,2.25];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rand=(a,b)=>a+Math.random()*(b-a);
+const choice=a=>a[Math.floor(Math.random()*a.length)];
+
+let best=0;
+try{best=Math.max(0,+localStorage.getItem(BEST_KEY)||0)}catch(e){}
+
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x2a2138);
+scene.fog=new THREE.Fog(0x46304a,24,92);
+const camera=new THREE.PerspectiveCamera(58,1,.1,180);
+const hemi=new THREE.HemisphereLight(0xffc49a,0x1c2438,1.45);scene.add(hemi);
+const sunLight=new THREE.DirectionalLight(0xffa15c,2.2);sunLight.position.set(8,12,-18);scene.add(sunLight);
+
+const mat={
+ road:new THREE.MeshStandardMaterial({color:0x252a38,roughness:.92}),
+ grass:new THREE.MeshStandardMaterial({color:0x29443a,roughness:1}),
+ river:new THREE.MeshStandardMaterial({color:0x315a73,roughness:.28,metalness:.12}),
+ line:new THREE.MeshBasicMaterial({color:0xffb36b}),
+ white:new THREE.MeshBasicMaterial({color:0xfff2d4}),
+ orange:new THREE.MeshStandardMaterial({color:0xff7a1a,roughness:.42,metalness:.08}),
+ dark:new THREE.MeshStandardMaterial({color:0x171a24,roughness:.75}),
+ rock:new THREE.MeshStandardMaterial({color:0x77707c,roughness:1,flatShading:true}),
+ cone:new THREE.MeshStandardMaterial({color:0xff6422,roughness:.65}),
+ skin:new THREE.MeshStandardMaterial({color:0xffd2a8,roughness:.7}),
+ shirt:new THREE.MeshStandardMaterial({color:0xfff0d2,roughness:.8}),
+ pants:new THREE.MeshStandardMaterial({color:0x2e4059,roughness:.85}),
+ ring:new THREE.MeshBasicMaterial({color:0xffc45e}),
+ ringCore:new THREE.MeshBasicMaterial({color:0xfff3bd})
+};
+
+function box(w,h,d,m,x=0,y=0,z=0){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);return o}
+function cyl(rt,rb,h,m,x=0,y=0,z=0,seg=14){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.set(x,y,z);return o}
+function tube(a,b,r,m){
+ const d=new THREE.Vector3().subVectors(b,a),len=d.length();
+ const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,10),m);
+ o.position.copy(a).addScaledVector(d,.5);
+ o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+ return o;
+}
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+// 夕景
+const sky=new THREE.Mesh(new THREE.PlaneGeometry(190,72),new THREE.ShaderMaterial({
+ depthWrite:false,fog:false,
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'varying vec2 vUv;void main(){vec3 a=vec3(.11,.10,.22);vec3 b=vec3(.48,.24,.31);vec3 c=vec3(1.,.48,.20);vec3 col=mix(c,b,smoothstep(0.,.48,vUv.y));col=mix(col,a,smoothstep(.45,1.,vUv.y));gl_FragColor=vec4(col,1.);}'
+}));
+sky.position.set(0,22,-105);scene.add(sky);
+const sun=new THREE.Mesh(new THREE.CircleGeometry(7.2,48),new THREE.MeshBasicMaterial({color:0xffb064,fog:false}));
+sun.position.set(15,10.5,-103);scene.add(sun);
+const glow=new THREE.Mesh(new THREE.CircleGeometry(11,48),new THREE.MeshBasicMaterial({color:0xff7a1a,transparent:true,opacity:.18,fog:false}));
+glow.position.set(15,10.5,-104);scene.add(glow);
+
+const mountainMat=new THREE.MeshBasicMaterial({color:0x4b3b52});
+[[-34,5.2,42,11],[-8,4.3,38,8],[24,5,44,10],[52,4,34,8]].forEach(([x,y,w,h])=>{
+ const shape=new THREE.Shape();shape.moveTo(-w/2,0);shape.lineTo(-w*.18,h);shape.lineTo(w*.08,h*.55);shape.lineTo(w*.32,h*.86);shape.lineTo(w/2,0);shape.closePath();
+ const m=new THREE.Mesh(new THREE.ShapeGeometry(shape),mountainMat);m.position.set(x,y,-96);scene.add(m);
+});
+
+// 地面・川・道路
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(90,150),mat.grass);
+ground.rotation.x=-Math.PI/2;ground.position.set(0,-.04,-48);scene.add(ground);
+const river=new THREE.Mesh(new THREE.PlaneGeometry(17,150),mat.river);
+river.rotation.x=-Math.PI/2;river.position.set(-14.5,.005,-48);scene.add(river);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(8.4,150),mat.road);
+road.rotation.x=-Math.PI/2;road.position.set(0,.025,-48);scene.add(road);
+[-4.05,4.05].forEach(x=>{
+ const edge=box(.14,.035,150,mat.line,x,.055,-48);scene.add(edge);
+});
+
+// 流れる景色
+const scenery=[];
+function makeLamp(side){
+ const g=new THREE.Group();
+ g.add(cyl(.055,.07,3.4,mat.dark,0,1.7,0,8));
+ const arm=tube(V(0,3.35,0),V(-side*1.05,3.55,0),.045,mat.dark);g.add(arm);
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.17,14,10),new THREE.MeshBasicMaterial({color:0xffd28a}));
+ bulb.position.set(-side*1.08,3.48,0);g.add(bulb);
+ g.position.x=side*5.25;return g;
+}
+function makeTree(){
+ const g=new THREE.Group();
+ g.add(cyl(.11,.17,1.45,new THREE.MeshStandardMaterial({color:0x4a3428,roughness:1}),0,.72,0,8));
+ const leafMat=new THREE.MeshStandardMaterial({color:choice([0x2f5b43,0x3b6548,0x54465a]),roughness:1,flatShading:true});
+ [[0,2.05,0,.88],[-.48,1.65,.08,.58],[.48,1.72,-.05,.62]].forEach(([x,y,z,r])=>{
+  const s=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),leafMat);s.position.set(x,y,z);g.add(s);
+ });
+ return g;
+}
+for(let i=0;i<28;i++){
+ const z=8-i*4.2;
+ if(i%2===0){const l=makeLamp(i%4===0?-1:1);l.position.z=z;scene.add(l);scenery.push(l)}
+ const t=makeTree();t.position.set((i%2?6.8:-7.1)+rand(-.5,.5),0,z-rand(0,2));t.scale.setScalar(rand(.8,1.25));scene.add(t);scenery.push(t);
+}
+const dashes=[];
+for(let i=0;i<34;i++){
+ [-1.125,1.125].forEach(x=>{
+  const d=box(.09,.025,1.25,mat.white,x,.065,7-i*3.4);scene.add(d);dashes.push(d);
+ });
+}
+
+// 自転車とライダー
+const bike=new THREE.Group();scene.add(bike);
+const wheelGeo=new THREE.TorusGeometry(.43,.045,10,28);
+const spokeMat=new THREE.MeshBasicMaterial({color:0xffd7a0});
+function makeWheel(z){
+ const g=new THREE.Group();
+ const tire=new THREE.Mesh(wheelGeo,mat.dark);tire.rotation.y=Math.PI/2;g.add(tire);
+ for(let i=0;i<6;i++){
+  const s=box(.018,.78,.018,spokeMat);s.rotation.x=i*Math.PI/6;g.add(s);
+ }
+ g.position.set(0,.45,z);return g;
+}
+const wheelF=makeWheel(-.72),wheelR=makeWheel(.72);bike.add(wheelF,wheelR);
+bike.add(tube(V(0,.45,.72),V(0,1.02,.25),.045,mat.orange));
+bike.add(tube(V(0,1.02,.25),V(0,.58,-.08),.045,mat.orange));
+bike.add(tube(V(0,.58,-.08),V(0,1.12,-.58),.045,mat.orange));
+bike.add(tube(V(0,1.12,-.58),V(0,.45,-.72),.04,mat.orange));
+bike.add(tube(V(0,.58,-.08),V(0,.45,.72),.04,mat.orange));
+bike.add(tube(V(-.34,1.18,-.62),V(.34,1.18,-.62),.035,mat.dark));
+bike.add(box(.28,.07,.34,mat.dark,0,1.08,.28));
+const crank=new THREE.Group();crank.position.set(0,.58,-.08);bike.add(crank);
+crank.add(box(.05,.48,.05,mat.dark));
+const pedalL=box(.24,.045,.14,mat.dark,-.18,-.25,0),pedalR=box(.24,.045,.14,mat.dark,.18,.25,0);
+crank.add(pedalL,pedalR);
+
+const rider=new THREE.Group();bike.add(rider);
+const torso=tube(V(0,1.18,.28),V(0,1.72,-.25),.19,mat.shirt);rider.add(torso);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.24,20,16),mat.skin);head.position.set(0,1.98,-.34);rider.add(head);
+const cap=new THREE.Mesh(new THREE.SphereGeometry(.255,20,10,0,Math.PI*2,0,Math.PI*.52),mat.orange);
+cap.position.copy(head.position).y+=.035;rider.add(cap);
+[-1,1].forEach(s=>{
+ rider.add(tube(V(s*.17,1.66,-.2),V(s*.31,1.2,-.6),.075,mat.shirt));
+ rider.add(tube(V(s*.31,1.2,-.6),V(s*.34,1.18,-.62),.06,mat.skin));
+});
+const legL1=tube(V(-.13,1.16,.28),V(-.2,.82,.02),.09,mat.pants);
+const legL2=tube(V(-.2,.82,.02),V(-.18,.36,-.08),.075,mat.pants);
+const legR1=tube(V(.13,1.16,.28),V(.2,.9,-.28),.09,mat.pants);
+const legR2=tube(V(.2,.9,-.28),V(.18,.82,-.08),.075,mat.pants);
+rider.add(legL1,legL2,legR1,legR2);
+bike.position.set(0,0,2.2);
+
+// 障害物と輪
+const objects=[];
+function makeRock(){
+ const g=new THREE.Group();
+ const r=new THREE.Mesh(new THREE.DodecahedronGeometry(.52,0),mat.rock);
+ r.scale.set(1.15,.72,.9);r.position.y=.34;r.rotation.set(.3,.7,.1);g.add(r);
+ const r2=new THREE.Mesh(new THREE.DodecahedronGeometry(.3,0),mat.rock);
+ r2.position.set(.42,.22,.22);g.add(r2);return g;
+}
+function makeCone(){
+ const g=new THREE.Group();
+ g.add(box(.72,.1,.72,mat.cone,0,.05,0));
+ const c=cyl(.08,.42,.92,mat.cone,0,.55,0,20);g.add(c);
+ const band=cyl(.245,.31,.2,mat.white,0,.58,0,20);g.add(band);
+ return g;
+}
+function makeRing(){
+ const g=new THREE.Group();
+ const outer=new THREE.Mesh(new THREE.TorusGeometry(1.02,.085,12,42),mat.ring);g.add(outer);
+ const inner=new THREE.Mesh(new THREE.TorusGeometry(.88,.025,8,42),mat.ringCore);g.add(inner);
+ const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.16),mat.ringCore);gem.position.y=1.18;g.add(gem);
+ g.position.y=1.25;return g;
+}
+
+// パーティクル
+const MAXP=420;
+const pGeo=new THREE.BufferGeometry();
+const pPos=new Float32Array(MAXP*3),pCol=new Float32Array(MAXP*3);
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
+const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({size:.13,vertexColors:true,transparent:true,opacity:.95,depthWrite:false}));
+particles.frustumCulled=false;scene.add(particles);
+const parts=Array.from({length:MAXP},()=>({life:0,x:0,y:-10,z:0,vx:0,vy:0,vz:0}));
+let pCursor=0;
+const tmpColor=new THREE.Color();
+function burst(x,y,z,color,n=24,power=2.4){
+ tmpColor.set(color);
+ for(let i=0;i<n;i++){
+  const p=parts[pCursor];pCursor=(pCursor+1)%MAXP;
+  p.life=rand(.35,.85);p.x=x;p.y=y;p.z=z;
+  const a=rand(0,Math.PI*2),up=rand(.2,1);
+  p.vx=Math.cos(a)*rand(.3,power);p.vy=up*power;p.vz=Math.sin(a)*rand(.3,power)+1.2;
+  const idx=parts.indexOf(p)*3;
+  pCol[idx]=tmpColor.r;pCol[idx+1]=tmpColor.g;pCol[idx+2]=tmpColor.b;
+ }
+ pGeo.attributes.color.needsUpdate=true;
+}
+function updateParticles(dt){
+ parts.forEach((p,i)=>{
+  if(p.life>0){p.life-=dt;p.vy-=5.8*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(p.y<.04){p.y=.04;p.vy*=-.35}}
+  pPos[i*3]=p.x;pPos[i*3+1]=p.life>0?p.y:-10;pPos[i*3+2]=p.z;
+ });
+ pGeo.attributes.position.needsUpdate=true;
+}
+
+// WebAudio効果音
+let audio=null,master=null;
+function initAudio(){
+ if(audio){if(audio.state==='suspended')audio.resume();return}
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ audio=new AC();master=audio.createGain();master.gain.value=.16;master.connect(audio.destination);
+}
+function tone(freq,dur=.12,type='sine',vol=1,slide=0,delay=0){
+ if(!audio||!master)return;
+ const t=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain();
+ o.type=type;o.frequency.setValueAtTime(freq,t);
+ if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,freq+slide),t+dur);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);
+ g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ o.connect(g).connect(master);o.start(t);o.stop(t+dur+.03);
+}
+function noise(dur=.18,vol=.7,freq=700){
+ if(!audio||!master)return;
+ const len=Math.floor(audio.sampleRate*dur),buf=audio.createBuffer(1,len,audio.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+ const src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();
+ src.buffer=buf;f.type='lowpass';f.frequency.value=freq;g.gain.value=vol;
+ src.connect(f).connect(g).connect(master);src.start();
+}
+const sfx={
+ move(){tone(280,.07,'triangle',.35,180)},
+ ring(c){const base=620+Math.min(c,12)*45;tone(base,.13,'sine',.75);tone(base*1.5,.18,'sine',.55,0,.055);tone(base*2,.2,'triangle',.32,0,.1)},
+ hit(){noise(.22,.9,520);tone(120,.25,'sawtooth',.55,-65)},
+ start(){[523,659,784].forEach((f,i)=>tone(f,.14,'triangle',.55,0,i*.07))},
+ over(){[440,349,262].forEach((f,i)=>tone(f,.24,'triangle',.55,0,i*.14))}
+};
+
+const g={
+ mode:'ready',score:0,combo:0,maxCombo:0,hearts:3,time:0,speed:13,
+ lane:1,x:0,targetX:0,spawn:0,pattern:0,invuln:0,shake:0,lean:0,pedal:0,lastWhole:0
+};
+function heartsText(){return '❤'.repeat(g.hearts)+'♡'.repeat(3-g.hearts)}
+function hud(){
+ scoreEl.textContent=Math.floor(g.score).toLocaleString('ja-JP');
+ metaEl.textContent=`BEST ${Math.max(best,Math.floor(g.score)).toLocaleString('ja-JP')}　${heartsText()}`;
+ comboEl.textContent=g.combo>=2?`${g.combo} COMBO ×${1+Math.min(g.combo,20)*.1}`:'';
+}
+function popup(text){
+ popEl.textContent=text;popEl.classList.remove('show');void popEl.offsetWidth;popEl.classList.add('show');
+}
+function clearObjects(){
+ objects.forEach(o=>scene.remove(o.mesh));objects.length=0;
+}
+function reset(){
+ clearObjects();
+ Object.assign(g,{score:0,combo:0,maxCombo:0,hearts:3,time:0,speed:13,lane:1,x:0,targetX:0,spawn:.55,pattern:0,invuln:0,shake:0,lean:0,pedal:0,lastWhole:0});
+ bike.position.set(0,0,2.2);bike.rotation.set(0,0,0);
+ parts.forEach(p=>{p.life=0;p.y=-10});updateParticles(0);
+ hud();
+}
+function show(name){
+ panels.start.hidden=name!=='start';
+ panels.pause.hidden=name!=='pause';
+ panels.over.hidden=name!=='over';
+}
+function start(){
+ initAudio();reset();g.mode='play';show('none');sfx.start();popup('夕風、出発！');
+}
+function pause(){
+ if(g.mode!=='play')return;g.mode='pause';show('pause');
+}
+function resume(){
+ if(g.mode!=='pause')return;initAudio();g.mode='play';show('none');
+}
+function gameOver(){
+ g.mode='over';sfx.over();
+ const final=Math.floor(g.score),isBest=final>best;
+ if(isBest){best=final;try{localStorage.setItem(BEST_KEY,String(best))}catch(e){}}
+ $('final').textContent=final.toLocaleString('ja-JP');
+ $('result').innerHTML=`最大 ${g.maxCombo} コンボ　・　ベスト ${best.toLocaleString('ja-JP')}${isBest?'<br><b>ベスト更新！</b>':''}`;
+ show('over');hud();
+}
+function steer(dir){
+ if(g.mode!=='play')return;
+ const next=clamp(g.lane+dir,0,2);
+ if(next===g.lane)return;
+ g.lane=next;g.targetX=lanes[g.lane];g.lean=-dir*.22;sfx.move();
+ burst(g.x,.18,2.75,0xffb36b,7,1.1);
+}
+function spawnPattern(){
+ g.pattern++;
+ const z=-82;
+ const difficulty=clamp(g.time/75,0,1);
+ const roll=Math.random();
+ if(roll<.38){
+  // 輪の列。時々レーンが移るので追いかける楽しさを作る
+  let lane=Math.floor(rand(0,3));
+  const count=3+Math.floor(rand(0,3));
+  for(let i=0;i<count;i++){
+   if(i&&Math.random()<.34)lane=clamp(lane+choice([-1,1]),0,2);
+   const mesh=makeRing();mesh.position.set(lanes[lane],1.25,z-i*5.2);scene.add(mesh);
+   objects.push({type:'ring',mesh,lane,passed:false,spin:rand(0,6)});
+  }
+ }else if(roll<.82){
+  // 障害物。必ず空きレーンを残す
+  const safe=Math.floor(rand(0,3));
+  const lanesToBlock=[0,1,2].filter(l=>l!==safe);
+  const blockCount=(g.time>18&&Math.random()<.38+difficulty*.28)?2:1;
+  lanesToBlock.sort(()=>Math.random()-.5).slice(0,blockCount).forEach(lane=>{
+   const mesh=Math.random()<.52?makeCone():makeRock();
+   mesh.position.set(lanes[lane],0,z+rand(-.4,.4));scene.add(mesh);
+   objects.push({type:'hit',mesh,lane,passed:false,spin:0});
+  });
+  if(Math.random()<.72){
+   const mesh=makeRing();mesh.position.set(lanes[safe],1.25,z-4.8);scene.add(mesh);
+   objects.push({type:'ring',mesh,lane:safe,passed:false,spin:rand(0,6)});
+  }
+ }else{
+  // ごほうびの輪＋少し先の障害物
+  const lane=Math.floor(rand(0,3));
+  const mesh=makeRing();mesh.position.set(lanes[lane],1.25,z);scene.add(mesh);
+  objects.push({type:'ring',mesh,lane,passed:false,spin:rand(0,6)});
+  const other=choice([0,1,2].filter(l=>l!==lane));
+  const obs=Math.random()<.5?makeCone():makeRock();obs.position.set(lanes[other],0,z-7);scene.add(obs);
+  objects.push({type:'hit',mesh:obs,lane:other,passed:false,spin:0});
+ }
+ g.spawn=clamp(rand(1.05,1.45)-difficulty*.38,.68,1.45)*(13/g.speed)*1.55;
+}
+function hitObstacle(o){
+ if(g.invuln>0)return;
+ g.hearts--;g.combo=0;g.invuln=1.25;g.shake=.55;
+ burst(g.x,.75,1.7,0xff5a36,34,3.4);burst(g.x,.5,1.9,0xffe0a3,18,2.2);
+ sfx.hit();popup(g.hearts>0?'いたっ！':'転んじゃった…');hud();
+ if(g.hearts<=0)setTimeout(()=>{if(g.mode==='play')gameOver()},420);
+}
+function collectRing(o){
+ g.combo++;g.maxCombo=Math.max(g.maxCombo,g.combo);
+ const gain=Math.round(100*(1+Math.min(g.combo-1,20)*.1));
+ g.score+=gain;
+ burst(o.mesh.position.x,1.3,1.45,g.combo>=8?0xffe36e:0xff9a3d,30,3);
+ sfx.ring(g.combo);
+ popup(g.combo>=3?`+${gain}　${g.combo}コンボ！`:`+${gain}`);
+ hud();
+}
+function update(dt){
+ const playing=g.mode==='play';
+ const speed=playing?g.speed:(g.mode==='ready'?4.5:0);
+ if(playing){
+  g.time+=dt;
+  g.speed=Math.min(27,13+g.time*.19);
+  g.score+=dt*(18+g.speed*1.25);
+  const whole=Math.floor(g.score);
+  if(whole!==g.lastWhole){g.lastWhole=whole;hud()}
+  g.spawn-=dt;if(g.spawn<=0)spawnPattern();
+  g.invuln=Math.max(0,g.invuln-dt);
+ }
+ // レーン移動は速く、でも滑らかに
+ const before=g.x;
+ g.x+=(g.targetX-g.x)*Math.min(1,dt*13);
+ if(Math.abs(g.targetX-g.x)<.012)g.x=g.targetX;
+ g.lean+=(clamp((g.x-before)*2.4,-.28,.28)-g.lean)*Math.min(1,dt*10);
+ g.pedal+=dt*(playing?g.speed*.72:2.2);
+ bike.position.x=g.x;
+ bike.position.y=Math.abs(Math.sin(g.pedal*2))*.025;
+ bike.rotation.z=g.lean;
+ bike.rotation.y=clamp((g.targetX-g.x)*-.11,-.2,.2);
+ bike.visible=!(g.invuln>0&&Math.floor(g.invuln*14)%2===0);
+ wheelF.rotation.x-=speed*dt/.43;wheelR.rotation.x-=speed*dt/.43;
+ crank.rotation.x=g.pedal;
+ rider.position.y=Math.sin(g.pedal*2)*.025;
+ legL1.rotation.x=Math.sin(g.pedal)*.16;legR1.rotation.x=Math.sin(g.pedal+Math.PI)*.16;
+
+ const dz=speed*dt;
+ scenery.forEach(o=>{o.position.z+=dz;if(o.position.z>13)o.position.z-=118});
+ dashes.forEach(o=>{o.position.z+=dz;if(o.position.z>10)o.position.z-=115.6});
+ for(let i=objects.length-1;i>=0;i--){
+  const o=objects[i];
+  o.mesh.position.z+=dz;
+  if(o.type==='ring'){
+   o.spin+=dt*2.4;o.mesh.rotation.y=Math.sin(o.spin)*.18;
+   o.mesh.position.y=1.25+Math.sin(o.spin*1.7)*.07;
+   const s=1+Math.sin(o.spin*2)*.035;o.mesh.scale.set(s,s,s);
+  }
+  if(playing&&!o.passed&&o.mesh.position.z>=1.55){
+   o.passed=true;
+   const sameLane=Math.abs(g.x-lanes[o.lane])<.92;
+   if(sameLane&&o.type==='ring'){collectRing(o);scene.remove(o.mesh);objects.splice(i,1);continue}
+   if(sameLane&&o.type==='hit'){hitObstacle(o);scene.remove(o.mesh);objects.splice(i,1);continue}
+   if(o.type==='ring'&&g.combo>0){g.combo=0;popup('コンボ終了');hud()}
+  }
+  if(o.mesh.position.z>11){scene.remove(o.mesh);objects.splice(i,1)}
+ }
+ if(playing&&Math.random()<dt*18)burst(g.x+rand(-.15,.15),.16,3.05,0xff9a3d,1,.45);
+ updateParticles(dt);
+ g.shake=Math.max(0,g.shake-dt*1.7);
+ const sh=g.shake*g.shake;
+ camera.position.set(g.x*.42+rand(-sh,sh)*.32,4.65+rand(-sh,sh)*.22,9.2);
+ camera.lookAt(g.x*.58,1.15,-12);
+ sun.position.y=10.5+Math.sin(performance.now()*.00025)*.18;
+}
+
+function resize(){
+ const w=innerWidth,h=innerHeight;
+ renderer.setSize(w,h,false);
+ camera.aspect=w/h;
+ camera.fov=w<h?68:56;
+ camera.updateProjectionMatrix();
+}
+addEventListener('resize',resize);resize();reset();show('start');
+
+let last=performance.now();
+function loop(now){
+ requestAnimationFrame(loop);
+ const dt=Math.min(.05,(now-last)/1000||0);last=now;
+ if(g.mode!=='pause')update(dt);
+ try{renderer.render(scene,camera)}catch(e){fail()}
+}
+requestAnimationFrame(loop);
+
+// 入力
+$('startBtn').addEventListener('click',start);
+$('retryBtn').addEventListener('click',start);
+$('resumeBtn').addEventListener('click',resume);
+$('pause').addEventListener('click',()=>{initAudio();g.mode==='play'?pause():resume()});
+
+let ptr=null;
+cv.addEventListener('pointerdown',e=>{
+ initAudio();
+ if(g.mode!=='play')return;
+ ptr={id:e.pointerId,x:e.clientX,y:e.clientY,swiped:false};
+ cv.setPointerCapture?.(e.pointerId);
+});
+cv.addEventListener('pointermove',e=>{
+ if(!ptr||ptr.id!==e.pointerId||ptr.swiped)return;
+ const dx=e.clientX-ptr.x;
+ if(Math.abs(dx)>=24){steer(dx>0?1:-1);ptr.swiped=true}
+});
+window.addEventListener('pointerup',e=>{
+ if(!ptr||ptr.id!==e.pointerId)return;
+ const p=ptr;ptr=null;
+ if(p.swiped||g.mode!=='play')return;
+ const box=cv.getBoundingClientRect();
+ steer(p.x-box.left<box.width/2?-1:1);
+});
+window.addEventListener('pointercancel',()=>{ptr=null});
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();if(!e.repeat){initAudio();g.mode==='play'?pause():resume()}return}
+ if(e.target.closest?.('button,a')&&(e.code==='Space'||e.code==='Enter'))return;
+ if(['Space','Enter'].includes(e.code)){
+  e.preventDefault();if(e.repeat)return;
+  if(g.mode==='ready'||g.mode==='over')start();
+  else if(g.mode==='pause')resume();
+  return;
+ }
+ if(g.mode!=='play')return;
+ const dir=({ArrowLeft:-1,KeyA:-1,ArrowRight:1,KeyD:1})[e.code];
+ if(dir){e.preventDefault();steer(dir)}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('blur',pause);
+window.addEventListener('resize',()=>{if(!broken)resize()});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});
+})();
+</script>
+</body>
+</html>
