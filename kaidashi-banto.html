@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171511">
+<title>買い出し番頭 | なんかできた。</title>
+<style>
+:root{color-scheme:dark;--bg:#171511;--panel:#211e19;--line:#4e4439;--ink:#fff2e1;--muted:#cbbbac;--orange:#ffae6c;--mint:#a8d8af}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 92% 0,#422814 0,transparent 35rem),var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{width:min(100% - 28px,760px);margin:auto;padding:0 0 2rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+a{display:inline-flex;align-items:center;min-height:44px;color:var(--orange)}
+.hero{padding:1.75rem 0 1rem}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,7.5vw,3.4rem);line-height:1.12;letter-spacing:.04em}h2,h3{overflow-wrap:anywhere}h3{font-size:1.06rem}
+small,.sub{color:var(--muted)}.kicker{color:var(--orange);font-size:.75rem;font-weight:800;letter-spacing:.16em}
+button,input,select{font:inherit;color:inherit}button,a,input,select{touch-action:manipulation}
+button{padding:.46rem .75rem;min-height:44px;border:1px solid #6a594a;border-radius:10px;background:#302820;color:var(--ink);cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+button:hover{border-color:var(--orange)}button:disabled{opacity:.5;cursor:not-allowed}
+button.primary,button[aria-pressed=true]{color:#25150b;background:var(--orange);border-color:var(--orange);font-weight:750}
+:focus-visible{outline:3px solid #fff3dc;outline-offset:3px}
+.bar,.row,.actions,.chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar,.row{justify-content:space-between}
+.panel,.shop,.entry{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:.85rem;margin-top:10px}
+.panel{border-top:2px solid var(--orange)}.banner{border-left:3px solid var(--orange);padding:.5rem .8rem;background:#322517;margin-top:.75rem}
+label{display:block;font-weight:700}
+input,select{width:100%;min-width:0;min-height:44px;padding:.5rem;background:#151310;border:1px solid #665747;border-radius:9px}
+.stack{display:grid;gap:10px}.quick{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:8px;margin-top:12px}
+.chips{margin-top:12px}.shop h3{color:var(--orange)}.shop .pick{padding:.72rem 0;border-top:1px solid var(--line);margin-top:8px;touch-action:pan-y}
+.pick[data-status=got] strong{color:var(--mint)}.pick strong,.meta{display:block;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:.875rem}.pick .actions{margin-top:5px}
+progress{width:100%;height:10px;display:block;margin:.55rem 0;accent-color:var(--orange)}
+details{margin-top:.65rem}summary{cursor:pointer;min-height:44px;padding:.5rem 0;color:var(--muted)}
+dialog{width:min(calc(100% - 20px),480px);max-height:90dvh;overflow:auto;padding:1rem;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#090705bb}
+.toast{position:sticky;bottom:max(0px,env(safe-area-inset-bottom));z-index:2;border:1px solid #765739;background:#2d2118;border-radius:12px;padding:.4rem .7rem;margin-top:12px}
+[hidden]{display:none!important}.footer{font-size:.85rem;margin-top:1rem;color:var(--muted)}
+@media(max-width:470px){.quick{grid-template-columns:1fr 1fr}.quick label:first-child{grid-column:1/-1}button{padding-inline:.58rem}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html">‹ 工作室に戻る</a><small>なんかできた。</small></header>
+<div class="hero"><p class="kicker">SHOPPING DESK</p><h1>買い出し番頭</h1><p class="sub">店ごとにまとめて、買わなかった物は次のリストへ。</p></div>
+<nav class="actions" aria-label="画面">
+<button id="current" aria-pressed="true">買い出し</button><button id="history" aria-pressed="false">履歴</button><button id="newlist" class="primary">＋ 新しいリスト</button>
+</nav>
+<p id="warning" class="banner" role="status" hidden></p>
+<div id="screen"></div>
+<div id="toast" class="toast row" hidden><span id="note" role="status"></span><button id="undo" hidden>元に戻す</button></div>
+<p class="footer">記録はこのブラウザーに保存。買い出しの目安は、画面を開いている間に表示します（端末通知なし）。</p>
+</main>
+<dialog id="editor" aria-labelledby="editTitle">
+<form id="editform" class="stack">
+<h2 id="editTitle"></h2>
+<label id="field1"><span id="label1"></span><input id="e1" required maxlength="80"></label>
+<label id="field2"><span id="label2"></span><input id="e2"></label>
+<p id="hint" class="sub"></p>
+<div class="actions"><button class="primary" id="submitEdit">保存</button><button type="button" id="cancel">キャンセル</button></div>
+</form>
+</dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), K="satoken.kaidashi-banto.v1";
+const screen=$("screen"), modal=$("editor");
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dateOK=x=>{if(typeof x!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(x))return false;const d=new Date(x+"T00:00:00Z");return !isNaN(d)&&d.toISOString().slice(0,10)===x};
+const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const item=(name,store="")=>({id:id(),name,store,status:"todo"});
+const sample=()=>({id:"sample",name:"年越しの買い出し",due:day(),closed:0,items:[item("塩味のポテトチップス","コンビニ"),item("炭酸水 2本","コンビニ"),item("冷凍そば","スーパー"),item("刻みねぎ","スーパー"),item("ナッツ","お店未定")]});
+const states=["todo","got","skip"];
+const safeId=x=>typeof x==="string"&&/^[\w-]{1,100}$/.test(x);
+const word=(x,n)=>typeof x==="string"&&x.length<=n;
+const valid=o=>o&&Array.isArray(o.lists)&&o.lists.every(l=>l&&safeId(l.id)&&l.id!=="sample"&&word(l.name,80)&&l.name.trim()&&(l.due===""||dateOK(l.due))&&Number.isFinite(l.closed)&&l.closed>=0&&Array.isArray(l.items)&&l.items.every(i=>i&&safeId(i.id)&&word(i.name,80)&&i.name.trim()&&word(i.store,40)&&states.includes(i.status))&&new Set(l.items.map(i=>i.id)).size===l.items.length)&&new Set(o.lists.map(l=>l.id)).size===o.lists.length;
+let data={lists:[],active:"sample"},demo=sample(),view="current",filter="",expanded=false,undo=null,edit=null,loadNotice="",saveNotice="",blocked=false;
+try{
+ const raw=localStorage.getItem(K);
+ if(raw!==null){
+  try{const value=JSON.parse(raw);if(!valid(value))throw Error();data=value}
+  catch{
+   try{localStorage.setItem(K+".quarantine",raw);loadNotice="壊れた保存データを退避しました。見本から開いています。"}
+   catch{blocked=true;loadNotice="壊れた保存データを上書きできないため、このタブ内だけで使えます。"}
+  }
+ }
+}catch{saveNotice="保存領域を使えません。このタブ内だけで使えます。"}
+const openLists=()=>data.lists.filter(l=>!l.closed);
+const active=()=>openLists().find(l=>l.id===data.active)||(!openLists().length?demo:openLists()[0]);
+function warning(){const p=$("warning");p.textContent=[loadNotice,saveNotice].filter(Boolean).join(" ");p.hidden=!p.textContent}
+function save(){if(!blocked){try{localStorage.setItem(K,JSON.stringify(data));saveNotice=""}catch{saveNotice="保存できません。このタブ内だけで使えます。"}}warning()}
+function notify(s,back=null){undo=back;$("note").textContent=s;$("toast").hidden=!s;$("undo").hidden=!back}
+function resetView(){view="current";filter="";expanded=false;notify("")}
+const storeName=i=>i.store||"お店未定";
+function todayLabel(d){return !d?"目安なし":d<day()?"目安を過ぎています":d===day()?"今日が目安":"買い出し予定"}
+const btn=(s,a,i="",css="")=>'<button class="'+css+'" data-action="'+a+'" data-id="'+esc(i)+'">'+s+'</button>';
+function itemRow(i){
+ const pending=i.status==="todo";
+ return '<li class="pick" data-item="'+esc(i.id)+'" data-status="'+i.status+'"><strong>'+esc(i.name)+'</strong>'+
+ (pending?'':'<span class="meta">'+(i.status==="got"?"✓ 購入済み":"↷ 今回は見送り")+'</span>')+
+ '<div class="actions">'+(pending?btn("買った","got",i.id,"primary")+btn("見送り","skip",i.id):btn("未購入に戻す","todo",i.id))+btn("編集","edit",i.id)+'</div></li>';
+}
+function groups(list){
+ const m=new Map();for(const i of list){const s=storeName(i);if(!m.has(s))m.set(s,[]);m.get(s).push(i)}
+ return [...m].map(([s,items])=>'<section class="shop"><h3>'+esc(s)+'</h3><ul style="list-style:none;padding:0;margin:0">'+items.map(itemRow).join("")+'</ul></section>').join("");
+}
+function render(){
+ warning();
+ $("current").setAttribute("aria-pressed",view==="current");$("history").setAttribute("aria-pressed",view==="history");
+ if(view==="history"){
+  const closed=data.lists.filter(l=>l.closed).sort((a,b)=>b.closed-a.closed);
+  screen.innerHTML='<h2 style="margin-top:1rem">買い出し履歴</h2>'+(closed.length?closed.map(l=>{
+   const got=l.items.filter(i=>i.status==="got").length;
+   return '<section class="entry"><h3>'+esc(l.name)+'</h3><p class="meta">終了 '+esc(new Date(l.closed).toLocaleDateString("ja-JP"))+'・購入 '+got+'/'+l.items.length+' 品</p>'+
+   '<div class="actions">'+btn("全品を再利用","reuse",l.id)+btn("未購入だけ次回へ","carry",l.id)+(openLists().length?'':btn("終了を取り消す","reopen",l.id))+'</div>'+
+   '<details><summary>買った物・見送った物を見る</summary><ul>'+l.items.map(i=>'<li>'+esc(i.name)+'（'+esc(storeName(i))+'／'+({got:"購入済み",skip:"見送り",todo:"未購入"}[i.status])+'）</li>').join("")+'</ul></details></section>';
+  }).join(""):'<p class="banner">本番リストを終了すると、ここに残ります。</p>');
+  return;
+ }
+ const l=active(),ex=l===demo,open=openLists(),left=l.items.filter(i=>i.status==="todo"),done=l.items.length-left.length,got=l.items.filter(i=>i.status==="got").length;
+ const visible=i=>!filter||storeName(i)===filter, shops=[...new Set(l.items.map(storeName))];
+ if(filter&&!shops.includes(filter))filter="";
+ screen.innerHTML='<section class="panel">'+(ex?'<span class="kicker">お試し・履歴には残りません</span>':'<span class="kicker">YOUR LIST</span>')+
+ '<div class="bar"><h2>'+esc(l.name)+'</h2><div class="actions">'+(ex?btn("見本をコピー","copy","", "primary"):btn("リスト設定","settings"))+'</div></div>'+
+ (open.length>1?'<label>リストを切り替え<select id="selectList">'+open.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===l.id?' selected':'')+'>'+esc(x.name)+'</option>').join("")+'</select></label>':'')+
+ '<p><strong id="dueText">'+todayLabel(l.due)+'</strong> <span class="meta" style="display:inline">'+esc(l.due)+'</span></p>'+
+ '<p>残り <strong>'+left.length+'</strong> 品 <small>・購入 '+got+'／見送り '+(done-got)+'</small></p>'+
+ '<progress max="'+Math.max(1,l.items.length)+'" value="'+done+'" aria-label="確認済みの品数"></progress>'+
+ '<form class="quick" id="quick"><label>品名<input id="name" required maxlength="80" placeholder="例：炭酸水 2本"></label><label>店（任意）<input id="store" maxlength="40" list="stores" placeholder="例：スーパー" value="'+esc(filter==="お店未定"?"":filter)+'"></label><button class="primary" style="align-self:end">追加</button><datalist id="stores">'+shops.map(s=>'<option value="'+esc(s)+'"></option>').join("")+'</datalist></form></section>'+
+ (shops.length?'<div class="chips" aria-label="店で絞る">'+["",...shops].map(s=>'<button data-action="filter" data-id="'+esc(s)+'" aria-pressed="'+String(filter===s)+'">'+esc(s||"すべての店")+(s?" "+left.filter(i=>storeName(i)===s).length:"")+'</button>').join("")+'</div>':'')+
+ (left.filter(visible).length?groups(left.filter(visible)):'<p class="banner">'+(l.items.length?"ここで確認する品はありません。":"上の欄から、買いたい物を1品追加。")+'</p>')+
+ (l.items.some(i=>i.status!=="todo"&&visible(i))?'<details id="processed" '+(expanded?"open":"")+'><summary>確認済みの品（購入・見送り）</summary>'+groups(l.items.filter(i=>i.status!=="todo"&&visible(i)))+'</details>':'')+
+ '<p class="footer">品名の行を右へスワイプで「買った」、左へで「見送り」。ボタンでも操作できます。</p>'+
+ (!ex&&l.items.length?'<div class="actions">'+btn("買い出しを終了","close")+'</div>':'');
+ $("processed")?.addEventListener("toggle",e=>{if(e.target.isConnected)expanded=e.target.open});
+}
+function update(){save();render()}
+function form(title,l1,v1,l2,v2,type,hint,act){
+ edit=act;$("editTitle").textContent=title;$("label1").textContent=l1;$("e1").value=v1;
+ const field=$("e2");field.type=type;field.maxLength=40;field.value=v2;
+ $("field1").hidden=!l1;$("e1").required=!!l1;$("field2").hidden=!l2;$("label2").textContent=l2;
+ $("hint").textContent=hint;$("submitEdit").textContent=l1?"保存":"終了する";
+ modal.showModal();(l1?$("e1"):$("cancel")).focus();
+}
+function create(name,due="",items=[]){
+ const l={id:id(),name,due,closed:0,items:items.map(i=>item(i.name,i.store))};
+ data.lists.push(l);data.active=l.id;resetView();update();return l;
+}
+$("newlist").onclick=()=>form("新しい買い出し","リスト名","","買い出しの目安","","date","日付は空欄でも始められます。",create);
+$("current").onclick=()=>{resetView();render()};
+$("history").onclick=()=>{view="history";notify("");render()};
+$("cancel").onclick=()=>modal.close();
+$("editform").onsubmit=e=>{e.preventDefault();const n=$("e1").value.trim(),d=$("e2").value.trim();if($("e1").required&&!n){$("e1").focus();return}const f=edit;modal.close();f?.(n,d)};
+screen.onchange=e=>{if(e.target.id==="selectList"){data.active=e.target.value;resetView();update();$("selectList")?.focus()}};
+screen.onsubmit=e=>{
+ if(e.target.id!=="quick")return;e.preventDefault();
+ const name=$("name").value.trim(),store=$("store").value.trim();if(!name){$("name").focus();return}
+ const l=active();l.items.push(item(name,store));filter=storeName(l.items.at(-1));
+ if(l===demo)render();else update();
+ $("name").focus();notify(name+"を追加しました");
+};
+function status(i,state){
+ const l=active();const before=i.status;if(before===state)return;
+ i.status=state;if(l===demo)render();else update();
+ notify(i.name+"："+({got:"買った",skip:"見送り",todo:"未購入"}[state]),()=>{i.status=before;if(l===demo)render();else update()});
+}
+$("undo").onclick=()=>{const f=undo;notify("");f?.();notify("元に戻しました")};
+function action(a,i){
+ const l=active(),t=l.items.find(x=>x.id===i),old=data.lists.find(x=>x.id===i&&x.closed);
+ if(states.includes(a)&&t){status(t,a);return}
+ if(a==="filter"){filter=i;render();[...screen.querySelectorAll("[data-action=filter]")].find(b=>b.dataset.id===filter)?.focus();return}
+ if(a==="copy"){create(demo.name,"",demo.items);notify("見本を本番用にコピーしました");return}
+ if(a==="settings"){form("リスト設定","リスト名",l.name,"買い出しの目安",l.due,"date","端末通知はありません。",(n,d)=>{l.name=n;l.due=d;update()});return}
+ if(a==="edit"&&t){form("品目を編集","品名",t.name,"店（任意）",t.store,"text","削除した品は直後に元に戻せます。",(n,s)=>{t.name=n;t.store=s;if(l===demo)render();else update()});
+  const del=document.createElement("button");del.type="button";del.id="deleteItem";del.textContent="品目を削除";$("editform").append(del);
+  del.onclick=()=>{const at=l.items.indexOf(t);l.items.splice(at,1);modal.close();if(l===demo)render();else update();notify(t.name+"を削除しました",()=>{l.items.splice(at,0,t);if(l===demo)render();else update()})};return;
+ }
+ if(a==="close"&&l!==demo&&l.items.length){form("買い出しを終了","","","","","text","未購入 "+l.items.filter(x=>x.status==="todo").length+" 品。購入済み・見送りと一緒に履歴へ残します。",()=>{l.closed=Date.now();view="history";filter="";expanded=false;update();notify("履歴に保存しました",()=>{l.closed=0;data.active=l.id;resetView();update()})});return}
+ if(old&&(a==="reuse"||a==="carry")){
+  const items=a==="carry"?old.items.filter(x=>x.status!=="got"):old.items;
+  if(!items.length){notify("次回に回す品はありません");return}
+  create(old.name,"",items);notify(items.length+" 品を新しいリストに入れました");return;
+ }
+ if(old&&a==="reopen"){old.closed=0;data.active=old.id;resetView();update();notify("履歴からリストを開き直しました")}
+}
+modal.addEventListener("close",()=>$("deleteItem")?.remove());
+let swipe=null,noClick=0;
+screen.addEventListener("pointerdown",e=>{
+ if(e.target.closest("button"))noClick=0;
+ const row=e.target.closest(".pick[data-status=todo]");
+ if(!row||e.target.closest("button,input,a")||!e.isPrimary||e.button!==0)return;
+ swipe={id:e.pointerId,entry:row.dataset.item,x:e.clientX,y:e.clientY};
+});
+window.addEventListener("pointercancel",()=>{swipe=null});
+window.addEventListener("pointerup",e=>{
+ const s=swipe;if(!s||s.id!==e.pointerId)return;swipe=null;
+ const dx=e.clientX-s.x,dy=e.clientY-s.y;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.65){
+  noClick=performance.now()+340;action(dx>0?"got":"skip",s.entry);
+ }
+});
+screen.onclick=e=>{const b=e.target.closest("button[data-action]");if(b&&!(e.detail>0&&performance.now()<noClick))action(b.dataset.action,b.dataset.id)};
+let last=day();function refresh(){if(last!==day()){last=day();const d=$("dueText");if(d)d.textContent=todayLabel(active().due)}}
+document.addEventListener("visibilitychange",refresh);window.addEventListener("focus",refresh);setInterval(refresh,30000);
+render();
+</script>
+</body>
+</html>
