@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100e17"><title>除夜の鐘108 | なんかできた。</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3S8HBRTLQ2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3S8HBRTLQ2');</script>
+<style>
+:root{color-scheme:dark;--ink:#fff1df;--dim:#bfb0b4;--hot:#ffb171;--line:#44313d}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 50% 30%,#30222f,#100e17 65%);font:15px/1.5 system-ui,sans-serif;min-height:100svh;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}main{width:min(100%,760px);margin:auto}header,footer,.tools,.stats,.foot{display:flex;align-items:center;gap:8px;justify-content:space-between}header{margin:0 0 8px}a{color:var(--dim);text-decoration:none}a:hover{text-decoration:underline}button{font:inherit;cursor:pointer;touch-action:manipulation;color:var(--ink);background:#292130;border:1px solid #594351;border-radius:11px;padding:8px 12px;min-height:42px}:focus-visible{outline:2px solid #fff1a9;outline-offset:3px}button:disabled{cursor:default;opacity:.5}.stats{display:grid;grid-template-columns:1.2fr .8fr 1fr 1fr;gap:4px;background:#211a28;border:1px solid var(--line);border-radius:14px 14px 0 0;padding:6px 8px;text-align:center}.stats div{min-width:0}.stats span,.kicker{display:block;color:#e4b8a2;letter-spacing:.09em;font-size:.7rem;font-weight:800}.stats strong{font-variant-numeric:tabular-nums;font-size:clamp(.98rem,4vw,1.35rem);white-space:nowrap}.stats small{color:var(--dim);font-size:.67rem}#time.danger{color:#ff9898}#marks{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;padding:7px 9px;background:#211a28;border:1px solid var(--line);border-top:0}#marks i{height:4px;border-radius:9px;background:#4c3a4d}#marks .lit{background:#ffaf61;box-shadow:0 0 8px #ff913f88}#stage{position:relative;overflow:hidden;isolation:isolate;height:clamp(105px,22vh,255px);height:clamp(105px,22svh,255px);background:radial-gradient(ellipse at 50% 82%,#51404b 0,#242338 42%,#111422 78%);border:1px solid var(--line);border-top:0;border-radius:0;touch-action:manipulation;user-select:none}#scene,#still,#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#stage.three #still .flat{display:none}#scene{z-index:1}#still{z-index:0}#fx{z-index:2}#panel{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:8px;background:#10101da0}.card{text-align:center;border:1px solid #7c544a;background:linear-gradient(155deg,#30202deb,#171721f7);border-radius:20px;padding:12px clamp(10px,4vw,28px);width:min(100%,430px);box-shadow:0 13px 45px #06050c80}h1{margin:2px 0;font-size:clamp(1.65rem,7vw,2.9rem);line-height:1.12;letter-spacing:.025em}.card p{margin:6px 0;font-size:.84rem}.card .rules{font-size:.73rem;color:#dfc5c5}.cta{color:#26130d;background:linear-gradient(180deg,#ffd19c,#ff9f57);border:1px solid #ffcb91;font-weight:900;box-shadow:0 3px 0 #9b512f}.cta{min-height:45px;margin:4px 0;padding:7px 23px}footer,.foot{color:var(--dim);font-size:.73rem;margin-top:8px;flex-wrap:wrap}#mode{opacity:.85}@media (max-width:360px){button{padding-inline:7px}.stats{padding-inline:3px}.tools{gap:4px}}
+#playfield{position:relative;isolation:isolate;background:#17131f;border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;overflow:hidden}#lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:clamp(248px,43vh,370px);height:clamp(248px,43svh,370px)}.lane{position:relative;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;border:0;border-radius:0;border-inline-end:1px solid #625061;background:linear-gradient(180deg,#171520,#271c2a);padding:0;min-width:0;--lane:#ffc38d}.lane:first-child{--lane:#a3d5ff}.lane:last-child{--lane:#90e6d0;border-inline-end:0}.lane:focus-visible{outline-offset:-4px;z-index:2}.lane::before{content:"";position:absolute;inset:76% 0 auto;height:3px;background:#fff3c4;box-shadow:0 0 13px #ffb179;z-index:3;pointer-events:none}.lane.flash{background:linear-gradient(180deg,#241c31,#4e333b)}.lane.miss{background:linear-gradient(180deg,#241c31,#432630)}.lane .pad{position:absolute;inset:81% 0 0;z-index:3;display:grid;align-content:center;color:var(--lane);font-weight:850;letter-spacing:.12em;font-size:.98rem;pointer-events:none}.pad small{font-size:.68rem;color:#eee0da;letter-spacing:.04em}.dot{position:absolute;left:50%;top:0;display:grid;place-items:center;width:clamp(38px,11vw,61px);height:25px;border:2px solid var(--lane);background:#181526;color:var(--lane);border-radius:15px;box-shadow:0 0 12px var(--lane);font-size:16px;line-height:1;pointer-events:none}.dot.chord{border-style:double;border-width:4px;background:#433329}.judge{position:absolute;inset:57% 0 auto;z-index:4;color:var(--lane);text-shadow:0 2px 6px #080712,0 0 8px #080712;font-size:clamp(.66rem,2.8vw,1.15rem);font-weight:950;pointer-events:none}.judge small{display:block;font-size:.72em;color:#fff3db}.pulse{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 68%,#ffbc6c18 76%,transparent 83%);z-index:2}.hint{position:absolute;left:12px;top:7px;color:#eee0da;z-index:3;font-size:.72rem;pointer-events:none;text-shadow:0 1px 5px #111}@media (orientation:landscape) and (max-height:520px){#stage{height:105px}#lanes{height:225px}}
+</style></head><body><main>
+<header><a href="index.html">‹ なんかできた。</a><div class="tools"><button id="sound" type="button" aria-pressed="false">音：ON</button><button id="pause" type="button" hidden>休憩</button></div></header>
+<div class="stats" aria-label="ゲームの記録">
+<div><span>鐘</span><strong id="count">0</strong> <small>/108</small></div>
+<div><span>残り秒</span><strong id="time">60.0</strong></div>
+<div><span>SCORE</span><strong id="score">0</strong></div>
+<div><span>COMBO</span><strong id="combo">0 ×1.0</strong></div>
+</div><div id="marks" aria-hidden="true"></div>
+<div id="stage">
+<svg id="still" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="bronze"><stop stop-color="#223037"/><stop offset=".5" stop-color="#708580"/><stop offset=".8" stop-color="#465650"/><stop offset="1" stop-color="#243436"/></linearGradient><radialGradient id="lamp"><stop stop-color="#ffd395"/><stop offset="1" stop-color="#a64b29"/></radialGradient></defs><circle fill="#e7d9bf" cx="501" cy="76" r="25"/><path fill="#1b1b2a" d="M0 300 116 169 193 263 334 119 506 270 612 154 720 265V420H0Z"/><g class="flat"><path fill="#28212b" d="M121 146 231 69h258l110 77-41 9H159Z"/><path fill="#4c3135" d="M178 150h21v210h-21zm343 0h21v210h-21zM190 153h340v15H190z"/><path id="flatBell" fill="url(#bronze)" stroke="#c2a476" stroke-width="3" d="M334 171q26-26 52 0 28 14 37 112 1 13 14 22v10H283v-10q13-9 14-22 9-98 37-112Z"/><path fill="none" stroke="#bdd0ad" opacity=".55" stroke-width="4" d="M301 264h118m-128 40h138"/><circle cx="360" cy="260" r="13" fill="#baa477"/><path d="M183 260h112" stroke="#85503a" stroke-width="15" stroke-linecap="round"/><g fill="url(#lamp)" stroke="#bd7652"><rect x="216" y="181" width="28" height="46" rx="8"/><rect x="475" y="181" width="28" height="46" rx="8"/></g><path d="M154 363h412" stroke="#83717a" stroke-width="9"/></g></svg>
+<canvas id="scene" aria-hidden="true" hidden></canvas><canvas id="fx" aria-hidden="true"></canvas><div class="hint" id="phase">3レーン除夜リズム</div>
+</div>
+<div id="playfield">
+<div id="lanes" aria-label="3つの演奏レーン">
+<button class="lane" type="button" aria-label="左 D または左矢印"><span class="judge"></span><span class="pad">◇ 左 <small>D / ←</small></span></button>
+<button class="lane" type="button" aria-label="中央 F または下矢印"><span class="judge"></span><span class="pad">● 中 <small>F / ↓</small></span></button>
+<button class="lane" type="button" aria-label="右 J または右矢印"><span class="judge"></span><span class="pad">△ 右 <small>J / →</small></span></button>
+</div><div class="pulse" id="pulse" aria-hidden="true"></div>
+<div id="panel"><div class="card">
+<span class="kicker" id="kicker">サトケン工作室 ・ 大晦日</span>
+<h1 id="title">除夜の鐘108</h1>
+<p id="message">玉が光る線に重なったら、そのレーンを撞く。</p>
+<p class="rules" id="detail">約75秒で108回。PERFECT +2 ／ GREAT・GOOD +1<br>途中から2本指で同時押し。空打ちはコンボだけリセット。</p>
+<button type="button" class="cta" id="start">演奏をはじめる</button>
+</div></div></div>
+<div class="foot"><span id="best"></span><span id="mode">雪の鐘楼</span></div>
+<noscript>このゲームにはJavaScriptが必要です。</noscript>
+</main>
+<script defer src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const stage=$('stage'),sceneCanvas=$('scene'),fx=$('fx'),ctx=fx.getContext('2d');
+const pads=[...document.querySelectorAll('.lane')],labels=pads.map(p=>p.querySelector('.judge'));
+const less=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+const key='satoken-joya108-rhythm-v1';
+let best={score:0,count:0,mute:false};
+try{const b=JSON.parse(localStorage.getItem(key));if(b)best={score:Math.max(0,Number(b.score)||0),count:clamp(Number(b.count)||0,0,108),mute:b.mute===true};}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(best));}catch{}}
+const digits=n=>n.toLocaleString('ja-JP');
+function bestText(){$('best').textContent='BEST '+digits(best.score)+'点 ／ '+best.count+'回';}
+function soundText(){$('sound').textContent='音：'+(best.mute?'OFF':'ON');$('sound').setAttribute('aria-pressed',String(best.mute));}
+bestText();soundText();
+for(let i=0;i<9;i++)$('marks').append(document.createElement('i'));
+let ac,vol;const voices=new Set();
+function unlock(){if(best.mute)return;try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();vol=ac.createGain();vol.gain.value=.36;const comp=ac.createDynamicsCompressor();vol.connect(comp);comp.connect(ac.destination);}if(ac.state!=='running')ac.resume().catch(()=>{});}catch{}}
+function silence(){for(const o of voices)try{o.stop();}catch{}voices.clear();}
+function tone(hz,a,d,t,type='sine'){if(voices.size>=100)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a,t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(vol);voices.add(o);o.start(t);o.stop(t+d+.02);o.onended=()=>{voices.delete(o);o.disconnect();g.disconnect();};}
+function play(kind,lane){if(!ac||!vol||ac.state!=='running'||best.mute)return;try{const t=ac.currentTime,r=[.91,1,1.13][lane];for(const [f,a,d] of [[104,.27,1.95],[217,.14,1.37],[296,.084,.92],[443,.046,.55],[651,.023,.28]])tone(f*r,a*(kind===3?.35:.92),d*(kind===3?.45:1),t);if(kind<2)tone((kind===0?770:613)*r,.038,.17,t+.038);}catch{}}
+$('sound').onclick=()=>{best.mute=!best.mute;if(!best.mute)unlock();if(vol&&ac)vol.gain.setTargetAtTime(best.mute?0:.36,ac.currentTime,.015);if(best.mute)silence();soundText();save();};
+const BEAT=625,FIRST=2500,END=75000,APPROACH=1550,WIN=[59,104,147];
+const grade=['PERFECT','GREAT','GOOD','MISS'],color=['#ffe49e','#ffbd8b','#a2eadf','#ffa1ad'];
+const shapes=['◇','●','△'];
+// 譜面：最初は単音。中盤に同時押し、後半に裏拍。
+function chart(){const rows=[];const pattern=[1,0,2,1,2,0,1,2,0,1,0,2,2,1,0,1];const add=(t,l,ch=false)=>rows.push({t,l,ch});for(let i=0;i<114;i++){const t=FIRST+BEAT*i,l=pattern[i%pattern.length];if(i<32&&i%4===3||i>=32&&i%9===8)continue;const duet=i>=32&&(i%8===4||i>=80&&i%8===6);add(t,l,duet);if(duet)add(t,(l+(i%3===0?2:1))%3,true);if(i>=52&&i%8===1)add(t+BEAT/2,(l+1)%3);if(i>=88&&i%8===2)add(t+BEAT/2,(l+2)%3);}return rows.sort((a,b)=>a.t-b.t||a.l-b.l);}
+const CHART=chart();
+let game='ready',tracks=[[],[],[]],heads=[0,0,0],notice=[null,null,null];
+let n=0,points=0,chain=0,maxChain=0,level=1,epoch=0,nowSong=0,drum=0,lastShown='';
+let w=0,h=0,renderer=null,scene,camera,bell,wood,lights=[],spark=[],waves=[];
+let impact=-Infinity,force=0,nextScene=null;
+const held=new Set();
+const snow=Array.from({length:52},()=>[Math.random(),Math.random(),9+Math.random()*31,Math.random(),.7+Math.random()*1.15]);
+$('time').textContent='75.0';
+function status(t){const v=Math.ceil(Math.max(0,END-t)/100)/10,s=[n,v,points,chain,level].join('/');if(s===lastShown)return;lastShown=s;$('time').classList.toggle('danger',v<11);$('count').textContent=n;$('time').textContent=v.toFixed(1);$('score').textContent=digits(points);$('combo').textContent=chain+' ×'+(1+.25*(level-1)).toFixed(2).replace(/0$/,'');Array.from($('marks').children).forEach((x,i)=>x.classList.toggle('lit',n>=12*(i+1)));}
+function show(k,title,message,detail,button){$('kicker').textContent=k;$('title').textContent=title;$('message').textContent=message;$('detail').textContent=detail;$('start').textContent=button;}
+function panel(on){$('panel').hidden=!on;$('pause').hidden=on;pads.forEach(p=>{p.disabled=on;});}
+function resetChart(){heads=[0,0,0];tracks=[[],[],[]];for(const p of pads)p.querySelectorAll('.dot').forEach(el=>el.remove());for(const note of CHART){const el=document.createElement('span');el.className='dot'+(note.ch?' chord':'');el.setAttribute('aria-hidden','true');el.textContent=shapes[note.l];el.hidden=true;pads[note.l].append(el);tracks[note.l].push({...note,el,done:false});}}
+function start(){const now=performance.now();unlock();silence();if(game==='paused'){epoch=now-nowSong;drum=Math.ceil(nowSong/BEAT);}else{resetChart();n=points=chain=maxChain=0;level=1;epoch=now;drum=0;nowSong=0;spark=[];waves=[];impact=-Infinity;}held.clear();notice=[null,null,null];game='play';panel(false);
+// キー操作用のフォーカスを残す。演奏キーは物理キーで3レーンに振り分ける。
+pads[1].focus({preventScroll:true});status(nowSong);}
+function stop(won,t){if(game!=='play')return;game='end';nowSong=won?Math.min(t,END):END;held.clear();best.score=Math.max(best.score,points);best.count=Math.max(best.count,n);save();bestText();status(nowSong);show(won?'百八つの余韻':'演奏終了',won?'108回 達成！':'鐘楼に夜が更ける',n+' / 108回 ・ '+digits(points)+'点','最大 '+maxChain+' COMBO ／ 自己ベスト '+digits(best.score)+'点・'+best.count+'回','もう一度');panel(true);$('start').focus({preventScroll:true});}
+function pause(){if(game!=='play')return;nowSong=performance.now()-epoch;if(nowSong>=END){stop(false,END);return;}game='paused';held.clear();silence();panel(true);status(nowSong);show('ひと休み','一時停止','演奏はそのままの位置から再開します。','再開ボタンを押した時点から時間が進みます。','演奏を再開');$('start').focus({preventScroll:true});}
+function burst(now,kind,lane){impact=now;force=kind===0?1:kind===1?.72:kind===2?.54:.24;if(kind===3)return;const x=[.38,.5,.62][lane];waves.push({t:now,c:color[kind],x});if(!less.matches)for(let i=0;i<(kind===0?15:8);i++){const a=Math.random()*Math.PI*2,s=42+Math.random()*125;spark.push({t:now,x:Math.cos(a)*s,y:Math.sin(a)*s,c:color[kind],base:x});}}
+function mark(lane,kind,text,now){notice[lane]={kind,text,now};labels[lane].replaceChildren(document.createTextNode(grade[kind]));const sub=document.createElement('small');sub.textContent=text;labels[lane].append(sub);labels[lane].style.color=color[kind];}
+function take(note){note.done=true;note.el.hidden=true;}
+function step(t,now){for(let lane=0;lane<3;lane++){const a=tracks[lane];while(heads[lane]<a.length){const q=a[heads[lane]];if(q.done){heads[lane]++;continue;}if(t-q.t<=WIN[2])break;take(q);heads[lane]++;chain=0;level=1;mark(lane,3,'見送り',now);}}}
+function strike(lane){if(game!=='play')return;const now=performance.now(),t=now-epoch;if(t>=END){stop(false,END);return;}step(t,now);let q=null,error=Infinity;for(let i=heads[lane];i<tracks[lane].length;i++){const a=tracks[lane][i],gap=a.t-t;if(gap>WIN[2])break;if(!a.done&&Math.abs(gap)<error){q=a;error=Math.abs(gap);}}if(!q||error>WIN[2]){chain=0;level=1;mark(lane,3,'空打ち',now);play(3,lane);burst(now,3,lane);status(t);return;}take(q);const kind=WIN.findIndex(x=>error<=x);const count=Math.min(108-n,kind===0?2:1);chain++;maxChain=Math.max(maxChain,chain);level=Math.min(5,1+Math.floor(chain/6));const score=Math.round([300,180,95][kind]*(1+.25*(level-1)));n+=count;points+=score;mark(lane,kind,'+'+count+'回 ・ '+score+'点',now);play(kind,lane);burst(now,kind,lane);status(t);if(n===108)stop(true,t);}
+$('start').onclick=start;$('pause').onclick=pause;
+pads.forEach((p,lane)=>{p.addEventListener('pointerdown',e=>{if(e.button===0)strike(lane);});p.addEventListener('click',e=>{if(e.detail===0)strike(lane);});});
+const keys={KeyD:0,ArrowLeft:0,KeyF:1,ArrowDown:1,KeyJ:2,ArrowRight:2};
+document.addEventListener('keydown',e=>{const lane=keys[e.code];if(game!=='play'||lane===undefined||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('input,textarea,select,[contenteditable]'))return;e.preventDefault();if(e.repeat||held.has(e.code))return;held.add(e.code);strike(lane);});
+document.addEventListener('keyup',e=>held.delete(e.code));
+addEventListener('blur',()=>held.clear());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+panel(true);
+function size(){w=stage.clientWidth;h=stage.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,1.7);fx.width=Math.round(w*d);fx.height=Math.round(h*d);if(ctx)ctx.setTransform(d,0,0,d,0,0);if(renderer){renderer.setPixelRatio(d);renderer.setSize(w,h,false);const y=Math.max(1.99,2.05/(w/h)),x=y*w/h;camera.left=-x;camera.right=x;camera.top=y;camera.bottom=-y;camera.updateProjectionMatrix();}}
+addEventListener('resize',size);if(window.ResizeObserver)new ResizeObserver(size).observe(stage);size();
+function fallback(){sceneCanvas.hidden=true;stage.classList.remove('three');$('mode').textContent='雪の鐘楼 · 軽量表示';const r=renderer;renderer=null;if(r)r.dispose();}
+function init3D(){const T=window.THREE;if(!T){fallback();return;}try{
+renderer=new T.WebGLRenderer({canvas:sceneCanvas,alpha:true,antialias:true});renderer.outputColorSpace=T.SRGBColorSpace;
+scene=new T.Scene();camera=new T.OrthographicCamera(-3,3,2,-2,.1,30);camera.position.set(0,1,7);camera.lookAt(0,.44,0);
+scene.add(new T.HemisphereLight(0xc8d9ff,0x664054,2.0));
+const moon=new T.DirectionalLight(0x91c9ff,1.55);moon.position.set(3,2,-1);scene.add(moon);
+const gold=new T.DirectionalLight(0xffc388,2.0);gold.position.set(-3,4,4);scene.add(gold);
+const mat=(c,m=0,r=.75)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const dark=mat(0x3b2528),red=mat(0x633932),stone=mat(0x61515a),green=mat(0x55796a,.46,.43),edge=mat(0xa29161,.39,.5);
+const box=(p,m,x,y,z,a,b,c)=>{const o=new T.Mesh(new T.BoxGeometry(a,b,c),m);o.position.set(x,y,z);p.add(o);return o;};
+const cyl=(p,m,x,y,z,r,b,l)=>{const o=new T.Mesh(new T.CylinderGeometry(r,b,l,28),m);o.position.set(x,y,z);p.add(o);return o;};
+const hoop=(p,m,r,y,t)=>{const o=new T.Mesh(new T.TorusGeometry(r,t,8,48),m);o.rotation.x=Math.PI/2;o.position.y=y;p.add(o);};
+for(const x of [-1.74,1.74]){box(scene,red,x,.29,-.58,.21,2.85,.32);box(scene,stone,x,-1.18,-.58,.34,.14,.47);}
+box(scene,dark,0,1.55,-.54,3.88,.2,.65);box(scene,red,0,1.78,-.54,4.03,.13,.8);
+const roof=new T.Shape();roof.moveTo(-2.23,1.83);roof.quadraticCurveTo(-1.59,2.0,-1.19,2.37);roof.lineTo(1.19,2.37);roof.quadraticCurveTo(1.59,2,2.23,1.83);roof.closePath();
+const roofMesh=new T.Mesh(new T.ExtrudeGeometry(roof,{depth:.65,bevelEnabled:false}),dark);roofMesh.position.z=-.86;scene.add(roofMesh);
+box(scene,stone,0,-1.28,-.16,4.1,.13,1.5);box(scene,dark,0,-1.4,.07,4.35,.12,1.7);
+bell=new T.Group();bell.position.set(.18,1.51,.16);scene.add(bell);
+const body=new T.Group();body.position.y=-2.07;bell.add(body);
+const p=[[.73,0],[.90,0],[.94,.06],[.89,.14],[.79,.21],[.75,.49],[.68,1.15],[.60,1.43],[.44,1.59],[.18,1.63],[.18,1.54],[.38,1.51],[.51,1.37],[.60,1.12],[.66,.47],[.72,.18],[.73,0]];
+body.add(new T.Mesh(new T.LatheGeometry(p.map(([x,y])=>new T.Vector2(x,y)),64),green));
+for(const [r,y,t] of [[.92,.071,.023],[.81,.21,.012],[.748,.55,.016],[.689,1.14,.019],[.607,1.43,.019]])hoop(body,edge,r,y,t);
+cyl(body,edge,0,1.76,0,.11,.13,.29);
+const boss=cyl(body,edge,0,.65,.716,.19,.19,.055);boss.rotation.x=Math.PI/2;
+const boss2=cyl(body,green,0,.65,.759,.124,.124,.057);boss2.rotation.x=Math.PI/2;
+const stud=new T.SphereGeometry(.037,10,8);
+for(let j=0;j<3;j++)for(let i=-4;i<=4;i++){const a=i*.21,r=.69-j*.02,o=new T.Mesh(stud,edge);o.position.set(r*Math.sin(a),.96+j*.135,r*Math.cos(a));body.add(o);}
+wood=new T.Group();wood.position.set(-1.46,.96,.53);scene.add(wood);
+const log=cyl(wood,red,0,-1.09,0,.124,.145,1.62);log.rotation.z=Math.PI/2;
+for(const x of [-.51,.56]){cyl(wood,edge,x,-.56,0,.017,.017,1.05);const band=cyl(wood,edge,x,-1.09,0,.146,.146,.062);band.rotation.z=Math.PI/2;}
+for(const x of [-1.36,1.36]){const m=new T.MeshStandardMaterial({color:0xffc988,emissive:0xe96322,emissiveIntensity:.75});cyl(scene,m,x,.94,.0,.13,.13,.36);for(const y of [.735,1.145])cyl(scene,dark,x,y,0,.153,.153,.065);const l=new T.PointLight(0xff923e,5.5,3.6,2);l.position.set(x,.94,.27);scene.add(l);lights.push(l);}
+sceneCanvas.addEventListener('webglcontextlost',e=>{e.preventDefault();nextScene=null;fallback();},{once:true});
+nextScene=now=>{const d=Number.isFinite(impact)?Math.max(0,(now-impact)/1000):10,j=less.matches?0:force*Math.exp(-4*d);bell.rotation.z=j*Math.sin(15*d||0)*.076;wood.rotation.z=less.matches?0:d<.08?force*.34*Math.sin(d/.08*Math.PI/2):j*.32*Math.cos((d-.08)*14);lights.forEach((l,i)=>l.intensity=5.8+Math.floor(n/12)*.47+(less.matches?0:Math.sin(now*.004+i)*.32+j*14));const shake=less.matches?0:j*Math.sin(46*d||0)*.036;camera.position.x=shake;renderer.render(scene,camera);};
+sceneCanvas.hidden=false;stage.classList.add('three');size();$('mode').textContent='雪の鐘楼 · 3D';
+}catch{nextScene=null;fallback();}}
+addEventListener('DOMContentLoaded',init3D,{once:true});
+function effects(now){
+if(!ctx||!w||!h)return;
+ctx.clearRect(0,0,w,h);
+for(const [x,y,s,a,r] of snow){
+const t=less.matches?0:now/1000;
+ctx.globalAlpha=.25+.42*a;ctx.fillStyle='#efedfc';ctx.beginPath();
+ctx.arc((x*w+Math.sin(t*.49+a*8)*11+w)%w,(y*h+t*s)%h,r,0,2*Math.PI);ctx.fill();
+}
+waves=waves.filter(v=>now-v.t<720);
+for(const v of waves){
+const t=(now-v.t)/720;ctx.globalAlpha=(1-t)*.64;ctx.strokeStyle=v.c;ctx.lineWidth=2.3;
+ctx.beginPath();ctx.arc(w*v.x,h*.55,less.matches?33:17+t*Math.min(w,h)*.45,0,2*Math.PI);ctx.stroke();
+}
+spark=spark.filter(v=>now-v.t<550);
+for(const v of spark){
+const t=(now-v.t)/1000;ctx.globalAlpha=(1-t/.55)*.85;ctx.fillStyle=v.c;ctx.beginPath();
+ctx.arc(w*v.base+v.x*t,h*.55+v.y*t+61*t*t,2.2-t*2,0,2*Math.PI);ctx.fill();
+}
+ctx.globalAlpha=1;
+}
+function paint(t,now){
+const rail=pads[0].clientHeight*.76+1.5;
+for(let lane=0;lane<3;lane++){
+const v=notice[lane],age=v?now-v.now:999;
+labels[lane].style.opacity=clamp((420-age)/130,0,1);
+pads[lane].classList.toggle('flash',age<135&&v.kind<3);
+pads[lane].classList.toggle('miss',age<135&&v.kind===3);
+for(let i=heads[lane];i<tracks[lane].length;i++){
+const q=tracks[lane][i],diff=q.t-t;
+if(diff>APPROACH)break;
+if(q.done)continue;
+q.el.hidden=false;
+q.el.style.transform='translate(-50%,'+(rail*(1-diff/APPROACH)-12.5)+'px)';
+}
+}
+const chapter=t<22500?'一ノ刻 · 単音':t<50000?'二ノ刻 · 同時押し':'三ノ刻 · 裏拍';
+if($('phase').textContent!==chapter)$('phase').textContent=chapter;
+$('pulse').style.opacity=less.matches?'0':String(.16+.57*Math.exp(-(t%BEAT)/132));
+}
+function pulseAudio(t){
+// 音声はガイドのみ。無音でも譜面・判定は同じ時計で動く。
+if(t-drum*BEAT>85)drum=Math.ceil(t/BEAT);
+if(drum*BEAT-t>32)return;
+if(ac&&vol&&ac.state==='running'&&!best.mute)try{
+const at=ac.currentTime+Math.max(0,drum*BEAT-t)/1000,down=drum%4===0;
+tone(down?87:126,down?.125:.074,down?.115:.065,at,'triangle');
+if(down)tone(44,.049,.145,at);
+}catch{}
+drum++;
+}
+function frame(now){
+if(game==='play'){
+nowSong=now-epoch;
+if(nowSong>=END)stop(false,END);
+else{step(nowSong,now);pulseAudio(nowSong);paint(nowSong,now);status(nowSong);}
+}
+if(!document.hidden){if(nextScene)try{nextScene(now);}catch{nextScene=null;fallback();}effects(now);}
+requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
