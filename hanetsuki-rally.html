@@ -51,9 +51,14 @@ h1,h2{font-size:clamp(25px,6vmin,49px);margin:3px 0 6px;font-weight:950;letter-s
 footer{font-size:11px}
 @media (max-height:440px) and (orientation:landscape){.shell{gap:4px;padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom))}.stat small,.stat b{display:inline;font-size:13px}.stat small{margin-right:6px}.stat{padding:3px 7px}.card{padding:9px 14px}.card p{margin:3px 0 6px}h1,h2{margin:1px 0 3px}}
 @media (prefers-reduced-motion:reduce){.pop{animation:none}}
+
+/* ゲーム中も表示するホームリンク */
+.game-home{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:9999;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:0 14px;border:1px solid #ff994f;border-radius:10px;background:rgba(24,19,22,.9);color:#ffc18b;font:700 14px/1.2 system-ui,sans-serif;text-decoration:none;touch-action:manipulation}
+.game-home:hover,.game-home:focus-visible{color:#ffe0bc;border-color:#ffc18b;text-decoration:none}
 </style>
 </head>
 <body>
+<a class="game-home" href="index.html">← ホーム</a>
 <main class="shell">
 <header><strong>なんかできた。</strong><button id="sound" type="button" aria-pressed="true">音 ON</button></header>
 <div class="hud">
@@ -70,7 +75,7 @@ footer{font-size:11px}
 <div class="card"><small>ラリー終了</small><h2 id="endTitle">また一打。</h2><div id="result"></div><button class="action" id="again" type="button">もう一度</button></div>
 </div>
 </section>
-<footer><a href="index.html">← トップへ</a><span>自己ベスト <b id="best">0</b></span></footer>
+<footer><span>自己ベスト <b id="best">0</b></span></footer>
 </main>
 <script>
 addEventListener('DOMContentLoaded',()=>{

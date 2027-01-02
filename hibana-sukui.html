@@ -42,6 +42,10 @@ canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-acti
 #cue span:last-child{color:var(--soft);font-size:.75rem}
 [hidden]{display:none!important}
 @media(max-width:365px){button{padding-inline:.55rem}.cell{padding-inline:5px}#cue span:last-child{display:none}}
+
+/* ゲーム中も表示するホームリンク */
+.game-home{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:9999;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:0 14px;border:1px solid #ff994f;border-radius:10px;background:rgba(24,19,22,.9);color:#ffc18b;font:700 14px/1.2 system-ui,sans-serif;text-decoration:none;touch-action:manipulation}
+.game-home:hover,.game-home:focus-visible{color:#ffe0bc;border-color:#ffc18b;text-decoration:none}
 </style>
 <script>
 /* Optional analytics on web hosting only. Not part of the game's runtime. */
@@ -55,8 +59,9 @@ if(location.protocol==="https:"){
 </script>
 </head>
 <body>
+<a class="game-home" href="index.html">← ホーム</a>
 <main>
-<header><a href="index.html">‹ 工作室に戻る</a><span>なんかできた。</span></header>
+<header><span>なんかできた。</span></header>
 <div class="top"><div><p class="kicker">AFTER SHIFT ARCADE</p><h1>火花すくい</h1></div>
 <div class="tools"><button id="sound" aria-pressed="false">音：オフ</button><button id="pause" disabled>休憩</button></div></div>
 <section class="hud" aria-label="成績">

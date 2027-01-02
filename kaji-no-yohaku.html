@@ -186,12 +186,17 @@ display:flex;align-items:center;justify-content:space-between;gap:12px;opacity:0
 @media (prefers-reduced-motion:reduce){
 *{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ゲーム中も表示するホームリンク */
+.game-home{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:9999;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:0 14px;border:1px solid #ff994f;border-radius:10px;background:rgba(24,19,22,.9);color:#ffc18b;font:700 14px/1.2 system-ui,sans-serif;text-decoration:none;touch-action:manipulation}
+.game-home:hover,.game-home:focus-visible{color:#ffe0bc;border-color:#ffc18b;text-decoration:none}
 </style>
 </head>
 <body>
+<a class="game-home" href="index.html">← ホーム</a>
 <div class="wrap">
 <div class="topbar">
-<a class="back" href="index.html">← 「なんかできた。」へ戻る</a>
+
 <div class="local-note">記録はこの端末のブラウザに保存されます</div>
 </div>
 

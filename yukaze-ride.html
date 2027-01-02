@@ -45,13 +45,20 @@ button.main:active{transform:translateY(1px) scale(.985)}
 #pop.show{animation:pop .72s ease-out}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-35%) scale(.72)}22%{opacity:1}100%{opacity:0;transform:translate(-50%,-115%) scale(1.08)}}
 #fail{position:fixed;z-index:20;inset:0;display:none;place-items:center;padding:24px;background:#17131f;text-align:center;line-height:1.7}
+
+/* ゲーム中も表示するホームリンク */
+.game-home{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:9999;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:0 14px;border:1px solid #ff994f;border-radius:10px;background:rgba(24,19,22,.9);color:#ffc18b;font:700 14px/1.2 system-ui,sans-serif;text-decoration:none;touch-action:manipulation}
+.game-home:hover,.game-home:focus-visible{color:#ffe0bc;border-color:#ffc18b;text-decoration:none}
+
+.top{justify-content:flex-end}
 </style>
 </head>
 <body>
+<a class="game-home" href="index.html">← ホーム</a>
 <canvas id="game" aria-label="夕風ライドのゲーム画面"></canvas>
 <div class="vignette" id="vig"></div>
 <div class="top">
-<a class="back" href="index.html">← なんかできた。</a>
+
 <div class="hud"><div id="score">0</div><div id="meta">BEST 0　❤❤❤</div><div id="combo"></div></div>
 </div>
 <div id="pop"></div>

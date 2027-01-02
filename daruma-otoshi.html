@@ -49,9 +49,16 @@ button:focus-visible{outline:3px solid white;outline-offset:3px}
 #game{grid-template-columns:minmax(110px,24%) minmax(0,1fr) minmax(130px,29%);grid-template-rows:1fr;align-items:center}
 #stage{height:100%}.brand{flex-wrap:wrap}.hud{grid-template-columns:1fr;gap:4px}.stat b{font-size:19px}
 }
+
+/* ゲーム中も表示するホームリンク */
+.game-home{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:9999;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:0 14px;border:1px solid #ff994f;border-radius:10px;background:rgba(24,19,22,.9);color:#ffc18b;font:700 14px/1.2 system-ui,sans-serif;text-decoration:none;touch-action:manipulation}
+.game-home:hover,.game-home:focus-visible{color:#ffe0bc;border-color:#ffc18b;text-decoration:none}
+
+header .brand{padding-left:105px}
 </style>
 </head>
 <body>
+<a class="game-home" href="index.html">← ホーム</a>
 <main id="game" aria-label="だるま落とし">
 <header>
 <div class="brand"><span>なんかできた。</span><button type="button" id="sound" aria-pressed="true">音 ON</button></div>

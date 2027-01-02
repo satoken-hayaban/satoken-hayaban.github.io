@@ -44,6 +44,10 @@ button:active{filter:brightness(.9)}
 .target{border-left:0;border-top:1px solid #543724}.target svg{width:200px;height:200px}
 .target .rating{bottom:4px}.stamp{top:7px}.hud{padding:8px 9px}
 }
+
+/* ゲーム中も表示するホームリンク */
+.game-home{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:9999;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:0 14px;border:1px solid #ff994f;border-radius:10px;background:rgba(24,19,22,.9);color:#ffc18b;font:700 14px/1.2 system-ui,sans-serif;text-decoration:none;touch-action:manipulation}
+.game-home:hover,.game-home:focus-visible{color:#ffe0bc;border-color:#ffc18b;text-decoration:none}
 </style>
 <script>
 window.dataLayer=window.dataLayer||[];
@@ -57,8 +61,9 @@ if(location.protocol==='https:'){
 <script defer src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 </head>
 <body>
+<a class="game-home" href="index.html">← ホーム</a>
 <main>
-<header><a href="index.html">‹ なんかできた。</a><small>サトケン工作室 ／ 2026.12.30</small></header>
+<header><small>サトケン工作室 ／ 2026.12.30</small></header>
 <h1>ぺったん餅つき</h1>
 <section class="board" aria-label="餅つきゲーム">
 <div class="hud"><div><span>残り秒</span><b id="time">60</b></div><div><span>得点</span><b id="score">0</b></div><div><span>連続</span><b id="combo">0</b></div><div><span>最高点</span><b id="best">0</b></div></div>
