@@ -190,6 +190,7 @@ display:flex;align-items:center;justify-content:space-between;gap:12px;opacity:0
 /* ゲーム中も表示するホームリンク */
 .game-home{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:9999;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:0 14px;border:1px solid #ff994f;border-radius:10px;background:rgba(24,19,22,.9);color:#ffc18b;font:700 14px/1.2 system-ui,sans-serif;text-decoration:none;touch-action:manipulation}
 .game-home:hover,.game-home:focus-visible{color:#ffe0bc;border-color:#ffc18b;text-decoration:none}
+@media (max-width:700px) and (orientation:portrait){.wrap{padding-top:max(60px,calc(env(safe-area-inset-top) + 52px))}}
 </style>
 </head>
 <body>
